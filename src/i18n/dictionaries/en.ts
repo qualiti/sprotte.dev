@@ -38,6 +38,7 @@ export const en = {
     title: "Things I've built",
     text: 'Client platforms, my own products and the community project where it all started.',
     privateProject: 'private client project',
+    privateOwnProject: 'personal project, not public',
     imageAlt: (name: string) => `${name} illustration`,
     projects: {
       'seo-content-generator': {
@@ -49,6 +50,11 @@ export const en = {
         tagline: 'Find work-friendly cafés in your city',
         description:
           'A platform designed to help users find the perfect café or workspace in their city. It allows users to search, review, and share details about cafés, coworking spaces, and other work-friendly spots, with location-based search, user-generated reviews and interactive maps.',
+      },
+      'event-scheduler': {
+        tagline: 'Find a date that works for the whole group',
+        description:
+          'A link-based availability poll for coordinating a group across a date range. Organizers create a poll for whole days or time slots in their timezone and share a private link. Participants mark each slot as available, maybe or busy without creating an account, and the app ranks the times that work for the most people.',
       },
       'billbee-sendcloud-adapter': {
         tagline: 'Automated shipping labels for Bettergy',
