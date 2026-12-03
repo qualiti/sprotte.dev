@@ -40,7 +40,7 @@ export const projects: Project[] = [
     id: 'seo-content-generator',
     name: 'SEO Content Generator',
     image: '/projects/seo-content-generator.jpg',
-    stack: ['React 19', 'TanStack Router', 'Elysia', 'PostgreSQL', 'Drizzle', 'BullMQ'],
+    stack: ['React 19', 'Elysia', 'AI SDK', 'BullMQ', 'PostgreSQL', 'Drizzle'],
   },
   {
     id: 'spotfinder',

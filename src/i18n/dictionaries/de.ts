@@ -40,9 +40,9 @@ export const de: Dictionary = {
     imageAlt: (name) => `Illustration zu ${name}`,
     projects: {
       'seo-content-generator': {
-        tagline: 'Plattform zur Content-Automatisierung für einen Kunden',
+        tagline: 'KI-Schreib- und Prüfschleifen für einen Kunden',
         description:
-          'Eine Full-Stack-Plattform für einen Kunden, die das Erstellen und Veröffentlichen von SEO-optimierten Inhalten in großem Umfang automatisiert. Hintergrundprozesse lesen Inhalte von Webseiten aus, generieren Texte mit KI-Modellen von OpenAI, Anthropic und Google, erstellen Bilder und veröffentlichen die Ergebnisse direkt auf WordPress und Shopify.',
+          'Eine Plattform für einen Kunden, die ganze Topical Maps mit bis zu 100 Seiten pro Lauf erstellt. Worker bündeln Keyword-Daten, Webquellen und Stilregeln der jeweiligen Website in einem festen Briefing. Ein KI-Agent mit eigenen Tools (OpenAI, Anthropic oder Google) schreibt Text, FAQ, Links sowie Metadaten und prüft seinen Entwurf dabei selbst. Danach kontrolliert Code Struktur, Länge und Regeln, während ein unabhängiges Modell ohne den Verlauf des Schreibers jede Tatsachenbehauptung mit den Quellen abgleicht. Rückmeldungen lösen begrenzte Korrekturrunden aus, und redaktionelle Fragen gehen mit Antwortvorschlag ans Team. Freigegebene Seiten landen als Entwurf in WordPress, Shopify, Jimdo oder Google Docs.',
       },
       spotfinder: {
         tagline: 'Cafés zum Arbeiten in deiner Stadt finden',
