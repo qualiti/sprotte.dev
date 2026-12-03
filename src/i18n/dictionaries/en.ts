@@ -41,9 +41,9 @@ export const en = {
     imageAlt: (name: string) => `${name} illustration`,
     projects: {
       'seo-content-generator': {
-        tagline: 'Content automation platform for a client',
+        tagline: 'AI writing and review loops for a client',
         description:
-          'A full-stack SEO content automation platform built for a client that streamlines the creation and publishing of SEO-optimized content at scale. It features a pipeline of background workers that scrape source URLs, generate content using AI models from OpenAI, Anthropic, and Google, produce images, and publish directly to WordPress and Shopify.',
+          "A platform for a client that produces topical maps of up to 100 pages per run. Workers lock keyword data, web sources and each website's style rules into a brief. A tool-using AI agent (OpenAI, Anthropic or Google) drafts text, FAQs, links and metadata, validating its own work. Code checks structure, length and rules, while an independent model without the writer's history verifies every claim against the sources. Review feedback triggers capped revision rounds, and editorial questions go to staff with a suggested answer. Approved pages land as drafts in WordPress, Shopify, Jimdo or Google Docs.",
       },
       spotfinder: {
         tagline: 'Find work-friendly cafés in your city',
