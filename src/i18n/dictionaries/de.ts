@@ -36,6 +36,7 @@ export const de: Dictionary = {
     title: 'Was ich gebaut habe',
     text: 'Plattformen für Kunden, eigene Produkte und das Community-Projekt, mit dem alles angefangen hat.',
     privateProject: 'nicht öffentliches Kundenprojekt',
+    privateOwnProject: 'eigenes Projekt, nicht öffentlich',
     imageAlt: (name) => `Illustration zu ${name}`,
     projects: {
       'seo-content-generator': {
@@ -47,6 +48,11 @@ export const de: Dictionary = {
         tagline: 'Cafés zum Arbeiten in deiner Stadt finden',
         description:
           'Eine Plattform, mit der man das passende Café oder den passenden Arbeitsplatz in der eigenen Stadt findet. Nutzer können Cafés, Coworking-Spaces und weitere Orte zum Arbeiten suchen, bewerten und teilen, mit standortbasierter Suche, Bewertungen aus der Community und interaktiven Karten.',
+      },
+      'event-scheduler': {
+        tagline: 'Einen Termin finden, der für alle passt',
+        description:
+          'Eine Terminumfrage per Link, mit der sich eine Gruppe über einen Zeitraum abstimmt. Wer organisiert, legt eine Umfrage für ganze Tage oder Zeitfenster in der eigenen Zeitzone an und teilt einen privaten Link. Teilnehmende markieren jeden Termin als passt, vielleicht oder passt nicht, ganz ohne Konto, und die App zeigt die Termine, an denen die meisten können.',
       },
       'billbee-sendcloud-adapter': {
         tagline: 'Automatisierte Versandetiketten für Bettergy',

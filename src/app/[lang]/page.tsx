@@ -248,7 +248,13 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
                   <BrowserFrame
                     src={project.image}
                     alt={dict.work.imageAlt(project.name)}
-                    url={project.link ? hostOf(project.link) : dict.work.privateProject}
+                    url={
+                      project.link
+                        ? hostOf(project.link)
+                        : project.own
+                          ? dict.work.privateOwnProject
+                          : dict.work.privateProject
+                    }
                   />
                 </div>
                 <div className="mt-6 flex items-start justify-between gap-4">

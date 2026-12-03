@@ -16,7 +16,11 @@ export const profile = {
 };
 
 export type ProjectId =
-  'seo-content-generator' | 'spotfinder' | 'billbee-sendcloud-adapter' | 'lumiverse';
+  | 'seo-content-generator'
+  | 'spotfinder'
+  | 'event-scheduler'
+  | 'billbee-sendcloud-adapter'
+  | 'lumiverse';
 
 export type Project = {
   /** Key of the project's tagline and description in the dictionaries. */
@@ -27,6 +31,8 @@ export type Project = {
   screenshot?: string;
   stack: string[];
   link?: string;
+  /** My own product rather than client work; picks the label shown when there is no public link. */
+  own?: boolean;
 };
 
 export const projects: Project[] = [
@@ -43,6 +49,13 @@ export const projects: Project[] = [
     screenshot: '/projects/spotfinder-screenshot.jpg',
     stack: ['React', 'TypeScript', 'Remix', 'Tailwind', 'Redis', 'PostgreSQL'],
     link: 'https://spotfinder.work',
+  },
+  {
+    id: 'event-scheduler',
+    name: 'Event Scheduler',
+    image: '/projects/event-scheduler.jpg',
+    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind', 'Drizzle', 'PostgreSQL'],
+    own: true,
   },
   {
     id: 'billbee-sendcloud-adapter',
