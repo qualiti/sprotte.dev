@@ -1,8 +1,8 @@
 # syntax=docker.io/docker/dockerfile:1
 
-FROM oven/bun:1-alpine AS bun
+FROM oven/bun:1.4.5-alpine AS bun
 
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
