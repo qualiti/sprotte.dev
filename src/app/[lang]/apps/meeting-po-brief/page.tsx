@@ -14,11 +14,13 @@ import {
 import { isLocale } from '@/i18n/config';
 import {
   APP_SLUG,
+  SECURITY_EMAIL,
+  SUPPORT_EMAIL,
   getMeetingPoBriefCopy,
   type MeetingPoBriefCopy,
 } from '@/i18n/apps/meeting-po-brief';
 import { CopyEmail } from '@/app/CopyEmail';
-import { mailto, profile } from '@/app/content';
+import { mailto } from '@/app/content';
 import { AppShell, buildMeetingPoBriefMetadata } from './AppShell';
 
 const highlightIcons = [ShieldCheck, Lock, Database];
@@ -232,6 +234,12 @@ export default async function MeetingPoBriefOverviewPage({
       text: overview.legal.privacyCardText,
     },
     {
+      href: `/${lang}${APP_SLUG}/security`,
+      icon: Lock,
+      title: overview.legal.securityCardTitle,
+      text: overview.legal.securityCardText,
+    },
+    {
       href: `/${lang}${APP_SLUG}/terms`,
       icon: FileText,
       title: overview.legal.termsCardTitle,
@@ -284,6 +292,9 @@ export default async function MeetingPoBriefOverviewPage({
               <a href={`/${lang}${APP_SLUG}/privacy`} className={primaryButton}>
                 {overview.ctaPrivacy}
                 <ArrowRight className="size-4" />
+              </a>
+              <a href={`/${lang}${APP_SLUG}/security`} className={secondaryButton}>
+                {overview.ctaSecurity}
               </a>
               <a href={`/${lang}${APP_SLUG}/terms`} className={secondaryButton}>
                 {overview.ctaTerms}
@@ -347,18 +358,28 @@ export default async function MeetingPoBriefOverviewPage({
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href={mailto(copy.common.emailSupportSubject)}
+                  href={mailto(copy.common.emailSupportSubject, '', SUPPORT_EMAIL)}
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-(--au-ink) px-6 text-[0.95rem] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-black"
                 >
                   <Mail className="size-4" />
-                  {profile.email}
+                  {SUPPORT_EMAIL}
                 </a>
-                <CopyEmail />
+                <CopyEmail email={SUPPORT_EMAIL} />
               </div>
 
               <p className="mt-5 inline-flex items-center gap-2 text-xs text-(--au-muted)">
                 <span className="size-1.5 rounded-full bg-[#22b07d]" aria-hidden />
                 {overview.support.responseNote}
+              </p>
+              <p className="mt-2 text-xs text-(--au-muted)">
+                {overview.support.securityNote}{' '}
+                <a
+                  href={mailto(copy.common.emailSecuritySubject, '', SECURITY_EMAIL)}
+                  className="font-semibold text-(--au-blue) underline-offset-4 hover:underline"
+                >
+                  {SECURITY_EMAIL}
+                </a>
+                .
               </p>
             </div>
 
@@ -387,7 +408,7 @@ export default async function MeetingPoBriefOverviewPage({
             {overview.legal.title}
           </h2>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {legalCards.map(({ href, icon: Icon, title, text }) => (
               <a
                 key={href}

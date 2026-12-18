@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Ban, CloudOff, Database, EyeOff, KeyRound, ShieldCheck, Trash2 } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
+import { APP_SLUG, SUPPORT_EMAIL, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
 import { mailto } from '@/app/content';
 import { AppShell, buildMeetingPoBriefMetadata } from '../AppShell';
 import {
@@ -35,7 +35,7 @@ export default async function MeetingPoBriefPrivacyPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { privacy, common } = getMeetingPoBriefCopy(lang);
-  const contactHref = mailto(common.emailPrivacySubject);
+  const contactHref = mailto(common.emailPrivacySubject, '', SUPPORT_EMAIL);
 
   const toc = [
     { id: 'permissions', num: 'A', label: privacy.permissionsTitle },
@@ -79,7 +79,7 @@ export default async function MeetingPoBriefPrivacyPage({
           })}
         </ul>
 
-        {/* A — Forge permissions, presented like a manifest */}
+        {/* A: Forge permissions, presented like a manifest */}
         <section id="permissions" className="mt-16 scroll-mt-32 space-y-5">
           <SectionHeading num="A">{privacy.permissionsTitle}</SectionHeading>
           <p className="leading-[1.75] text-(--au-ink)/75">{privacy.permissionsIntro}</p>
@@ -127,7 +127,7 @@ export default async function MeetingPoBriefPrivacyPage({
           </div>
         </section>
 
-        {/* B — Stored data */}
+        {/* B: Stored data */}
         <section id="stored-data" className="mt-16 scroll-mt-32 space-y-5">
           <SectionHeading num="B">{privacy.storedDataTitle}</SectionHeading>
           <p className="leading-[1.75] text-(--au-ink)/75">{privacy.storedDataIntro}</p>
@@ -172,9 +172,10 @@ export default async function MeetingPoBriefPrivacyPage({
         </div>
 
         <LegalFooterNav
-          relatedHref={`/${lang}${APP_SLUG}/terms`}
+          relatedHref={`/${lang}${APP_SLUG}/security`}
           relatedLabel={privacy.relatedLinkLabel}
           contactHref={contactHref}
+          contactEmail={SUPPORT_EMAIL}
         />
       </LegalLayout>
     </AppShell>
