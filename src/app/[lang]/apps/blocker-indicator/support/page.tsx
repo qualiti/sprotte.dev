@@ -2,9 +2,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Bug, Clock, CreditCard, Lightbulb, Mail, Plus } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
+import {
+  APP_SLUG,
+  SECURITY_EMAIL,
+  SUPPORT_EMAIL,
+  getBlockerIndicatorCopy,
+} from '@/i18n/apps/blocker-indicator';
 import { CopyEmail } from '@/app/CopyEmail';
-import { mailto, profile } from '@/app/content';
+import { mailto } from '@/app/content';
 import { AppShell, buildBlockerIndicatorMetadata } from '../AppShell';
 import {
   BulletList,
@@ -32,9 +37,10 @@ export default async function BlockerIndicatorSupportPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { support, common } = getBlockerIndicatorCopy(lang);
-  const supportHref = mailto(common.emailSupportSubject);
-  const bugHref = mailto(common.emailBugSubject);
-  const featureHref = mailto(common.emailFeatureSubject);
+  const supportHref = mailto(common.emailSupportSubject, '', SUPPORT_EMAIL);
+  const bugHref = mailto(common.emailBugSubject, '', SUPPORT_EMAIL);
+  const featureHref = mailto(common.emailFeatureSubject, '', SUPPORT_EMAIL);
+  const securityHref = mailto(common.emailSecuritySubject, '', SECURITY_EMAIL);
 
   const toc = [
     { id: 'response-times', num: '01', label: support.responseTitle },
@@ -69,10 +75,20 @@ export default async function BlockerIndicatorSupportPage({
               className="inline-flex h-11 items-center gap-2 rounded-full bg-(--au-ink) px-5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-black"
             >
               <Mail className="size-4" />
-              {profile.email}
+              {SUPPORT_EMAIL}
             </a>
-            <CopyEmail />
+            <CopyEmail email={SUPPORT_EMAIL} />
           </div>
+          <p className="mt-5 text-xs text-(--au-muted)">
+            {support.securityNote}{' '}
+            <a
+              href={securityHref}
+              className="font-semibold text-(--au-blue) underline-offset-4 hover:underline"
+            >
+              {SECURITY_EMAIL}
+            </a>
+            .
+          </p>
         </div>
 
         {/* 01 Response times */}

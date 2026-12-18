@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import {
   LAST_UPDATED_ISO,
+  SUPPORT_EMAIL,
   type BlockerIndicatorCopy,
   type LegalSection,
 } from '@/i18n/apps/blocker-indicator';
-import { profile } from '@/app/content';
 import { SectionToc, type TocItem } from './SectionToc';
 
 /** "3. Purpose & Legal Basis" -> { num: '03', label: 'Purpose & Legal Basis' } */
@@ -21,24 +21,28 @@ export function DocumentHero({
   subtitle,
   common,
   contactHref,
+  contactEmail = SUPPORT_EMAIL,
+  contactLabel,
 }: {
   eyebrow: string;
   title: string;
   subtitle: string;
   common: BlockerIndicatorCopy['common'];
   contactHref: string;
+  contactEmail?: string;
+  contactLabel?: string;
 }) {
   const facts: { label: string; value: ReactNode }[] = [
     { label: common.vendorLabel, value: common.vendorValue },
     {
-      label: common.contactLabel,
+      label: contactLabel ?? common.contactLabel,
       value: (
         <a
           href={contactHref}
           className="inline-flex items-center gap-1.5 text-(--au-blue) underline-offset-4 hover:underline"
         >
           <Mail className="size-3.5" />
-          {profile.email}
+          {contactEmail}
         </a>
       ),
     },
@@ -170,9 +174,11 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
 export function DocumentFooterNav({
   links,
   contactHref,
+  contactEmail = SUPPORT_EMAIL,
 }: {
   links: { href: string; label: string }[];
   contactHref?: string;
+  contactEmail?: string;
 }) {
   return (
     <div className="mt-14 grid gap-3 sm:grid-cols-2">
@@ -193,7 +199,7 @@ export function DocumentFooterNav({
         >
           <span className="inline-flex items-center gap-2">
             <Mail className="size-4" />
-            {profile.email}
+            {contactEmail}
           </span>
           <ArrowRight className="size-4 shrink-0 transition group-hover:translate-x-0.5" />
         </a>

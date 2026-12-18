@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { ArrowLeft, Flag, Mail } from 'lucide-react';
+import { ArrowLeft, Flag, Mail, Shield } from 'lucide-react';
 import { locales, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import {
   APP_NAME,
   APP_SHORT_NAME,
   APP_SLUG,
+  SECURITY_EMAIL,
+  SUPPORT_EMAIL,
   getBlockerIndicatorCopy,
   type AppPageKey,
 } from '@/i18n/apps/blocker-indicator';
@@ -24,6 +26,7 @@ export const pagePaths: Record<AppPageKey, string> = {
   docs: `${APP_SLUG}/docs`,
   support: `${APP_SLUG}/support`,
   privacy: `${APP_SLUG}/privacy`,
+  security: `${APP_SLUG}/security`,
   terms: `${APP_SLUG}/terms`,
 };
 
@@ -70,6 +73,7 @@ export function AppShell({
     { key: 'docs', href: `/${lang}${pagePaths.docs}`, label: copy.nav.docs },
     { key: 'support', href: `/${lang}${pagePaths.support}`, label: copy.nav.support },
     { key: 'privacy', href: `/${lang}${pagePaths.privacy}`, label: copy.nav.privacy },
+    { key: 'security', href: `/${lang}${pagePaths.security}`, label: copy.nav.security },
     { key: 'terms', href: `/${lang}${pagePaths.terms}`, label: copy.nav.terms },
   ];
 
@@ -191,11 +195,20 @@ export function AppShell({
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
-                    href={mailto(copy.common.emailSupportSubject)}
+                    href={mailto(copy.common.emailSupportSubject, '', SUPPORT_EMAIL)}
                     className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
                   >
                     <Mail className="size-3.5" />
-                    {profile.email}
+                    {SUPPORT_EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={mailto(copy.common.emailSecuritySubject, '', SECURITY_EMAIL)}
+                    className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
+                  >
+                    <Shield className="size-3.5" />
+                    {SECURITY_EMAIL}
                   </a>
                 </li>
                 <li>

@@ -11,7 +11,7 @@ import {
   UserX,
 } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
+import { APP_SLUG, SECURITY_EMAIL, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
 import { mailto } from '@/app/content';
 import { AppShell, buildBlockerIndicatorMetadata } from '../AppShell';
 import {
@@ -44,7 +44,7 @@ export default async function BlockerIndicatorPrivacyPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { privacy, common } = getBlockerIndicatorCopy(lang);
-  const contactHref = mailto(common.emailPrivacySubject);
+  const contactHref = mailto(common.emailPrivacySubject, '', SECURITY_EMAIL);
 
   const toc = [
     { id: 'permissions', num: 'A', label: privacy.permissionsTitle },
@@ -63,6 +63,8 @@ export default async function BlockerIndicatorPrivacyPage({
         subtitle={privacy.subtitle}
         common={common}
         contactHref={contactHref}
+        contactEmail={SECURITY_EMAIL}
+        contactLabel={common.privacyContactLabel}
       />
 
       <DocumentLayout tocTitle={common.onThisPage} toc={toc}>
@@ -186,8 +188,9 @@ export default async function BlockerIndicatorPrivacyPage({
         </div>
 
         <DocumentFooterNav
-          links={[{ href: `/${lang}${APP_SLUG}/terms`, label: privacy.relatedLinkLabel }]}
+          links={[{ href: `/${lang}${APP_SLUG}/security`, label: privacy.relatedLinkLabel }]}
           contactHref={contactHref}
+          contactEmail={SECURITY_EMAIL}
         />
       </DocumentLayout>
     </AppShell>

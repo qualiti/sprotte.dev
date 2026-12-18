@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AlertTriangle, Info, Terminal } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
+import { APP_SLUG, SUPPORT_EMAIL, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
 import { mailto } from '@/app/content';
 import { AppShell, buildBlockerIndicatorMetadata } from '../AppShell';
 import {
@@ -32,7 +32,7 @@ export default async function BlockerIndicatorDocsPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { docs, common } = getBlockerIndicatorCopy(lang);
-  const contactHref = mailto(common.emailSupportSubject);
+  const contactHref = mailto(common.emailSupportSubject, '', SUPPORT_EMAIL);
 
   const toc = [
     { id: docs.quickStartId, num: 'QS', label: docs.quickStartTitle },

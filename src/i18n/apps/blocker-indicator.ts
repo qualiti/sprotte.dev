@@ -4,9 +4,11 @@ import type { Locale } from '../config';
 export const APP_SLUG = '/apps/blocker-indicator';
 export const APP_NAME = 'Blocker Indicator for Jira';
 export const APP_SHORT_NAME = 'Blocker Indicator';
-export const LAST_UPDATED_ISO = '2026-11-24';
+export const LAST_UPDATED_ISO = '2026-12-18';
+export const SUPPORT_EMAIL = 'support@sprotte.dev';
+export const SECURITY_EMAIL = 'security@sprotte.dev';
 
-export type AppPageKey = 'overview' | 'docs' | 'support' | 'privacy' | 'terms';
+export type AppPageKey = 'overview' | 'docs' | 'support' | 'privacy' | 'security' | 'terms';
 
 export type Highlight = {
   title: string;
@@ -23,6 +25,12 @@ export type StoredDataCategory = {
   title: string;
   description: string;
   details: string[];
+};
+
+export type SecurityControlRow = {
+  area: string;
+  badge: string;
+  detail: string;
 };
 
 export type LegalSection = {
@@ -69,6 +77,7 @@ const en = {
     docs: 'Docs',
     support: 'Support',
     privacy: 'Privacy',
+    security: 'Security',
     terms: 'Terms',
   },
   meta: {
@@ -92,6 +101,11 @@ const en = {
       description:
         'Privacy Policy for Blocker Indicator for Jira Cloud by Sprotte Development. 100% Runs on Atlassian Forge app with zero external servers, no tracking, and no personal data stored.',
     },
+    security: {
+      title: `Security Policy - ${APP_NAME} | ${profile.company}`,
+      description:
+        'Security Policy and technical security documentation for Blocker Indicator for Jira Cloud by Sprotte Development: Runs on Atlassian Forge architecture, permission checks, scoped Jira writes, Forge Key-Value Storage, and vulnerability disclosure.',
+    },
     terms: {
       title: `Terms of Service (EULA) - ${APP_NAME} | ${profile.company}`,
       description:
@@ -101,15 +115,18 @@ const en = {
   common: {
     vendorLabel: 'Vendor',
     vendorValue: `${profile.company} (${profile.name})`,
-    contactLabel: 'Support & Privacy Contact',
+    contactLabel: 'Support Contact',
+    privacyContactLabel: 'Privacy & Security Contact',
+    securityContactLabel: 'Security Contact',
     platformLabel: 'Platform',
     platformValue: '100% Atlassian Forge (Runs on Atlassian)',
     lastUpdatedLabel: 'Last updated',
-    lastUpdatedDate: 'November 24, 2026',
+    lastUpdatedDate: 'December 18, 2026',
     emailSupportSubject: `${APP_NAME} - Support Request`,
     emailBugSubject: `${APP_NAME} - Bug Report`,
     emailFeatureSubject: `${APP_NAME} - Feature Request`,
     emailPrivacySubject: `${APP_NAME} - Privacy / GDPR Request`,
+    emailSecuritySubject: `${APP_NAME} - Security Report`,
     onThisPage: 'On this page',
     documentLabel: 'Pages & Legal',
   },
@@ -179,12 +196,17 @@ const en = {
         {
           key: 'support' as const,
           title: 'Support & Contact',
-          text: 'Direct email support at tony@sprotte.dev, typical response times, bug report checklist, and troubleshooting FAQ.',
+          text: `Direct email support at ${SUPPORT_EMAIL}, typical response times, bug report checklist, and troubleshooting FAQ.`,
         },
         {
           key: 'privacy' as const,
           title: 'Privacy Policy',
           text: 'Full breakdown of our Runs on Atlassian architecture, minimal Forge scopes, stored data, deletion, and GDPR compliance.',
+        },
+        {
+          key: 'security' as const,
+          title: 'Security Policy',
+          text: 'Technical security documentation: Forge architecture, permission checks, scoped Jira writes, storage, application security controls, and vulnerability disclosure.',
         },
         {
           key: 'terms' as const,
@@ -338,13 +360,14 @@ const en = {
       },
       {
         label: 'Support channel',
-        value: profile.email,
+        value: SUPPORT_EMAIL,
         note: 'Direct email support in English or German. No bots or multi-tier ticket queues.',
       },
     ],
     channelsTitle: 'Send an Email',
     channelsText:
       'Pick a prefilled template below or copy the address directly. Including the checklist items helps us resolve issues in a single reply.',
+    securityNote: 'For security vulnerability reports or security incidents, contact',
     bugReport: {
       title: 'Reporting a Bug',
       cta: 'Email Bug Report',
@@ -475,7 +498,7 @@ const en = {
         title: '1. Vendor & Data Controller Contact',
         paragraphs: [
           `${APP_NAME} is provided by ${profile.company} (${profile.name}), Hamburg, Germany ("Vendor", "we", "us").`,
-          `For any privacy, security, or data protection inquiries, please contact us at ${profile.email}. Within your organization's Jira Cloud site, your organization acts as the data controller for all Jira content processed by the app.`,
+          `For any privacy, security, or data protection inquiries, please contact us at ${SECURITY_EMAIL}. For general product support, please contact ${SUPPORT_EMAIL}. Within your organization's Jira Cloud site, your organization acts as the data controller for all Jira content processed by the app.`,
         ],
       },
       {
@@ -512,6 +535,7 @@ const en = {
         paragraphs: [
           'Because Blocker Indicator for Jira has no external infrastructure and zero external egress, encryption in transit and at rest, tenant isolation, authentication, and data residency are governed directly by Atlassian Cloud and Atlassian Forge under your Jira Cloud plan.',
           'The Epic Blocker Panel reads Jira issues in the context of the signed-in user so existing Jira project and issue security permissions are strictly respected.',
+          'Technical details on authorization, Jira writes, storage, and vulnerability disclosure are described in our Security Policy.',
         ],
       },
       {
@@ -519,7 +543,7 @@ const en = {
         title: '6. Data Subject Rights (GDPR)',
         paragraphs: [
           'Under the GDPR and applicable data protection laws, individuals have the right to request access to, rectification of, or erasure of their personal data, as well as the right to restrict or object to processing and to lodge a complaint with a competent supervisory authority.',
-          `Blocker Indicator for Jira does not persist any personal user data, and Sprotte Development has no access to your Jira Cloud tenant data. Any inquiries regarding Jira issue data are handled directly by your Jira Site Administrator. If you have questions about this Privacy Policy or need assistance, contact us anytime at ${profile.email}.`,
+          `Blocker Indicator for Jira does not persist any personal user data, and Sprotte Development has no access to your Jira Cloud tenant data. Any inquiries regarding Jira issue data are handled directly by your Jira Site Administrator. If you have questions about this Privacy Policy or need assistance, contact us anytime at ${SECURITY_EMAIL}.`,
         ],
       },
       {
@@ -530,7 +554,177 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    relatedLinkLabel: 'Also read: Terms of Service (EULA)',
+    relatedLinkLabel: 'Also read: Security Policy',
+  },
+  security: {
+    eyebrow: 'Security & Trust · Documentation',
+    title: 'Security Policy',
+    subtitle: `Security Documentation & Architecture for ${APP_NAME} (Jira Cloud App)`,
+    intro: `This Security Policy describes the architecture, access model, data handling, and vulnerability management practices for ${APP_NAME}. The app is built 100% natively on Atlassian Forge under the Runs on Atlassian model: all of its code runs on Atlassian-managed infrastructure, and it makes no network requests outside your Jira Cloud site.`,
+    atAGlance: [
+      {
+        title: '100% Runs on Atlassian',
+        text: 'Forge functions, Forge Key-Value Storage, and a Forge queue only. No external servers, no egress permissions, no web triggers.',
+      },
+      {
+        title: 'Permission-Checked Access',
+        text: 'Settings and syncs require Jira or project admin rights, verified as the signed-in user. The Epic panel reads Jira via asUser().',
+      },
+      {
+        title: 'Narrow, Defined Writes',
+        text: 'The app writes only the Blocked Status field, the optional Flagged field, and one technical issue property.',
+      },
+    ] satisfies Highlight[],
+    controlsTitle: 'Security Architecture & Controls Summary',
+    controlsIntro:
+      'Key technical controls, as implemented in the app code and Forge manifest, for Atlassian Marketplace review and customer security assessments:',
+    controlsHeader: 'security-profile · Atlassian Forge (Runs on Atlassian)',
+    controls: [
+      {
+        area: 'Runtime & Egress',
+        badge: 'No egress',
+        detail:
+          'All backend code runs as Atlassian Forge functions (Node.js 24 runtime). The manifest declares no external fetch permissions, no Forge Remote, and no web triggers, and the code makes no requests to any service other than your Jira Cloud site.',
+      },
+      {
+        area: 'User-Facing Access',
+        badge: 'Admin-checked',
+        detail:
+          "Before settings are read or changed or a sync is started, the app calls Jira's My Permissions API as the signed-in user (asUser()) and requires Jira administrator rights (global settings) or project administrator rights (project settings).",
+      },
+      {
+        area: 'Epic Blocker Panel',
+        badge: 'asUser()',
+        detail:
+          'Epic child issues and their blockers are queried via asUser(), so the panel only shows issues the signed-in user is allowed to see in Jira.',
+      },
+      {
+        area: 'Background Automation',
+        badge: 'asApp()',
+        detail:
+          'Jira event triggers and the batch sync queue run without a user context and use asApp() to read issue links and statuses and to write the indicators. In user-facing resolvers, asApp() is only called after the administrator permission check has passed.',
+      },
+      {
+        area: 'Jira Writes',
+        badge: 'Defined scope',
+        detail:
+          'Writes are limited to the app-owned Blocked Status field (written without a changelog entry), the native Flagged field when auto-flagging is enabled (written with user notifications turned off), and the jira-blocker-indicator.flag-managed issue property.',
+      },
+      {
+        area: 'Credentials & Secrets',
+        badge: 'None stored',
+        detail:
+          'The app never requests or stores API tokens, passwords, OAuth credentials, or other secrets. Authentication is handled entirely by Atlassian.',
+      },
+      {
+        area: 'Storage',
+        badge: 'Forge KVS',
+        detail:
+          'Settings, project overrides, cached field IDs, and sync job status are stored in Atlassian-hosted Forge Key-Value Storage. No personal user data is stored.',
+      },
+    ] satisfies SecurityControlRow[],
+    sections: [
+      {
+        id: 'architecture',
+        title: '1. Architecture (100% Runs on Atlassian)',
+        paragraphs: [
+          `${APP_NAME} is a native Atlassian Forge app. It consists of an app-owned read-only custom field (Blocked Status), an admin page, a project settings page, and an Epic issue panel built with Atlassian UI Kit, plus backend functions on the Forge Node.js 24 runtime: a resolver for the UI, a Jira product trigger for issue updates and issue link changes, and a Forge queue consumer for batch syncs.`,
+          'Sprotte Development does not operate any external servers, databases, or relay services for the app.',
+        ],
+        bullets: [
+          'Native Forge compute: All server-side logic runs in Atlassian-managed Forge functions.',
+          'Native Forge storage: Persisted app data lives in Forge Key-Value Storage, isolated to your Jira Cloud site.',
+          'No external egress: The manifest declares no external fetch permissions, and the code calls only the Jira REST API of your site.',
+          'No Forge Remote or web triggers: There are no remote backends and no inbound webhook endpoints.',
+          'No third-party trackers: The app embeds no analytics, telemetry, or error-tracking services. Its runtime dependencies are limited to the Atlassian Forge SDK packages and React.',
+        ],
+      },
+      {
+        id: 'auth-least-privilege',
+        title: '2. Authentication, Authorization & Least Privilege',
+        paragraphs: [
+          'Authentication and sessions are handled by Atlassian Jira Cloud and the Forge platform. The app has no own login and never asks for external credentials.',
+          `${APP_NAME} is not a read-only app: it maintains blocker indicators on Jira issues. It requests four Forge scopes and uses each for a specific purpose:`,
+        ],
+        bullets: [
+          'read:jira-work: Reads issues, issue links, statuses, resolutions, projects, issue link types, and field metadata needed to compute blockers.',
+          "write:jira-work: Sets or clears Jira's native Flagged field when auto-flagging is enabled, and writes or deletes the jira-blocker-indicator.flag-managed issue property.",
+          'write:app-data:jira: Writes the computed value (for example Blocked (2), or empty) to the app-owned Blocked Status custom field.',
+          'storage:app: Reads and writes the app settings and sync status in Forge Key-Value Storage.',
+          'Admin checks: Global settings, global sync, and resetting project overrides require Jira administrator permission. Project settings and project syncs require project administrator permission (or Jira administrator permission) for that project.',
+          'Context-bound checks: Project settings take the project from the Forge context of the Jira page where they are opened, and the administrator check is always made for the same project the request acts on.',
+          'User-scoped reads: The Epic Blocker Panel reads Epic children and blocker details via asUser(), so Jira browse permissions and issue security levels apply.',
+          'No user data scopes: The app does not request scopes for reading user profiles or email addresses.',
+        ],
+      },
+      {
+        id: 'storage-residency',
+        title: '3. Data Storage, Encryption & Data Residency',
+        paragraphs: [
+          'The app stores only technical configuration and status data in Atlassian-hosted Forge Key-Value Storage: global settings (enabled indicators, blocker link types, completion rule), project overrides (project key and ID, override mode, custom settings), cached Jira field IDs, and the status of the most recent sync job per scope (job ID, project keys, counters, timestamps, and the last error message, if any).',
+          'In Jira itself, the app writes the Blocked Status field value, the native Flagged field (if enabled), and the jira-blocker-indicator.flag-managed issue property, which contains only a boolean and a timestamp.',
+          'Issue data needed to evaluate blockers (issue keys, links, statuses, resolutions) is processed in memory during a function run and is not persisted by the app, apart from an issue or project key that can appear in the last sync error message. The app does not store user names, email addresses, Atlassian account IDs, comments, or issue summaries and descriptions.',
+          'Encryption in transit and at rest, tenant isolation, and data residency for Forge-hosted storage are provided and managed by Atlassian Cloud and Atlassian Forge. Sprotte Development operates no storage locations of its own for the app.',
+        ],
+      },
+      {
+        id: 'app-security',
+        title: '4. Application Security Controls',
+        paragraphs: ['Secure coding measures implemented in the app:'],
+        bullets: [
+          'JQL injection prevention: Project and Epic keys are escaped and quoted before they are used in JQL. Lists of linked issue IDs only accept numeric IDs.',
+          "Safe REST paths: All Jira API paths are built with Forge's route template helper, which encodes dynamic values.",
+          'Input validation: Settings are validated against allowed values (completion rule, link direction, override mode) before they are saved.',
+          'No HTML injection: The UI is rendered natively with Atlassian UI Kit components. The app ships no custom HTML and uses no innerHTML.',
+          'Loop protection: Jira events caused by the app itself are ignored, so the app never re-triggers on its own writes.',
+          'Respecting manual decisions: The app only clears Jira flags that it set itself (tracked via the flag-managed issue property), never flags set by users.',
+          'Fail-closed licensing: In production, resolvers, triggers, and sync jobs do not process Jira data unless the installation has an active Atlassian Marketplace license.',
+        ],
+      },
+      {
+        id: 'logging-dependencies',
+        title: '5. Logging & Dependencies',
+        paragraphs: [
+          'Backend functions write operational log entries to the Atlassian Forge logging service for troubleshooting. These entries contain technical identifiers and outcomes, such as issue keys or IDs, project keys, sync counters, and Jira API error messages. The app does not write issue summaries, descriptions, comments, or user details to its logs.',
+          'The app has a small dependency footprint: its runtime dependencies are the official Atlassian Forge SDK packages (@forge/api, @forge/bridge, @forge/events, @forge/kvs, @forge/react, @forge/resolver) and React. It uses no third-party HTTP clients, analytics, or tracking libraries.',
+        ],
+      },
+      {
+        id: 'deletion-retention',
+        title: '6. Data Deletion & Retention',
+        paragraphs: ['Customers keep control over the data the app stores and writes:'],
+        bullets: [
+          'Project overrides: Administrators can reset a project override at any time; the stored record is then deleted.',
+          'Sync status: Only the most recent sync job is kept (one record for the global sync and one per project); each new sync overwrites the previous status record.',
+          'Flag ownership property: When the app clears a flag it set, it also deletes the jira-blocker-indicator.flag-managed issue property.',
+          'Uninstallation: When a Jira Site Administrator uninstalls the app, Atlassian deletes the Forge Key-Value Storage data in accordance with its cloud data retention policy.',
+          'Data written into Jira: The app has no uninstall routine that edits issues. Flagged values and flag-managed issue properties it wrote remain regular Jira data and can be cleared by your Jira administrators.',
+          'No off-platform copies: Because Sprotte Development operates no external servers, no copies of customer data exist outside Atlassian Cloud.',
+        ],
+      },
+      {
+        id: 'vulnerability-support',
+        title: '7. Vulnerability Disclosure, Security Incidents & Support',
+        paragraphs: [
+          `We welcome responsible disclosure of potential security vulnerabilities from customers, administrators, and security researchers. Please report suspected vulnerabilities or security incidents directly to ${SECURITY_EMAIL} with a description of the issue, reproduction steps, and potential impact.`,
+          `For general product questions, configuration help, or bug reports, please contact ${SUPPORT_EMAIL}. Our support hours are Monday to Friday, 09:00 to 17:00 CET (excluding German public holidays).`,
+          'Sprotte Development is committed to timely triage, vulnerability remediation, and transparent customer communication aligned with the Atlassian Marketplace Security Bug Fix Policy and Atlassian Security Incident Management guidelines. We kindly ask reporters to allow reasonable time for investigation and patching before public disclosure.',
+        ],
+      },
+    ] satisfies LegalSection[],
+    contactBox: {
+      title: 'Security & Support Contacts',
+      subtitle:
+        'Reach the right channel directly for vulnerability reports, incident inquiries, privacy requests, or day-to-day product support.',
+      securityLabel: 'Security & Privacy',
+      securityHint:
+        'Responsible disclosure, security incidents, security questionnaires, and privacy requests',
+      supportLabel: 'General Support',
+      supportHint: 'Product questions, setup assistance, bug reports, and feature requests',
+      hoursLabel: 'Support Hours',
+      hoursValue: 'Monday to Friday, 09:00 to 17:00 CET (excluding German public holidays)',
+    },
+    relatedLinkLabel: 'Also read: Privacy Policy',
   },
   terms: {
     eyebrow: 'Legal · End User License Agreement',
@@ -585,7 +779,7 @@ const en = {
         id: 'support',
         title: '6. Support & Updates',
         paragraphs: [
-          `For support, bug reports, or feature requests, please contact us at ${profile.email} or review our Support page. We provide email support on a best-effort basis (typically replying within one business day) and may deliver updates, bug fixes, or improvements through the Atlassian Marketplace and Forge deployment channels.`,
+          `For support, bug reports, or feature requests, please contact us at ${SUPPORT_EMAIL} or review our Support page. For security vulnerability reports, please email ${SECURITY_EMAIL}. We provide email support on a best-effort basis (typically replying within one business day) and may deliver updates, bug fixes, or improvements through the Atlassian Marketplace and Forge deployment channels.`,
         ],
       },
       {
@@ -611,7 +805,7 @@ const en = {
         paragraphs: [
           'We may update these Terms when required by product, platform, or legal changes. Continued use of the App after updated Terms take effect constitutes acceptance of the revised Terms.',
           'These Terms are governed by the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG), without prejudice to mandatory statutory rights.',
-          `Vendor contact: ${profile.company} (${profile.name}), Hamburg, Germany · ${profile.email}.`,
+          `Vendor contact: ${profile.company} (${profile.name}), Hamburg, Germany · Support: ${SUPPORT_EMAIL} · Security: ${SECURITY_EMAIL} · Legal: ${profile.email}.`,
         ],
       },
     ] satisfies LegalSection[],
@@ -630,6 +824,7 @@ const de: BlockerIndicatorCopy = {
     docs: 'Doku',
     support: 'Support',
     privacy: 'Datenschutz',
+    security: 'Sicherheit',
     terms: 'AGB / EULA',
   },
   meta: {
@@ -653,6 +848,11 @@ const de: BlockerIndicatorCopy = {
       description:
         'Datenschutzerklärung für Blocker Indicator for Jira Cloud von Sprotte Development. 100 % Runs on Atlassian Forge App ohne externe Server, ohne Tracking und ohne Speicherung personenbezogener Daten.',
     },
+    security: {
+      title: `Sicherheitsrichtlinie - ${APP_NAME} | ${profile.company}`,
+      description:
+        'Sicherheitsrichtlinie und technische Sicherheitsdokumentation für Blocker Indicator for Jira Cloud von Sprotte Development: Runs-on-Atlassian-Forge-Architektur, Berechtigungsprüfungen, eng begrenzte Jira-Schreibzugriffe, Forge Key-Value Storage und Meldung von Schwachstellen.',
+    },
     terms: {
       title: `Nutzungsbedingungen (EULA) - ${APP_NAME} | ${profile.company}`,
       description:
@@ -662,15 +862,18 @@ const de: BlockerIndicatorCopy = {
   common: {
     vendorLabel: 'Anbieter',
     vendorValue: `${profile.company} (${profile.name})`,
-    contactLabel: 'Support- & Datenschutzkontakt',
+    contactLabel: 'Support-Kontakt',
+    privacyContactLabel: 'Datenschutz- & Sicherheitskontakt',
+    securityContactLabel: 'Sicherheitskontakt',
     platformLabel: 'Plattform',
     platformValue: '100 % Atlassian Forge (Runs on Atlassian)',
     lastUpdatedLabel: 'Stand',
-    lastUpdatedDate: '24. November 2026',
+    lastUpdatedDate: '18. Dezember 2026',
     emailSupportSubject: `${APP_NAME} - Support-Anfrage`,
     emailBugSubject: `${APP_NAME} - Fehlerbericht`,
     emailFeatureSubject: `${APP_NAME} - Feature-Wunsch`,
     emailPrivacySubject: `${APP_NAME} - Datenschutz- / DSGVO-Anfrage`,
+    emailSecuritySubject: `${APP_NAME} - Sicherheitsmeldung`,
     onThisPage: 'Auf dieser Seite',
     documentLabel: 'Seiten & Rechtliches',
   },
@@ -740,12 +943,17 @@ const de: BlockerIndicatorCopy = {
         {
           key: 'support',
           title: 'Support & Kontakt',
-          text: 'Direkter E-Mail-Support über tony@sprotte.dev, Reaktionszeiten, Checkliste für Fehlerberichte und Troubleshooting-FAQ.',
+          text: `Direkter E-Mail-Support über ${SUPPORT_EMAIL}, Reaktionszeiten, Checkliste für Fehlerberichte und Troubleshooting-FAQ.`,
         },
         {
           key: 'privacy',
           title: 'Datenschutzerklärung',
           text: 'Alle Details zur Runs-on-Atlassian-Architektur, minimalen Forge-Scopes, Datenspeicherung, Löschung und DSGVO.',
+        },
+        {
+          key: 'security',
+          title: 'Sicherheitsrichtlinie (Security Policy)',
+          text: 'Technische Sicherheitsdokumentation: Forge-Architektur, Berechtigungsprüfungen, begrenzte Jira-Schreibzugriffe, Speicherung, Sicherheitsmaßnahmen und Meldung von Schwachstellen.',
         },
         {
           key: 'terms',
@@ -899,13 +1107,14 @@ const de: BlockerIndicatorCopy = {
       },
       {
         label: 'Support-Kanal',
-        value: profile.email,
+        value: SUPPORT_EMAIL,
         note: 'Direkter E-Mail-Support auf Deutsch oder Englisch. Keine Bots, keine mehrstufigen Warteschlangen.',
       },
     ],
     channelsTitle: 'E-Mail senden',
     channelsText:
       'Wähle eine passende Vorlage oder kopiere die E-Mail-Adresse. Mit den Angaben aus den Checklisten können wir dein Anliegen meist schon mit der ersten Antwort lösen.',
+    securityNote: 'Für Schwachstellenmeldungen oder Sicherheitsvorfälle kontaktiere bitte',
     bugReport: {
       title: 'Fehlerbericht (Bug Report)',
       cta: 'Fehler per E-Mail melden',
@@ -1037,7 +1246,7 @@ const de: BlockerIndicatorCopy = {
         title: '1. Anbieter & Datenschutzkontakt',
         paragraphs: [
           `${APP_NAME} wird bereitgestellt von ${profile.company} (${profile.name}), Hamburg, Deutschland („Anbieter“, „wir“).`,
-          `Bei Fragen zum Datenschutz oder zur Sicherheit erreichst du uns per E-Mail unter ${profile.email}. Innerhalb eurer Jira-Cloud-Instanz bleibt eure Organisation datenschutzrechtlich Verantwortlicher für sämtliche in Jira verarbeiteten Inhalte.`,
+          `Bei Fragen zum Datenschutz oder zur Sicherheit erreichst du uns per E-Mail unter ${SECURITY_EMAIL}. Für allgemeinen Produkt-Support wende dich bitte an ${SUPPORT_EMAIL}. Innerhalb eurer Jira-Cloud-Instanz bleibt eure Organisation datenschutzrechtlich Verantwortlicher für sämtliche in Jira verarbeiteten Inhalte.`,
         ],
       },
       {
@@ -1074,6 +1283,7 @@ const de: BlockerIndicatorCopy = {
         paragraphs: [
           'Da Blocker Indicator for Jira ohne externe Infrastruktur und ohne externen Egress betrieben wird, werden Transport- und Speicherverschlüsselung, Mandantentrennung, Authentifizierung und Data Residency direkt durch Atlassian Cloud und Atlassian Forge gemäß eurem Jira-Cloud-Tarif gewährleistet.',
           'Das Epic-Blocker-Panel liest Vorgänge im Kontext des angemeldeten Users, sodass bestehende Jira-Projekt- und Vorgangsberechtigungen jederzeit eingehalten werden.',
+          'Technische Details zu Berechtigungen, Jira-Schreibzugriffen, Speicherung und der Meldung von Schwachstellen beschreibt unsere Sicherheitsrichtlinie.',
         ],
       },
       {
@@ -1081,7 +1291,7 @@ const de: BlockerIndicatorCopy = {
         title: '6. Betroffenenrechte (DSGVO)',
         paragraphs: [
           'Betroffene Personen haben nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch sowie ein Beschwerderecht bei einer zuständigen Datenschutzaufsichtsbehörde.',
-          `Blocker Indicator for Jira speichert keine personenbezogenen Nutzerdaten, und Sprotte Development hat keinen Zugriff auf Daten innerhalb eurer Jira-Cloud-Instanz. Anfragen zu Jira-Vorgangsdaten werden unmittelbar über euren Jira-Site-Administrator bearbeitet. Bei Fragen zu dieser Datenschutzerklärung wende dich jederzeit per E-Mail an ${profile.email}.`,
+          `Blocker Indicator for Jira speichert keine personenbezogenen Nutzerdaten, und Sprotte Development hat keinen Zugriff auf Daten innerhalb eurer Jira-Cloud-Instanz. Anfragen zu Jira-Vorgangsdaten werden unmittelbar über euren Jira-Site-Administrator bearbeitet. Bei Fragen zu dieser Datenschutzerklärung wende dich jederzeit per E-Mail an ${SECURITY_EMAIL}.`,
         ],
       },
       {
@@ -1092,7 +1302,179 @@ const de: BlockerIndicatorCopy = {
         ],
       },
     ],
-    relatedLinkLabel: 'Siehe auch: Nutzungsbedingungen (EULA)',
+    relatedLinkLabel: 'Siehe auch: Sicherheitsrichtlinie',
+  },
+  security: {
+    eyebrow: 'Sicherheit & Vertrauen · Dokumentation',
+    title: 'Sicherheitsrichtlinie',
+    subtitle: `Sicherheitsdokumentation & Architektur für ${APP_NAME} (Jira-Cloud-App)`,
+    intro: `Diese Sicherheitsrichtlinie beschreibt Architektur, Zugriffsmodell, Datenverarbeitung und den Umgang mit Schwachstellen bei ${APP_NAME}. Die App ist zu 100 % nativ auf Atlassian Forge nach dem Modell „Runs on Atlassian“ gebaut: Ihr gesamter Code läuft auf von Atlassian betriebener Infrastruktur, und sie sendet keine Netzwerkanfragen an Ziele außerhalb deiner Jira-Cloud-Site.`,
+    atAGlance: [
+      {
+        title: '100 % Runs on Atlassian',
+        text: 'Nur Forge-Funktionen, Forge Key-Value Storage und eine Forge-Queue. Keine externen Server, keine Egress-Berechtigungen, keine Web Triggers.',
+      },
+      {
+        title: 'Geprüfte Berechtigungen',
+        text: 'Einstellungen und Syncs erfordern Jira- oder Projekt-Adminrechte, geprüft als angemeldeter User. Das Epic-Panel liest Jira per asUser().',
+      },
+      {
+        title: 'Eng begrenzte Schreibzugriffe',
+        text: 'Die App schreibt nur das Feld Blocked Status, optional das Feld Flagged und eine technische Issue Property.',
+      },
+    ],
+    controlsTitle: 'Sicherheitsarchitektur & Maßnahmen im Überblick',
+    controlsIntro:
+      'Die wichtigsten technischen Maßnahmen, wie sie im App-Code und im Forge-Manifest umgesetzt sind, für den Atlassian Marketplace Review und Sicherheitsbewertungen von Kunden:',
+    controlsHeader: 'security-profile · Atlassian Forge (Runs on Atlassian)',
+    controls: [
+      {
+        area: 'Runtime & Egress',
+        badge: 'Kein Egress',
+        detail:
+          'Der gesamte Backend-Code läuft als Atlassian-Forge-Funktionen (Node.js 24 Runtime). Das Manifest deklariert keine externen Fetch-Berechtigungen, kein Forge Remote und keine Web Triggers, und der Code sendet Anfragen ausschließlich an deine Jira-Cloud-Site.',
+      },
+      {
+        area: 'Zugriff über die UI',
+        badge: 'Admin-geprüft',
+        detail:
+          'Bevor Einstellungen gelesen oder geändert oder ein Sync gestartet wird, ruft die App die Jira-API „My Permissions“ als angemeldeter User (asUser()) auf und verlangt Jira-Administratorrechte (globale Einstellungen) bzw. Projekt-Administratorrechte (Projekteinstellungen).',
+      },
+      {
+        area: 'Epic Blocker Panel',
+        badge: 'asUser()',
+        detail:
+          'Child-Issues eines Epics und ihre Blocker werden per asUser() abgefragt, sodass das Panel nur Vorgänge zeigt, die der angemeldete User in Jira sehen darf.',
+      },
+      {
+        area: 'Hintergrund-Automatisierung',
+        badge: 'asApp()',
+        detail:
+          'Jira-Event-Trigger und die Batch-Sync-Queue laufen ohne User-Kontext und nutzen asApp(), um Verknüpfungen und Status zu lesen und die Anzeigen zu schreiben. In UI-Resolvern wird asApp() erst nach bestandener Administrator-Prüfung aufgerufen.',
+      },
+      {
+        area: 'Jira-Schreibzugriffe',
+        badge: 'Klar begrenzt',
+        detail:
+          'Geschrieben werden nur das App-eigene Feld Blocked Status (ohne Changelog-Eintrag), bei aktiviertem Auto-Flagging das native Feld Flagged (mit deaktivierten Benachrichtigungen) sowie die Issue Property jira-blocker-indicator.flag-managed.',
+      },
+      {
+        area: 'Zugangsdaten & Secrets',
+        badge: 'Keine gespeichert',
+        detail:
+          'Die App fordert und speichert niemals API-Tokens, Passwörter, OAuth-Zugangsdaten oder andere Secrets. Die Authentifizierung übernimmt vollständig Atlassian.',
+      },
+      {
+        area: 'Speicherung',
+        badge: 'Forge KVS',
+        detail:
+          'Einstellungen, Projekt-Overrides, gecachte Feld-IDs und der Sync-Job-Status liegen im Atlassian-gehosteten Forge Key-Value Storage. Es werden keine personenbezogenen Nutzerdaten gespeichert.',
+      },
+    ],
+    sections: [
+      {
+        id: 'architecture',
+        title: '1. Architektur (100 % Runs on Atlassian)',
+        paragraphs: [
+          `${APP_NAME} ist eine native Atlassian-Forge-App. Sie besteht aus einem App-eigenen, schreibgeschützten Custom Field (Blocked Status), einer Admin-Seite, einer Projekteinstellungsseite und einem Epic-Issue-Panel auf Basis von Atlassian UI Kit sowie Backend-Funktionen auf der Forge-Node.js-24-Runtime: einem Resolver für die UI, einem Jira-Produkt-Trigger für Vorgangs- und Verknüpfungsänderungen und einem Forge-Queue-Consumer für Batch-Syncs.`,
+          'Sprotte Development betreibt für die App keine externen Server, Datenbanken oder Relay-Dienste.',
+        ],
+        bullets: [
+          'Native Forge-Compute: Die gesamte serverseitige Logik läuft in von Atlassian betriebenen Forge-Funktionen.',
+          'Nativer Forge-Speicher: Dauerhaft gespeicherte App-Daten liegen im Forge Key-Value Storage, isoliert auf deine Jira-Cloud-Site.',
+          'Kein externer Egress: Das Manifest deklariert keine externen Fetch-Berechtigungen, und der Code ruft ausschließlich die Jira-REST-API deiner Site auf.',
+          'Kein Forge Remote, keine Web Triggers: Es gibt keine Remote-Backends und keine eingehenden Webhook-Endpunkte.',
+          'Keine Tracker von Drittanbietern: Die App bindet keine Analyse-, Telemetrie- oder Error-Tracking-Dienste ein. Ihre Laufzeitabhängigkeiten beschränken sich auf die Atlassian-Forge-SDK-Pakete und React.',
+        ],
+      },
+      {
+        id: 'auth-least-privilege',
+        title: '2. Authentifizierung, Autorisierung & Least Privilege',
+        paragraphs: [
+          'Authentifizierung und Sitzungen werden von Atlassian Jira Cloud und der Forge-Plattform verwaltet. Die App hat keinen eigenen Login und fragt nie nach externen Zugangsdaten.',
+          `${APP_NAME} ist keine reine Lese-App: Sie pflegt Blocker-Anzeigen an Jira-Vorgängen. Sie fordert vier Forge-Scopes an und nutzt jeden für einen klar definierten Zweck:`,
+        ],
+        bullets: [
+          'read:jira-work: Liest Vorgänge, Verknüpfungen, Status, Lösungen, Projekte, Link-Typen und Feld-Metadaten, die zur Berechnung der Blocker nötig sind.',
+          'write:jira-work: Setzt oder entfernt bei aktiviertem Auto-Flagging das native Jira-Feld Flagged und schreibt bzw. löscht die Issue Property jira-blocker-indicator.flag-managed.',
+          'write:app-data:jira: Schreibt den berechneten Wert (z. B. Blocked (2) oder leer) in das App-eigene Custom Field Blocked Status.',
+          'storage:app: Liest und schreibt App-Einstellungen und Sync-Status im Forge Key-Value Storage.',
+          'Admin-Prüfungen: Globale Einstellungen, globaler Sync und das Zurücksetzen von Projekt-Overrides erfordern Jira-Administratorrechte. Projekteinstellungen und Projekt-Syncs erfordern Projekt-Administratorrechte (oder Jira-Administratorrechte) für das jeweilige Projekt.',
+          'Kontextgebundene Prüfungen: Projekteinstellungen übernehmen das Projekt aus dem Forge-Kontext der Jira-Seite, auf der sie geöffnet werden, und die Administrator-Prüfung erfolgt immer für genau das Projekt, auf das sich die Anfrage bezieht.',
+          'User-bezogenes Lesen: Das Epic Blocker Panel liest Child-Issues und Blocker-Details per asUser(), sodass Jira-Leserechte und Sicherheitsstufen greifen.',
+          'Keine Scopes für Nutzerdaten: Die App fordert keine Scopes zum Lesen von Nutzerprofilen oder E-Mail-Adressen an.',
+        ],
+      },
+      {
+        id: 'storage-residency',
+        title: '3. Datenspeicherung, Verschlüsselung & Data Residency',
+        paragraphs: [
+          'Die App speichert ausschließlich technische Konfigurations- und Statusdaten im Atlassian-gehosteten Forge Key-Value Storage: globale Einstellungen (aktive Anzeigen, Blocker-Link-Typen, Erledigt-Regel), Projekt-Overrides (Projekt-Key und -ID, Override-Modus, eigene Einstellungen), gecachte Jira-Feld-IDs sowie den Status des jeweils letzten Sync-Jobs (Job-ID, Projekt-Keys, Zähler, Zeitstempel und ggf. die letzte Fehlermeldung).',
+          'In Jira selbst schreibt die App den Wert des Felds Blocked Status, das native Feld Flagged (falls aktiviert) und die Issue Property jira-blocker-indicator.flag-managed, die nur einen Boolean-Wert und einen Zeitstempel enthält.',
+          'Vorgangsdaten, die zur Auswertung der Blocker nötig sind (Issue-Keys, Verknüpfungen, Status, Lösungen), werden während eines Funktionsaufrufs im Arbeitsspeicher verarbeitet und von der App nicht dauerhaft gespeichert, abgesehen von einem Issue- oder Projekt-Key, der in der letzten Sync-Fehlermeldung stehen kann. Die App speichert keine Benutzernamen, E-Mail-Adressen, Atlassian-Account-IDs, Kommentare, Zusammenfassungen oder Beschreibungen.',
+          'Transport- und Speicherverschlüsselung, Mandantentrennung und Data Residency für den Forge-gehosteten Speicher werden von Atlassian Cloud und Atlassian Forge bereitgestellt und verwaltet. Sprotte Development betreibt für die App keine eigenen Speicherorte.',
+        ],
+      },
+      {
+        id: 'app-security',
+        title: '4. Sicherheitsmaßnahmen in der Anwendung',
+        paragraphs: ['In der App umgesetzte Maßnahmen für sicheren Code:'],
+        bullets: [
+          'Schutz vor JQL-Injection: Projekt- und Epic-Keys werden vor der Verwendung in JQL maskiert und in Anführungszeichen gesetzt. Listen verknüpfter Issue-IDs akzeptieren nur numerische IDs.',
+          'Sichere REST-Pfade: Alle Jira-API-Pfade werden mit dem route-Template-Helper von Forge gebaut, der dynamische Werte kodiert.',
+          'Eingabevalidierung: Einstellungen werden vor dem Speichern gegen erlaubte Werte geprüft (Erledigt-Regel, Link-Richtung, Override-Modus).',
+          'Keine HTML-Injection: Die UI wird nativ mit Atlassian-UI-Kit-Komponenten gerendert. Die App liefert kein eigenes HTML aus und nutzt kein innerHTML.',
+          'Schutz vor Schleifen: Jira-Events, die die App selbst ausgelöst hat, werden ignoriert, sodass die App nie erneut auf eigene Schreibzugriffe reagiert.',
+          'Manuelle Entscheidungen bleiben erhalten: Die App entfernt nur Jira-Flags, die sie selbst gesetzt hat (erkennbar an der Issue Property flag-managed), niemals von Usern gesetzte Flags.',
+          'Lizenzprüfung mit Fail-Closed: In Produktion verarbeiten Resolver, Trigger und Sync-Jobs keine Jira-Daten, solange die Installation keine aktive Atlassian-Marketplace-Lizenz hat.',
+        ],
+      },
+      {
+        id: 'logging-dependencies',
+        title: '5. Logging & Abhängigkeiten',
+        paragraphs: [
+          'Backend-Funktionen schreiben zur Fehleranalyse Betriebs-Logeinträge in den Logging-Dienst von Atlassian Forge. Diese enthalten technische Kennungen und Ergebnisse, etwa Issue-Keys oder -IDs, Projekt-Keys, Sync-Zähler und Fehlermeldungen der Jira-API. Zusammenfassungen, Beschreibungen, Kommentare oder Nutzerdaten schreibt die App nicht in ihre Logs.',
+          'Die App hat nur wenige Abhängigkeiten: Zur Laufzeit nutzt sie die offiziellen Atlassian-Forge-SDK-Pakete (@forge/api, @forge/bridge, @forge/events, @forge/kvs, @forge/react, @forge/resolver) und React. Sie nutzt keine HTTP-Clients, Analyse- oder Tracking-Bibliotheken von Drittanbietern.',
+        ],
+      },
+      {
+        id: 'deletion-retention',
+        title: '6. Löschung & Aufbewahrung',
+        paragraphs: [
+          'Kunden behalten die Kontrolle über die Daten, die die App speichert und schreibt:',
+        ],
+        bullets: [
+          'Projekt-Overrides: Administratoren können einen Projekt-Override jederzeit zurücksetzen; der gespeicherte Datensatz wird dabei gelöscht.',
+          'Sync-Status: Gespeichert wird nur der jeweils letzte Sync-Job (ein Datensatz für den globalen Sync und einer pro Projekt); jeder neue Sync überschreibt den vorherigen Status.',
+          'Flag-Property: Entfernt die App ein von ihr gesetztes Flag, löscht sie auch die Issue Property jira-blocker-indicator.flag-managed.',
+          'Deinstallation: Deinstalliert ein Jira-Site-Administrator die App, löscht Atlassian die Daten im Forge Key-Value Storage gemäß den Atlassian-Cloud-Aufbewahrungsrichtlinien.',
+          'In Jira geschriebene Daten: Die App hat keine Deinstallationsroutine, die Vorgänge bearbeitet. Von ihr gesetzte Flagged-Werte und flag-managed Issue Properties bleiben reguläre Jira-Daten und können von euren Jira-Administratoren entfernt werden.',
+          'Keine Kopien außerhalb der Plattform: Da Sprotte Development keine externen Server betreibt, existieren keine Kopien von Kundendaten außerhalb von Atlassian Cloud.',
+        ],
+      },
+      {
+        id: 'vulnerability-support',
+        title: '7. Meldung von Schwachstellen, Sicherheitsvorfälle & Support',
+        paragraphs: [
+          `Wir unterstützen eine verantwortungsvolle Offenlegung (Responsible Disclosure) potenzieller Sicherheitslücken durch Kunden, Administratoren und Sicherheitsforschende. Bitte melde vermutete Schwachstellen oder Sicherheitsvorfälle direkt an ${SECURITY_EMAIL} mit einer klaren Beschreibung, Schritten zur Reproduktion und einer Einschätzung der möglichen Auswirkungen.`,
+          `Für allgemeine Produktfragen, Hilfe bei der Einrichtung oder Fehlerberichte erreichst du uns unter ${SUPPORT_EMAIL}. Unsere Supportzeiten sind Montag bis Freitag, 09:00 bis 17:00 Uhr MEZ (außer an deutschen Feiertagen).`,
+          'Sprotte Development verpflichtet sich zu zeitnaher Analyse, Behebung von Schwachstellen und transparenter Kundenkommunikation im Einklang mit der Atlassian Marketplace Security Bug Fix Policy und den Atlassian-Richtlinien zum Security Incident Management. Wir bitten Meldende, uns vor einer Veröffentlichung angemessen Zeit für Analyse und Behebung zu geben.',
+        ],
+      },
+    ],
+    contactBox: {
+      title: 'Sicherheits- & Support-Kontakte',
+      subtitle:
+        'Erreiche direkt den passenden Kanal für Schwachstellenmeldungen, Sicherheitsvorfälle, Datenschutzanfragen oder den alltäglichen Produkt-Support.',
+      securityLabel: 'Sicherheit & Datenschutz',
+      securityHint:
+        'Responsible Disclosure, Sicherheitsvorfälle, Sicherheitsfragebögen und Datenschutzanfragen',
+      supportLabel: 'Allgemeiner Support',
+      supportHint: 'Produktfragen, Hilfe bei der Einrichtung, Fehlerberichte und Feature-Wünsche',
+      hoursLabel: 'Supportzeiten',
+      hoursValue: 'Montag bis Freitag, 09:00 bis 17:00 Uhr MEZ (außer an deutschen Feiertagen)',
+    },
+    relatedLinkLabel: 'Siehe auch: Datenschutzerklärung',
   },
   terms: {
     eyebrow: 'Rechtliches · Endbenutzer-Lizenzvertrag',
@@ -1147,7 +1529,7 @@ const de: BlockerIndicatorCopy = {
         id: 'support',
         title: '6. Support & Updates',
         paragraphs: [
-          `Für Support-Anfragen, Fehlerberichte und Feature-Wünsche erreichst du uns per E-Mail unter ${profile.email} oder über unsere Support-Seite. Support erfolgt nach bestem Bemühen per E-Mail (in der Regel mit Antwort innerhalb eines Werktags). Updates, Fehlerbehebungen und Weiterentwicklungen können über den Atlassian Marketplace bzw. Atlassian Forge bereitgestellt werden.`,
+          `Für Support-Anfragen, Fehlerberichte und Feature-Wünsche erreichst du uns per E-Mail unter ${SUPPORT_EMAIL} oder über unsere Support-Seite. Für Schwachstellenmeldungen wende dich bitte an ${SECURITY_EMAIL}. Support erfolgt nach bestem Bemühen per E-Mail (in der Regel mit Antwort innerhalb eines Werktags). Updates, Fehlerbehebungen und Weiterentwicklungen können über den Atlassian Marketplace bzw. Atlassian Forge bereitgestellt werden.`,
         ],
       },
       {
@@ -1173,7 +1555,7 @@ const de: BlockerIndicatorCopy = {
         paragraphs: [
           'Wir können diese Bedingungen anpassen, wenn produktbezogene, plattformseitige oder rechtliche Änderungen dies erfordern. Die fortgesetzte Nutzung nach Inkrafttreten aktualisierter Bedingungen gilt als Zustimmung.',
           'Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG), soweit keine zwingenden gesetzlichen Schutzvorschriften entgegenstehen.',
-          `Anbieterkontakt: ${profile.company} (${profile.name}), Hamburg, Deutschland · ${profile.email}.`,
+          `Anbieterkontakt: ${profile.company} (${profile.name}), Hamburg, Deutschland · Support: ${SUPPORT_EMAIL} · Sicherheit: ${SECURITY_EMAIL} · Rechtliches: ${profile.email}.`,
         ],
       },
     ],
