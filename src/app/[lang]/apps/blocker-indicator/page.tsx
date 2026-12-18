@@ -27,6 +27,7 @@ const pageCardIcons = {
   docs: BookOpen,
   support: LifeBuoy,
   privacy: ShieldCheck,
+  security: Lock,
   terms: FileText,
 };
 

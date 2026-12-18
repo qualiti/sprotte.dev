@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
+import { APP_SLUG, SUPPORT_EMAIL, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
 import { mailto } from '@/app/content';
 import { AppShell, buildBlockerIndicatorMetadata } from '../AppShell';
 import {
@@ -30,7 +30,7 @@ export default async function BlockerIndicatorTermsPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { terms, common } = getBlockerIndicatorCopy(lang);
-  const contactHref = mailto(common.emailSupportSubject);
+  const contactHref = mailto(common.emailSupportSubject, '', SUPPORT_EMAIL);
 
   const toc = terms.sections.map((section) => ({
     id: section.id,
