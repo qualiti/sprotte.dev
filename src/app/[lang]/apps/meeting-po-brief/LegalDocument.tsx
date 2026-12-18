@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
-import { LAST_UPDATED_ISO, type MeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
-import { profile } from '@/app/content';
+import {
+  LAST_UPDATED_ISO,
+  SUPPORT_EMAIL,
+  type MeetingPoBriefCopy,
+} from '@/i18n/apps/meeting-po-brief';
 import { LegalToc, type TocItem } from './LegalToc';
 
 type LegalSectionData = MeetingPoBriefCopy['terms']['sections'][number];
@@ -19,24 +22,28 @@ export function LegalHero({
   subtitle,
   common,
   contactHref,
+  contactEmail = SUPPORT_EMAIL,
+  contactLabel,
 }: {
   eyebrow: string;
   title: string;
   subtitle: string;
   common: MeetingPoBriefCopy['common'];
   contactHref: string;
+  contactEmail?: string;
+  contactLabel?: string;
 }) {
   const facts: { label: string; value: ReactNode }[] = [
     { label: common.vendorLabel, value: common.vendorValue },
     {
-      label: common.contactLabel,
+      label: contactLabel ?? common.contactLabel,
       value: (
         <a
           href={contactHref}
           className="inline-flex items-center gap-1.5 text-(--au-blue) underline-offset-4 hover:underline"
         >
           <Mail className="size-3.5" />
-          {profile.email}
+          {contactEmail}
         </a>
       ),
     },
@@ -169,10 +176,12 @@ export function LegalFooterNav({
   relatedHref,
   relatedLabel,
   contactHref,
+  contactEmail = SUPPORT_EMAIL,
 }: {
   relatedHref: string;
   relatedLabel: string;
   contactHref: string;
+  contactEmail?: string;
 }) {
   return (
     <div className="mt-14 grid gap-3 sm:grid-cols-2">
@@ -189,7 +198,7 @@ export function LegalFooterNav({
       >
         <span className="inline-flex items-center gap-2">
           <Mail className="size-4" />
-          {profile.email}
+          {contactEmail}
         </span>
         <ArrowRight className="size-4 shrink-0 transition group-hover:translate-x-0.5" />
       </a>

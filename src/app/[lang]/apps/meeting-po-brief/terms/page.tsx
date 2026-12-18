@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
+import { APP_SLUG, SUPPORT_EMAIL, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
 import { mailto } from '@/app/content';
 import { AppShell, buildMeetingPoBriefMetadata } from '../AppShell';
 import {
@@ -30,7 +30,7 @@ export default async function MeetingPoBriefTermsPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { terms, common } = getMeetingPoBriefCopy(lang);
-  const contactHref = mailto(common.emailSupportSubject);
+  const contactHref = mailto(common.emailSupportSubject, '', SUPPORT_EMAIL);
 
   const toc = terms.sections.map((section) => ({
     id: section.id,

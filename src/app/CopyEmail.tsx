@@ -4,7 +4,7 @@ import { Check, Copy } from 'lucide-react';
 import { useChatDictionary } from '@/i18n/chat';
 import { profile } from './content';
 
-export function CopyEmail() {
+export function CopyEmail({ email = profile.email }: { email?: string }) {
   const t = useChatDictionary().copyEmail;
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const resetRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -13,7 +13,7 @@ export function CopyEmail() {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      await navigator.clipboard.writeText(email);
       setStatus('copied');
     } catch {
       setStatus('failed');

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft, Mail, Shield } from 'lucide-react';
 import { locales, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import {
   APP_NAME,
   APP_SLUG,
+  SECURITY_EMAIL,
+  SUPPORT_EMAIL,
   getMeetingPoBriefCopy,
   type AppPageKey,
 } from '@/i18n/apps/meeting-po-brief';
@@ -21,6 +23,7 @@ const socials = [
 const pagePaths: Record<AppPageKey, string> = {
   overview: APP_SLUG,
   privacy: `${APP_SLUG}/privacy`,
+  security: `${APP_SLUG}/security`,
   terms: `${APP_SLUG}/terms`,
 };
 
@@ -65,6 +68,7 @@ export function AppShell({
   const navItems: { key: AppPageKey; href: string; label: string }[] = [
     { key: 'overview', href: `/${lang}${pagePaths.overview}`, label: copy.nav.overview },
     { key: 'privacy', href: `/${lang}${pagePaths.privacy}`, label: copy.nav.privacy },
+    { key: 'security', href: `/${lang}${pagePaths.security}`, label: copy.nav.security },
     { key: 'terms', href: `/${lang}${pagePaths.terms}`, label: copy.nav.terms },
   ];
 
@@ -74,7 +78,7 @@ export function AppShell({
       <a
         href={item.href}
         aria-current={isActive ? 'page' : undefined}
-        className={`grid h-8 place-items-center rounded-full px-3.5 whitespace-nowrap transition ${
+        className={`grid h-8 place-items-center rounded-full px-3 whitespace-nowrap transition lg:px-3.5 ${
           isActive
             ? 'bg-white text-(--au-ink) shadow-[0_1px_2px_rgb(11_18_32/0.08),0_0_0_1px_rgb(11_18_32/0.06)]'
             : 'text-(--au-muted) hover:text-(--au-ink)'
@@ -186,11 +190,20 @@ export function AppShell({
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
-                    href={mailto(copy.common.emailSupportSubject)}
+                    href={mailto(copy.common.emailSupportSubject, '', SUPPORT_EMAIL)}
                     className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
                   >
                     <Mail className="size-3.5" />
-                    {profile.email}
+                    {SUPPORT_EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={mailto(copy.common.emailSecuritySubject, '', SECURITY_EMAIL)}
+                    className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
+                  >
+                    <Shield className="size-3.5" />
+                    {SECURITY_EMAIL}
                   </a>
                 </li>
                 <li>

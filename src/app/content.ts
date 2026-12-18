@@ -72,10 +72,10 @@ export const projects: Project[] = [
   },
 ];
 
-/** Builds a mailto: link, optionally with a prefilled subject and body. */
-export function mailto(subject?: string, body = '') {
-  if (!subject) return `mailto:${profile.email}`;
+/** Builds a mailto: link, optionally with a prefilled subject, body, and recipient address. */
+export function mailto(subject?: string, body = '', address = profile.email) {
+  if (!subject) return `mailto:${address}`;
   const params = new URLSearchParams({ subject, body });
   // URLSearchParams encodes spaces as "+", which mail clients show literally.
-  return `mailto:${profile.email}?${params.toString().replace(/\+/g, '%20')}`;
+  return `mailto:${address}?${params.toString().replace(/\+/g, '%20')}`;
 }
