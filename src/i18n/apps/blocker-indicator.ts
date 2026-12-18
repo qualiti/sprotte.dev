@@ -685,7 +685,7 @@ const en = {
         id: 'logging-dependencies',
         title: '5. Logging & Dependencies',
         paragraphs: [
-          'Backend functions write operational log entries to the Atlassian Forge logging service for troubleshooting. These entries contain technical identifiers and outcomes, such as issue keys or IDs, project keys, sync counters, and Jira API error messages. The app does not write issue summaries, descriptions, comments, or user details to its logs.',
+          "Backend functions write only technical error entries to the Atlassian Forge logging service: the error type, the HTTP status code, and counters such as retry attempts. The app does not log issue keys or IDs, project keys, Jira API error messages, issue content, or user details. Detailed sync errors are stored only in the app's Forge storage and shown to your Jira administrators in the sync status.",
           'The app has a small dependency footprint: its runtime dependencies are the official Atlassian Forge SDK packages (@forge/api, @forge/bridge, @forge/events, @forge/kvs, @forge/react, @forge/resolver) and React. It uses no third-party HTTP clients, analytics, or tracking libraries.',
         ],
       },
@@ -1433,7 +1433,7 @@ const de: BlockerIndicatorCopy = {
         id: 'logging-dependencies',
         title: '5. Logging & Abhängigkeiten',
         paragraphs: [
-          'Backend-Funktionen schreiben zur Fehleranalyse Betriebs-Logeinträge in den Logging-Dienst von Atlassian Forge. Diese enthalten technische Kennungen und Ergebnisse, etwa Issue-Keys oder -IDs, Projekt-Keys, Sync-Zähler und Fehlermeldungen der Jira-API. Zusammenfassungen, Beschreibungen, Kommentare oder Nutzerdaten schreibt die App nicht in ihre Logs.',
+          'Backend-Funktionen schreiben nur technische Fehlereinträge in den Logging-Dienst von Atlassian Forge: den Fehlertyp, den HTTP-Statuscode und Zähler wie Wiederholungsversuche. Issue-Keys oder -IDs, Projekt-Keys, Fehlermeldungen der Jira-API, Issue-Inhalte oder Nutzerdaten loggt die App nicht. Detaillierte Sync-Fehler werden nur im Forge-Speicher der App abgelegt und deinen Jira-Admins im Sync-Status angezeigt.',
           'Die App hat nur wenige Abhängigkeiten: Zur Laufzeit nutzt sie die offiziellen Atlassian-Forge-SDK-Pakete (@forge/api, @forge/bridge, @forge/events, @forge/kvs, @forge/react, @forge/resolver) und React. Sie nutzt keine HTTP-Clients, Analyse- oder Tracking-Bibliotheken von Drittanbietern.',
         ],
       },
