@@ -232,6 +232,9 @@ export function AppShell({
               <a href={`/${lang}/imprint`} className="transition hover:text-(--au-ink)">
                 {dict.footer.imprint}
               </a>
+              <a href={`/${lang}/privacy`} className="transition hover:text-(--au-ink)">
+                {dict.footer.websitePrivacy}
+              </a>
               {socials.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}

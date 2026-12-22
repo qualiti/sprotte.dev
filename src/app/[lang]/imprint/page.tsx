@@ -2,14 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
-import { mailto, profile } from '@/app/content';
-import { LanguageSwitch } from '@/app/LanguageSwitch';
+import { address, mailto, profile } from '@/app/content';
 import { SiteFooter } from '@/app/SiteFooter';
+import { SiteHeader } from '@/app/SiteHeader';
 
 const PATH = '/imprint';
-
-/** Kept here, not in the dictionaries, so both languages always show the same address. */
-const address = { street: 'Hammer Steindamm 147', city: '20535 Hamburg' };
 
 export async function generateMetadata({
   params,
@@ -39,22 +36,11 @@ export async function generateMetadata({
 export default async function ImprintPage({ params }: PageProps<'/[lang]/imprint'>) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const dict = getDictionary(lang);
-  const { imprint } = dict;
+  const { imprint } = getDictionary(lang);
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-(--au-line) bg-white/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <a href={`/${lang}`} className="au-display flex items-center gap-2 text-lg font-semibold">
-            <span className="grid size-7 place-items-center rounded-lg bg-(--au-ink) text-xs text-white">
-              TS
-            </span>
-            sprotte.dev
-          </a>
-          <LanguageSwitch current={lang} label={dict.languageSwitch} path={PATH} />
-        </div>
-      </header>
+      <SiteHeader lang={lang} path={PATH} />
 
       <main className="flex-1 py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5">

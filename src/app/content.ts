@@ -15,6 +15,9 @@ export const profile = {
   stack: ['TypeScript', 'React', 'Next.js', 'PostgreSQL', 'Tailwind', 'Remix'],
 };
 
+/** Postal address on the imprint and the privacy policy, the same in both languages. */
+export const address = { street: 'Hammer Steindamm 147', city: '20535 Hamburg' };
+
 export type ProjectId =
   | 'seo-content-generator'
   | 'spotfinder'

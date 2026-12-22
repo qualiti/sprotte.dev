@@ -8,7 +8,7 @@ export const socials = [
   { label: 'GitHub', href: profile.github, icon: Github },
 ];
 
-/** Footer of the home page and the imprint. The app pages bring their own in their AppShell. */
+/** Footer of the home page and the legal pages. The app pages bring their own in their AppShell. */
 export function SiteFooter({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   return (
@@ -17,25 +17,30 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         <p>
           © {new Date().getFullYear()} {profile.company} · {dict.footer.location}
         </p>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <a href={`/${lang}/imprint`} className="transition hover:text-(--au-ink)">
             {dict.footer.imprint}
+          </a>
+          <a href={`/${lang}/privacy`} className="transition hover:text-(--au-ink)">
+            {dict.footer.privacy}
           </a>
           <a href={`/${lang}/apps/meeting-po-brief`} className="transition hover:text-(--au-ink)">
             Meeting PO Brief
           </a>
-          {socials.map(({ label, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-(--au-ink)"
-            >
-              <Icon className="size-4.5" />
-              <span className="sr-only">{label}</span>
-            </a>
-          ))}
+          <div className="flex gap-5">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-(--au-ink)"
+              >
+                <Icon className="size-4.5" />
+                <span className="sr-only">{label}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
