@@ -151,5 +151,16 @@ export const de: Dictionary = {
   },
   footer: {
     location: 'Hamburg',
+    imprint: 'Impressum',
+  },
+  imprint: {
+    metaTitle: 'Impressum | sprotte.dev',
+    metaDescription: 'Impressum von sprotte.dev: Anbieter und Kontakt.',
+    title: 'Impressum',
+    legalBasis: 'Angaben gemäß § 5 DDG',
+    provider: 'Anbieter',
+    country: 'Deutschland',
+    contact: 'Kontakt',
+    email: 'E-Mail',
   },
 };

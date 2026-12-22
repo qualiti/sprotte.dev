@@ -224,6 +224,9 @@ export function AppShell({
               © {new Date().getFullYear()} {profile.company} · {dict.footer.location}
             </p>
             <div className="flex items-center gap-5">
+              <a href={`/${lang}/imprint`} className="transition hover:text-(--au-ink)">
+                {dict.footer.imprint}
+              </a>
               {socials.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}

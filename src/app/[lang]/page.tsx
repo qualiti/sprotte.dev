@@ -3,20 +3,15 @@ import { ArrowRight, ArrowUpRight, Mail, MessagesSquare, Plus, Rocket, Wrench } 
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
-import { Github, Linkedin } from '../BrandIcons';
 import { mailto, profile, projects, type Project } from '../content';
 import { Avatar } from '../Avatar';
 import { ChatProvider, InlineChat, OpenChatButton } from '../ChatWidget';
 import { CopyEmail } from '../CopyEmail';
 import { LanguageSwitch } from '../LanguageSwitch';
+import { SiteFooter, socials } from '../SiteFooter';
 
 /** Icons of the process steps, in the same order as the steps in the dictionaries. */
 const stepIcons = [MessagesSquare, Wrench, Rocket];
-
-const socials = [
-  { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },
-  { label: 'GitHub', href: profile.github, icon: Github },
-];
 
 /** The project shown large in the hero: the first one with a real screenshot and a live link. */
 const featured = projects.find((p): p is Project & { link: string; screenshot: string } =>
@@ -419,30 +414,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </section>
       </main>
 
-      <footer className="border-t border-(--au-line)">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-(--au-muted) sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {profile.company} · {dict.footer.location}
-          </p>
-          <div className="flex items-center gap-5">
-            <a href={`/${lang}/apps/meeting-po-brief`} className="transition hover:text-(--au-ink)">
-              Meeting PO Brief
-            </a>
-            {socials.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-(--au-ink)"
-              >
-                <Icon className="size-4.5" />
-                <span className="sr-only">{label}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} />
+      {/* Lets the footer links scroll clear of the floating chat button and its teaser. */}
+      <div className="h-16" aria-hidden />
     </ChatProvider>
   );
 }
