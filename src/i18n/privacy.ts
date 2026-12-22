@@ -35,7 +35,6 @@ export const PRIVACY_UPDATED_ISO = '2026-12-22';
 const urls = {
   cloudflarePrivacy: 'https://www.cloudflare.com/privacypolicy/',
   cloudflareDpa: 'https://www.cloudflare.com/cloudflare-customer-dpa/',
-  cloudflareRum: 'https://developers.cloudflare.com/speed/observatory/rum-beacon/',
   cloudflareNel: 'https://developers.cloudflare.com/network-error-logging/',
   googlePrivacy: 'https://policies.google.com/privacy',
   googleDpa: 'https://cloud.google.com/terms/data-processing-addendum',
@@ -51,7 +50,7 @@ const en: PrivacyCopy = {
   lastUpdated: 'For the website sprotte.dev. Last updated: December 22, 2026',
   tocTitle: 'On this page',
   intro:
-    'This website has no ads, no accounts and no embedded social media content. It sets one cookie, which remembers your language. Cloudflare delivers the pages and measures how fast they load. If you write to me, your email arrives in a Google Workspace mailbox.',
+    'This website has no ads, no accounts and no embedded social media content. It sets one cookie, which remembers your language. Cloudflare delivers the pages. No analytics script runs in your browser. If you write to me, your email arrives in a Google Workspace mailbox.',
   controller: {
     title: 'Controller',
     lead: 'Responsible for data processing on this website:',
@@ -84,8 +83,8 @@ const en: PrivacyCopy = {
       more: [
         'The request first goes to Cloudflare (Cloudflare, Inc., USA). Cloudflare handles the connection, fends off attacks and passes the request on to the server that runs the website. That server is hosted by Hetzner in Nuremberg, Germany. The website uses your preferred language to send you to the English or German version.',
         'The server logs each request with its time, the requested address, your browser and the page you came from. In place of your IP address, the log contains an address of Cloudflare. This log is deleted after 30 days. Cloudflare states that it keeps its own log data for a limited time.',
-        'I use logs only to operate the website, find errors and keep it secure.',
-        'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a website that works reliably and securely.',
+        'I use logs only to operate the website, find errors and keep it secure. Cloudflare also creates statistics from the requests, for example how many visitors the website has. They show me totals, not individual people.',
+        'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a website that works reliably and securely, and knowing how much it is used.',
       ],
     },
     {
@@ -97,24 +96,6 @@ const en: PrivacyCopy = {
         'The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is to detect and fix outages.',
       ],
       links: [{ label: 'Cloudflare: Network Error Logging', href: urls.cloudflareNel }],
-    },
-    {
-      id: 'web-analytics',
-      title: 'Load time measurement',
-      paragraphs: [
-        'Cloudflare adds a script for Cloudflare Web Analytics to the pages. It is loaded from static.cloudflareinsights.com, measures how fast a page loads and responds in your browser, and sends the results to Cloudflare. The analysis covers:',
-      ],
-      bullets: [
-        'the page you opened and the page you came from',
-        'load and response times',
-        'browser, operating system, type of device and country',
-      ],
-      more: [
-        'Cloudflare states that the script sets no cookies, stores nothing in your browser and does not create a fingerprint of you. Your IP address is transmitted for technical reasons, but Cloudflare states that it does not store it.',
-        'Cloudflare keeps the complete measurements for seven days and only a sample after that. The analysis can be viewed for the past six months.',
-        'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a fast website. You can object to this or block the script with a content blocker. The website works the same without it.',
-      ],
-      links: [{ label: 'Cloudflare: data collected by the script', href: urls.cloudflareRum }],
     },
     {
       id: 'browser-storage',
@@ -152,12 +133,12 @@ const en: PrivacyCopy = {
       title: 'Recipients and countries outside the EU',
       paragraphs: ['These recipients can receive data:'],
       bullets: [
-        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: delivery, protection and load time measurement of the website',
+        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: delivery, protection and visitor statistics of the website',
         'Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland: email mailbox',
         'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany: server in Nuremberg that runs the website',
       ],
       more: [
-        'Cloudflare and Google process the data on my behalf. The basis is their data processing agreements (Art. 28 GDPR).',
+        'Cloudflare, Google and Hetzner process the data on my behalf. The basis is their data processing agreements (Art. 28 GDPR).',
         'Data can also be processed in the USA. The European Commission has decided that companies certified under the EU-U.S. Data Privacy Framework provide an adequate level of protection (Art. 45 GDPR). Cloudflare and Google LLC state that they are certified. If this basis does not apply, the standard contractual clauses of the European Commission do (Art. 46(2)(c) GDPR). You can find them through the agreements linked here.',
       ],
       links: [
@@ -210,7 +191,7 @@ const de: PrivacyCopy = {
   lastUpdated: 'Für die Website sprotte.dev. Stand: 22. Dezember 2026',
   tocTitle: 'Auf dieser Seite',
   intro:
-    'Diese Website zeigt keine Werbung, hat keine Nutzerkonten und bindet keine Inhalte sozialer Netzwerke ein. Sie setzt ein Cookie, das sich deine Sprache merkt. Cloudflare liefert die Seiten aus und misst, wie schnell sie laden. Wenn du mir schreibst, landet deine E-Mail in einem Postfach bei Google Workspace.',
+    'Diese Website zeigt keine Werbung, hat keine Nutzerkonten und bindet keine Inhalte sozialer Netzwerke ein. Sie setzt ein Cookie, das sich deine Sprache merkt. Cloudflare liefert die Seiten aus. In deinem Browser läuft kein Analyse-Skript. Wenn du mir schreibst, landet deine E-Mail in einem Postfach bei Google Workspace.',
   controller: {
     title: 'Verantwortlicher',
     lead: 'Verantwortlich für die Datenverarbeitung auf dieser Website:',
@@ -246,8 +227,8 @@ const de: PrivacyCopy = {
       more: [
         'Die Anfrage geht zuerst an Cloudflare (Cloudflare, Inc., USA). Cloudflare stellt die Verbindung her, wehrt Angriffe ab und leitet die Anfrage an den Server weiter, auf dem die Website läuft. Er steht bei Hetzner in Nürnberg. Anhand deiner bevorzugten Sprache leitet dich die Website zur deutschen oder englischen Fassung.',
         'Der Server protokolliert jeden Aufruf mit Uhrzeit, aufgerufener Adresse, deinem Browser und der Seite, von der du kommst. Statt deiner IP-Adresse steht im Protokoll eine Adresse von Cloudflare. Dieses Protokoll wird nach 30 Tagen gelöscht. Cloudflare speichert eigene Protokolldaten nach eigenen Angaben für begrenzte Zeit.',
-        'Protokolle nutze ich nur für den Betrieb, die Fehlersuche und die Sicherheit der Website.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist eine Website, die zuverlässig und sicher funktioniert.',
+        'Protokolle nutze ich nur für den Betrieb, die Fehlersuche und die Sicherheit der Website. Cloudflare erstellt aus den Aufrufen außerdem Statistiken, zum Beispiel zur Zahl der Besucher. Sie zeigen mir Summen, keine einzelnen Personen.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist eine Website, die zuverlässig und sicher funktioniert, und zu wissen, wie stark sie genutzt wird.',
       ],
     },
     {
@@ -259,29 +240,6 @@ const de: PrivacyCopy = {
         'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Das berechtigte Interesse ist, Ausfälle zu erkennen und zu beheben.',
       ],
       links: [{ label: 'Cloudflare: Network Error Logging (Englisch)', href: urls.cloudflareNel }],
-    },
-    {
-      id: 'web-analytics',
-      title: 'Messung der Ladezeiten',
-      paragraphs: [
-        'Cloudflare fügt den Seiten ein Skript für Cloudflare Web Analytics hinzu. Es wird von static.cloudflareinsights.com geladen, misst in deinem Browser, wie schnell eine Seite lädt und reagiert, und sendet die Ergebnisse an Cloudflare. Die Auswertung umfasst:',
-      ],
-      bullets: [
-        'die aufgerufene Seite und die Seite, von der du kommst',
-        'Lade- und Reaktionszeiten',
-        'Browser, Betriebssystem, Art des Geräts und Land',
-      ],
-      more: [
-        'Nach Angaben von Cloudflare setzt das Skript keine Cookies, speichert nichts in deinem Browser und erstellt keinen digitalen Fingerabdruck von dir. Deine IP-Adresse wird aus technischen Gründen übertragen, von Cloudflare nach eigenen Angaben aber nicht gespeichert.',
-        'Cloudflare bewahrt die vollständigen Messwerte sieben Tage auf, danach nur noch eine Stichprobe. Die Auswertung ist für die vergangenen sechs Monate abrufbar.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist eine schnelle Website. Du kannst der Messung widersprechen oder das Skript mit einem Inhaltsblocker sperren. Die Website funktioniert auch ohne das Skript.',
-      ],
-      links: [
-        {
-          label: 'Cloudflare: Daten, die das Skript erfasst (Englisch)',
-          href: urls.cloudflareRum,
-        },
-      ],
     },
     {
       id: 'browser-storage',
@@ -319,12 +277,12 @@ const de: PrivacyCopy = {
       title: 'Empfänger und Länder außerhalb der EU',
       paragraphs: ['Diese Empfänger können Daten erhalten:'],
       bullets: [
-        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: Auslieferung, Schutz und Messung der Ladezeiten der Website',
+        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: Auslieferung, Schutz und Besucherstatistik der Website',
         'Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland: E-Mail-Postfach',
         'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland: Server in Nürnberg, auf dem die Website läuft',
       ],
       more: [
-        'Cloudflare und Google verarbeiten die Daten in meinem Auftrag. Grundlage sind ihre Verträge zur Auftragsverarbeitung (Art. 28 DSGVO).',
+        'Cloudflare, Google und Hetzner verarbeiten die Daten in meinem Auftrag. Grundlage sind ihre Verträge zur Auftragsverarbeitung (Art. 28 DSGVO).',
         'Daten können auch in den USA verarbeitet werden. Die Europäische Kommission hat entschieden, dass Unternehmen mit einer Zertifizierung nach dem EU-U.S. Data Privacy Framework ein angemessenes Schutzniveau bieten (Art. 45 DSGVO). Cloudflare und Google LLC sind nach eigenen Angaben zertifiziert. Greift diese Grundlage nicht, gelten die Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 Buchst. c DSGVO). Du findest sie über die hier verlinkten Verträge.',
       ],
       links: [
