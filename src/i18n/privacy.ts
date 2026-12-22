@@ -83,7 +83,7 @@ const en: PrivacyCopy = {
       ],
       more: [
         'The request first goes to Cloudflare (Cloudflare, Inc., USA). Cloudflare handles the connection, fends off attacks and passes the request on to the server that runs the website. That server is hosted by Hetzner in Nuremberg, Germany. The website uses your preferred language to send you to the English or German version.',
-        'The server logs each request with its time, the requested address, your browser and the page you came from. In place of your IP address, the log contains an address of Cloudflare. There is no fixed deletion period for this log yet. Cloudflare states that it keeps its own log data for a limited time.',
+        'The server logs each request with its time, the requested address, your browser and the page you came from. In place of your IP address, the log contains an address of Cloudflare. This log is deleted after 30 days. Cloudflare states that it keeps its own log data for a limited time.',
         'I use logs only to operate the website, find errors and keep it secure.',
         'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a website that works reliably and securely.',
       ],
@@ -245,7 +245,7 @@ const de: PrivacyCopy = {
       ],
       more: [
         'Die Anfrage geht zuerst an Cloudflare (Cloudflare, Inc., USA). Cloudflare stellt die Verbindung her, wehrt Angriffe ab und leitet die Anfrage an den Server weiter, auf dem die Website läuft. Er steht bei Hetzner in Nürnberg. Anhand deiner bevorzugten Sprache leitet dich die Website zur deutschen oder englischen Fassung.',
-        'Der Server protokolliert jeden Aufruf mit Uhrzeit, aufgerufener Adresse, deinem Browser und der Seite, von der du kommst. Statt deiner IP-Adresse steht im Protokoll eine Adresse von Cloudflare. Eine feste Löschfrist gibt es für dieses Protokoll bisher nicht. Cloudflare speichert eigene Protokolldaten nach eigenen Angaben für begrenzte Zeit.',
+        'Der Server protokolliert jeden Aufruf mit Uhrzeit, aufgerufener Adresse, deinem Browser und der Seite, von der du kommst. Statt deiner IP-Adresse steht im Protokoll eine Adresse von Cloudflare. Dieses Protokoll wird nach 30 Tagen gelöscht. Cloudflare speichert eigene Protokolldaten nach eigenen Angaben für begrenzte Zeit.',
         'Protokolle nutze ich nur für den Betrieb, die Fehlersuche und die Sicherheit der Website.',
         'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist eine Website, die zuverlässig und sicher funktioniert.',
       ],
