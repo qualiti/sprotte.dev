@@ -154,6 +154,17 @@ export const en = {
   },
   footer: {
     location: 'Hamburg, Germany',
+    imprint: 'Imprint',
+  },
+  imprint: {
+    metaTitle: 'Imprint | sprotte.dev',
+    metaDescription: 'Imprint of sprotte.dev: provider and contact details.',
+    title: 'Imprint',
+    legalBasis: 'Information according to § 5 DDG (German Digital Services Act)',
+    provider: 'Provider',
+    country: 'Germany',
+    contact: 'Contact',
+    email: 'Email',
   },
 };
 
