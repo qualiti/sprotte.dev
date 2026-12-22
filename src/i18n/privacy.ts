@@ -82,8 +82,9 @@ const en: PrivacyCopy = {
         'the page you came from, if your browser sends it',
       ],
       more: [
-        'The request first goes to Cloudflare (Cloudflare, Inc., USA). Cloudflare handles the connection, fends off attacks and passes the request on to the server that runs the website. The website uses your preferred language to send you to the English or German version.',
-        'I use technical logs created along the way only to operate the website, find errors and keep it secure. Cloudflare states that it keeps such log data for a limited time. On request, I will tell you who operates the server, where it is located and how long logs are kept there.',
+        'The request first goes to Cloudflare (Cloudflare, Inc., USA). Cloudflare handles the connection, fends off attacks and passes the request on to the server that runs the website. That server is hosted by Hetzner in Nuremberg, Germany. The website uses your preferred language to send you to the English or German version.',
+        'The server logs each request with its time, the requested address, your browser and the page you came from. In place of your IP address, the log contains an address of Cloudflare. There is no fixed deletion period for this log yet. Cloudflare states that it keeps its own log data for a limited time.',
+        'I use logs only to operate the website, find errors and keep it secure.',
         'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a website that works reliably and securely.',
       ],
     },
@@ -153,7 +154,7 @@ const en: PrivacyCopy = {
       bullets: [
         'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: delivery, protection and load time measurement of the website',
         'Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland: email mailbox',
-        'the operator of the server that runs the website, if this is a service provider',
+        'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany: server in Nuremberg that runs the website',
       ],
       more: [
         'Cloudflare and Google process the data on my behalf. The basis is their data processing agreements (Art. 28 GDPR).',
@@ -243,8 +244,9 @@ const de: PrivacyCopy = {
         'die Seite, von der du kommst, falls dein Browser sie mitteilt',
       ],
       more: [
-        'Die Anfrage geht zuerst an Cloudflare (Cloudflare, Inc., USA). Cloudflare stellt die Verbindung her, wehrt Angriffe ab und leitet die Anfrage an den Server weiter, auf dem die Website läuft. Anhand deiner bevorzugten Sprache leitet dich die Website zur deutschen oder englischen Fassung.',
-        'Technische Protokolle, die dabei entstehen, nutze ich nur für den Betrieb, die Fehlersuche und die Sicherheit der Website. Cloudflare speichert solche Protokolldaten nach eigenen Angaben für begrenzte Zeit. Auf Anfrage teile ich dir mit, wer den Server betreibt, wo er steht und wie lange dort Protokolle aufbewahrt werden.',
+        'Die Anfrage geht zuerst an Cloudflare (Cloudflare, Inc., USA). Cloudflare stellt die Verbindung her, wehrt Angriffe ab und leitet die Anfrage an den Server weiter, auf dem die Website läuft. Er steht bei Hetzner in Nürnberg. Anhand deiner bevorzugten Sprache leitet dich die Website zur deutschen oder englischen Fassung.',
+        'Der Server protokolliert jeden Aufruf mit Uhrzeit, aufgerufener Adresse, deinem Browser und der Seite, von der du kommst. Statt deiner IP-Adresse steht im Protokoll eine Adresse von Cloudflare. Eine feste Löschfrist gibt es für dieses Protokoll bisher nicht. Cloudflare speichert eigene Protokolldaten nach eigenen Angaben für begrenzte Zeit.',
+        'Protokolle nutze ich nur für den Betrieb, die Fehlersuche und die Sicherheit der Website.',
         'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist eine Website, die zuverlässig und sicher funktioniert.',
       ],
     },
@@ -319,7 +321,7 @@ const de: PrivacyCopy = {
       bullets: [
         'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: Auslieferung, Schutz und Messung der Ladezeiten der Website',
         'Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland: E-Mail-Postfach',
-        'der Betreiber des Servers, auf dem die Website läuft, falls das ein Dienstleister ist',
+        'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland: Server in Nürnberg, auf dem die Website läuft',
       ],
       more: [
         'Cloudflare und Google verarbeiten die Daten in meinem Auftrag. Grundlage sind ihre Verträge zur Auftragsverarbeitung (Art. 28 DSGVO).',
