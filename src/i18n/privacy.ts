@@ -45,19 +45,19 @@ const urls = {
 const en: PrivacyCopy = {
   metaTitle: 'Privacy policy | sprotte.dev',
   metaDescription:
-    'Which data the website sprotte.dev processes, why, who receives it, and which rights you have.',
+    'Information on the processing of personal data on the website sprotte.dev: purposes, legal bases, recipients, retention and your rights.',
   title: 'Privacy policy',
   lastUpdated: 'For the website sprotte.dev. Last updated: December 23, 2026',
   tocTitle: 'On this page',
   intro:
-    'This website has no ads, no accounts and no embedded social media content. It sets one cookie, which remembers your language. Cloudflare delivers the pages. No analytics script runs in your browser. If you write to me, your email arrives in a Google Workspace mailbox.',
+    'This privacy policy explains which personal data is processed when you use the website sprotte.dev, for which purposes and on which legal basis. The website contains no advertising, no user accounts and no analytics scripts.',
   controller: {
     title: 'Controller',
-    lead: 'Responsible for data processing on this website:',
+    lead: 'The controller within the meaning of the General Data Protection Regulation (GDPR) is:',
     contact:
-      'There is no data protection officer. If you have questions about privacy, just write to me directly.',
+      'No data protection officer has been appointed. Please send any questions about data protection to the email address above.',
     scope:
-      'This policy covers the website, including the pages that describe my apps. The apps themselves have their own privacy policies:',
+      'This privacy policy applies to the website, including the product pages of the apps. The apps themselves are covered by separate privacy policies:',
     appLinks: [
       { label: 'Privacy policy of Meeting PO Brief', href: '/en/apps/meeting-po-brief/privacy' },
       {
@@ -69,77 +69,77 @@ const en: PrivacyCopy = {
   sections: [
     {
       id: 'visit',
-      title: 'Visiting the website',
+      title: 'Provision of the website and server logs',
       paragraphs: [
-        'When you open a page, your browser sends technical data. Without it, the page cannot be delivered:',
+        'Each time the website is accessed, your browser transmits technical data that is required to deliver the pages:',
       ],
       bullets: [
-        'your IP address',
-        'date and time of the request',
-        'the address you requested and whether the request succeeded',
-        'browser, operating system and preferred language',
-        'the page you came from, if your browser sends it',
+        'IP address',
+        'date and time of access',
+        'requested address and status of the request',
+        'browser type, operating system and preferred language',
+        'previously visited page (referrer), if transmitted by the browser',
       ],
       more: [
-        'The request first goes to Cloudflare (Cloudflare, Inc., USA). Cloudflare handles the connection, fends off attacks and passes the request on to the server that runs the website. That server is hosted by Hetzner in Nuremberg, Germany. The website uses your preferred language to send you to the English or German version.',
-        'The server logs each request with its time, the requested address, your browser and the page you came from. In place of your IP address, the log contains an address of Cloudflare. This log is deleted after 30 days. Cloudflare states that it keeps its own log data for a limited time.',
-        'I use logs only to operate the website, find errors and keep it secure. Cloudflare also creates statistics from the requests, for example how many visitors the website has. They show me totals, not individual people.',
-        'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a website that works reliably and securely, and knowing how much it is used.',
+        'The website is delivered through the network of Cloudflare, Inc. (USA). Cloudflare receives the requests, protects the website against attacks and forwards the requests to the web server, which is operated in a data center of Hetzner Online GmbH in Nuremberg, Germany. The preferred language is used to select the German or English version.',
+        'The web server logs the time of access, the requested address, the browser type and the referrer. Instead of the visitor’s IP address, it logs an IP address of Cloudflare. The server logs are deleted after 30 days. According to Cloudflare, its own log data is stored for a limited period.',
+        'The data is processed to operate the website, to analyze errors and to ensure the security of the systems. Cloudflare also provides aggregated access statistics, such as the number of visitors. These statistics do not allow individual persons to be identified by the controller.',
+        'The legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in the secure and reliable operation of the website and in the statistical evaluation of its use.',
       ],
     },
     {
       id: 'error-reports',
-      title: 'Connection error reports',
+      title: 'Network Error Logging',
       paragraphs: [
-        'Cloudflare asks your browser to report failed requests to this website to Cloudflare (Network Error Logging). Browsers that support this remember the instruction for seven days and send a report only when a request fails.',
-        'A report contains, for example, the requested address, the type of error and how long the attempt took. Cloudflare states that it derives your network and a rough location from your IP address and does not store the address itself.',
-        'The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is to detect and fix outages.',
+        'The website uses Network Error Logging, a Cloudflare feature for detecting connection problems. Supported browsers store the corresponding instruction for seven days and send a report to Cloudflare if a request to the website fails.',
+        'The report includes the requested address, the type of error and the duration of the request. According to Cloudflare, the IP address is used to determine the network and the approximate location, and is not stored.',
+        'The legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in detecting and resolving outages.',
       ],
       links: [{ label: 'Cloudflare: Network Error Logging', href: urls.cloudflareNel }],
     },
     {
       id: 'browser-storage',
-      title: 'Cookie and browser storage',
-      paragraphs: ['The website stores two small entries in your browser:'],
+      title: 'Cookies and local storage',
+      paragraphs: ['The website uses only the following functional entries in your browser:'],
       bullets: [
-        'NEXT_LOCALE (cookie): contains only "en" or "de" and remembers the language version you opened last. Your browser sends it along with each request. It expires after one year.',
-        'chat-teaser-dismissed (session storage): is set when you open the chat on the home page or dismiss the hint for it, so that the hint does not appear again. The entry stays in your browser and is gone once you close the tab.',
+        'NEXT_LOCALE (cookie): stores the language version last used ("en" or "de") and is transmitted with each request. Storage period: one year.',
+        'chat-teaser-dismissed (session storage): stores that the chat has been opened or the chat hint has been dismissed, so that the hint is not shown again. The entry is not transmitted. Storage period: until the browser tab is closed.',
       ],
       more: [
-        'Both are needed so that language and chat work the way you expect. They do not require consent under Section 25(2) no. 2 TDDDG, the German law on privacy in digital services. Where personal data is involved, the legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a website that is easy to use.',
-        'You can delete both entries in your browser at any time.',
+        'These entries are strictly necessary to provide the language selection and the chat. Under Section 25(2) no. 2 of the German Telecommunications Digital Services Data Protection Act (TDDDG), they do not require consent. Where personal data is processed in this context, the legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in the user-friendly design of the website.',
+        'You can delete these entries at any time in your browser settings.',
       ],
     },
     {
       id: 'contact',
-      title: 'Chat and email',
+      title: 'Contact by chat and email',
       paragraphs: [
-        'The chat on the home page is a scripted conversation without AI. What you type stays in your browser and is not sent to a server. At the end, the chat opens your email program with a prepared draft. I receive it only if you send it yourself.',
-        'If you write to me, I process your email address, your name and the content of your message in order to reply. My mailbox is hosted by Google Workspace (Google Cloud EMEA Limited, Ireland).',
-        'If your message is about a project or a contract, the legal basis is Art. 6(1)(b) GDPR. For all other messages it is Art. 6(1)(f) GDPR. My legitimate interest is to answer them.',
-        'There is no fixed period after which I delete emails. I delete them by hand when I notice that your request is settled and I no longer need them. If you ask me to delete your emails, I will do so unless the law requires me to keep them. After deletion, it can take Google up to 180 days to remove them completely. Longer periods apply where the law requires them: six years for business letters and eight years for accounting records (Section 147 of the German Fiscal Code).',
+        'The chat on the home page follows a predefined script and does not use artificial intelligence. Your entries are processed only in your browser and are not transmitted to a server. At the end of the dialog, your email program opens with a prepared message. Data is transmitted only when you send this message.',
+        'If you make contact by email, your email address, your name and the content of your message are processed in order to handle your request. The mailbox is provided through Google Workspace (Google Cloud EMEA Limited, Ireland).',
+        'The legal basis is Art. 6(1)(b) GDPR where the request relates to the performance of a contract or to steps prior to entering into a contract. In all other cases, it is Art. 6(1)(f) GDPR. The legitimate interest lies in responding to requests.',
+        'Emails are not deleted automatically after a fixed period. The retention period depends on whether the messages are still required to handle the request, to answer follow-up questions or to comply with statutory retention obligations. Business letters are subject to a retention period of six years and accounting records to one of eight years (Section 147 of the German Fiscal Code, AO). After deletion, it can take up to 180 days until the data has been completely removed from Google’s systems. Your right to erasure under Art. 17 GDPR remains unaffected.',
       ],
     },
     {
       id: 'fonts-links',
-      title: 'Fonts and links',
+      title: 'Fonts and external links',
       paragraphs: [
-        'The fonts are part of this website. Your browser does not load them from Google.',
-        'References to LinkedIn, GitHub, YouTube, spotfinder.work and other websites are plain links. Data goes to those providers only when you click a link. Their own privacy policies apply there.',
+        'The fonts are hosted locally. No connection to Google servers is established when they are loaded.',
+        'The website contains links to external services, including LinkedIn, GitHub, YouTube and spotfinder.work. Data is transmitted to the respective provider only when you follow a link. The provider’s own privacy policy applies to any further processing.',
       ],
     },
     {
       id: 'recipients',
-      title: 'Recipients and countries outside the EU',
-      paragraphs: ['These recipients can receive data:'],
+      title: 'Recipients and transfers to third countries',
+      paragraphs: ['The following service providers are used to operate the website and email:'],
       bullets: [
-        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: delivery, protection and visitor statistics of the website',
+        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: delivery and protection of the website, access statistics',
         'Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland: email mailbox',
-        'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany: server in Nuremberg that runs the website',
+        'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany: hosting of the web server',
       ],
       more: [
-        'Cloudflare, Google and Hetzner process the data on my behalf. The basis is their data processing agreements (Art. 28 GDPR).',
-        'Data can also be processed in the USA. The European Commission has decided that companies certified under the EU-U.S. Data Privacy Framework provide an adequate level of protection (Art. 45 GDPR). Cloudflare and Google LLC state that they are certified. If this basis does not apply, the standard contractual clauses of the European Commission do (Art. 46(2)(c) GDPR). You can find them through the agreements linked here.',
+        'These service providers process personal data on behalf of the controller on the basis of data processing agreements pursuant to Art. 28 GDPR.',
+        'When Cloudflare and Google are used, personal data may be transferred to the USA. For companies certified under the EU-U.S. Data Privacy Framework, an adequacy decision of the European Commission applies (Art. 45 GDPR). Cloudflare and Google LLC state that they are certified. Where the adequacy decision does not apply, the transfer is based on the standard contractual clauses of the European Commission (Art. 46(2)(c) GDPR). These are available through the agreements linked below.',
       ],
       links: [
         { label: 'Cloudflare: data processing agreement', href: urls.cloudflareDpa },
@@ -150,32 +150,32 @@ const en: PrivacyCopy = {
     },
     {
       id: 'rights',
-      title: 'Your rights',
-      paragraphs: ['You have the right to:'],
+      title: 'Your rights as a data subject',
+      paragraphs: ['Subject to the statutory requirements, you have the following rights:'],
       bullets: [
-        'access the data I hold about you (Art. 15 GDPR)',
-        'have incorrect data corrected (Art. 16 GDPR)',
-        'have your data deleted (Art. 17 GDPR)',
-        'have processing restricted (Art. 18 GDPR)',
-        'receive your data in a common format (Art. 20 GDPR)',
+        'access to your personal data (Art. 15 GDPR)',
+        'rectification of inaccurate data (Art. 16 GDPR)',
+        'erasure of your data (Art. 17 GDPR)',
+        'restriction of processing (Art. 18 GDPR)',
+        'data portability (Art. 20 GDPR)',
       ],
       more: [
-        'An informal email to me is enough.',
-        'You are not obliged to give me any data. Without the technical data, however, the website cannot be delivered, and without an email address I cannot reply to you. There are no automated decisions and no profiling.',
+        'To exercise your rights, an informal message to the email address given above is sufficient.',
+        'The provision of personal data is neither required by law nor by contract. Without the technically required data, however, the website cannot be delivered, and without a valid email address, requests cannot be answered. No automated decision-making, including profiling, takes place (Art. 22 GDPR).',
       ],
     },
     {
       id: 'objection',
       title: 'Right to object',
       paragraphs: [
-        'Where processing is based on Art. 6(1)(f) GDPR, you can object to it at any time on grounds relating to your particular situation (Art. 21 GDPR). I will then stop processing the data unless there are compelling legitimate grounds for it, or it is needed for legal claims.',
+        'You have the right to object at any time, on grounds relating to your particular situation, to the processing of your personal data based on Art. 6(1)(f) GDPR (Art. 21 GDPR). The data will then no longer be processed unless there are compelling legitimate grounds for the processing which override your interests, rights and freedoms, or the processing serves the establishment, exercise or defense of legal claims.',
       ],
     },
     {
       id: 'authority',
-      title: 'Complaint to a supervisory authority',
+      title: 'Right to lodge a complaint',
       paragraphs: [
-        'You can complain to a data protection supervisory authority, for example where you live or work (Art. 77 GDPR). The authority responsible for me is:',
+        'You have the right to lodge a complaint with a data protection supervisory authority, in particular in the member state of your habitual residence, your place of work or the place of the alleged infringement (Art. 77 GDPR). The supervisory authority responsible for the controller is:',
         'Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit, Ludwig-Erhard-Str. 22, 20459 Hamburg, Germany',
       ],
       links: [{ label: 'Submit a complaint online (German)', href: urls.authorityComplaint }],
@@ -186,19 +186,19 @@ const en: PrivacyCopy = {
 const de: PrivacyCopy = {
   metaTitle: 'Datenschutzerklärung | sprotte.dev',
   metaDescription:
-    'Welche Daten die Website sprotte.dev verarbeitet, wozu, wer sie erhält und welche Rechte du hast.',
+    'Informationen zur Verarbeitung personenbezogener Daten auf der Website sprotte.dev: Zwecke, Rechtsgrundlagen, Empfänger, Speicherdauer und deine Rechte.',
   title: 'Datenschutzerklärung',
   lastUpdated: 'Für die Website sprotte.dev. Stand: 23. Dezember 2026',
   tocTitle: 'Auf dieser Seite',
   intro:
-    'Diese Website zeigt keine Werbung, hat keine Nutzerkonten und bindet keine Inhalte sozialer Netzwerke ein. Sie setzt ein Cookie, das sich deine Sprache merkt. Cloudflare liefert die Seiten aus. In deinem Browser läuft kein Analyse-Skript. Wenn du mir schreibst, landet deine E-Mail in einem Postfach bei Google Workspace.',
+    'Diese Datenschutzerklärung informiert darüber, welche personenbezogenen Daten bei der Nutzung der Website sprotte.dev verarbeitet werden, zu welchen Zwecken und auf welcher Rechtsgrundlage dies geschieht. Die Website enthält keine Werbung, keine Nutzerkonten und keine Analyse-Skripte.',
   controller: {
     title: 'Verantwortlicher',
-    lead: 'Verantwortlich für die Datenverarbeitung auf dieser Website:',
+    lead: 'Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:',
     contact:
-      'Einen Datenschutzbeauftragten gibt es nicht. Schreib mir bei Fragen zum Datenschutz einfach direkt.',
+      'Ein Datenschutzbeauftragter ist nicht bestellt. Fragen zum Datenschutz richte bitte an die oben genannte E-Mail-Adresse.',
     scope:
-      'Diese Erklärung gilt für die Website, auch für die Seiten, auf denen ich meine Apps beschreibe. Für die Apps selbst gelten eigene Datenschutzerklärungen:',
+      'Diese Datenschutzerklärung gilt für die Website einschließlich der Produktseiten der Apps. Für die Apps selbst gelten gesonderte Datenschutzerklärungen:',
     appLinks: [
       {
         label: 'Datenschutzerklärung von Meeting PO Brief',
@@ -213,77 +213,81 @@ const de: PrivacyCopy = {
   sections: [
     {
       id: 'visit',
-      title: 'Aufruf der Website',
+      title: 'Bereitstellung der Website und Server-Protokolle',
       paragraphs: [
-        'Wenn du eine Seite aufrufst, überträgt dein Browser technische Daten. Ohne sie kann die Seite nicht ausgeliefert werden:',
+        'Bei jedem Aufruf der Website übermittelt dein Browser technische Daten, die für die Auslieferung der Seiten erforderlich sind:',
       ],
       bullets: [
-        'deine IP-Adresse',
-        'Datum und Uhrzeit des Aufrufs',
-        'die aufgerufene Adresse und ob der Aufruf erfolgreich war',
-        'Browser, Betriebssystem und bevorzugte Sprache',
-        'die Seite, von der du kommst, falls dein Browser sie mitteilt',
+        'IP-Adresse',
+        'Datum und Uhrzeit des Zugriffs',
+        'aufgerufene Adresse und Status der Anfrage',
+        'Browsertyp, Betriebssystem und bevorzugte Sprache',
+        'zuvor besuchte Seite (Referrer), sofern vom Browser übermittelt',
       ],
       more: [
-        'Die Anfrage geht zuerst an Cloudflare (Cloudflare, Inc., USA). Cloudflare stellt die Verbindung her, wehrt Angriffe ab und leitet die Anfrage an den Server weiter, auf dem die Website läuft. Er steht bei Hetzner in Nürnberg. Anhand deiner bevorzugten Sprache leitet dich die Website zur deutschen oder englischen Fassung.',
-        'Der Server protokolliert jeden Aufruf mit Uhrzeit, aufgerufener Adresse, deinem Browser und der Seite, von der du kommst. Statt deiner IP-Adresse steht im Protokoll eine Adresse von Cloudflare. Dieses Protokoll wird nach 30 Tagen gelöscht. Cloudflare speichert eigene Protokolldaten nach eigenen Angaben für begrenzte Zeit.',
-        'Protokolle nutze ich nur für den Betrieb, die Fehlersuche und die Sicherheit der Website. Cloudflare erstellt aus den Aufrufen außerdem Statistiken, zum Beispiel zur Zahl der Besucher. Sie zeigen mir Summen, keine einzelnen Personen.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist eine Website, die zuverlässig und sicher funktioniert, und zu wissen, wie stark sie genutzt wird.',
+        'Die Website wird über das Netzwerk der Cloudflare, Inc. (USA) ausgeliefert. Cloudflare nimmt die Anfragen entgegen, schützt die Website vor Angriffen und leitet die Anfragen an den Webserver weiter, der in einem Rechenzentrum der Hetzner Online GmbH in Nürnberg betrieben wird. Anhand der bevorzugten Sprache wird die deutsche oder englische Fassung ausgewählt.',
+        'Der Webserver protokolliert den Zeitpunkt des Zugriffs, die aufgerufene Adresse, den Browsertyp und den Referrer. Anstelle der IP-Adresse der Besucher wird eine IP-Adresse von Cloudflare protokolliert. Die Server-Protokolle werden nach 30 Tagen gelöscht. Cloudflare speichert eigene Protokolldaten nach eigenen Angaben für einen begrenzten Zeitraum.',
+        'Die Verarbeitung dient dem Betrieb der Website, der Fehleranalyse und der Gewährleistung der Systemsicherheit. Cloudflare stellt darüber hinaus zusammengefasste Zugriffsstatistiken bereit, etwa zur Anzahl der Besucher. Ein Rückschluss auf einzelne Personen ist dem Verantwortlichen anhand dieser Statistiken nicht möglich.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt im sicheren und zuverlässigen Betrieb der Website sowie in der statistischen Auswertung ihrer Nutzung.',
       ],
     },
     {
       id: 'error-reports',
-      title: 'Berichte über Verbindungsfehler',
+      title: 'Network Error Logging',
       paragraphs: [
-        'Cloudflare bittet deinen Browser, fehlgeschlagene Aufrufe dieser Website an Cloudflare zu melden (Network Error Logging). Browser, die das unterstützen, merken sich diese Anweisung sieben Tage lang und senden nur dann einen Bericht, wenn ein Aufruf scheitert.',
-        'Ein Bericht enthält zum Beispiel die aufgerufene Adresse, die Art des Fehlers und die Dauer des Versuchs. Cloudflare leitet nach eigenen Angaben aus deiner IP-Adresse dein Netz und einen ungefähren Standort ab und speichert die Adresse selbst nicht.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Das berechtigte Interesse ist, Ausfälle zu erkennen und zu beheben.',
+        'Die Website nutzt Network Error Logging, eine Funktion von Cloudflare zur Erkennung von Verbindungsproblemen. Unterstützte Browser speichern die entsprechende Anweisung für sieben Tage und übermitteln einen Bericht an Cloudflare, wenn ein Aufruf der Website fehlschlägt.',
+        'Der Bericht umfasst unter anderem die aufgerufene Adresse, die Art des Fehlers und die Dauer der Anfrage. Die IP-Adresse wird nach Angaben von Cloudflare zur Bestimmung des Netzwerks und des ungefähren Standorts verwendet und nicht gespeichert.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der Erkennung und Behebung von Ausfällen.',
       ],
       links: [{ label: 'Cloudflare: Network Error Logging (Englisch)', href: urls.cloudflareNel }],
     },
     {
       id: 'browser-storage',
-      title: 'Cookie und Speicher im Browser',
-      paragraphs: ['Die Website legt zwei kleine Einträge in deinem Browser ab:'],
+      title: 'Cookies und lokale Speicherung',
+      paragraphs: [
+        'Die Website verwendet ausschließlich die folgenden funktionalen Einträge in deinem Browser:',
+      ],
       bullets: [
-        'NEXT_LOCALE (Cookie): enthält nur „de“ oder „en“ und merkt sich, welche Sprachfassung du zuletzt aufgerufen hast. Dein Browser schickt es bei jedem Aufruf mit. Es läuft nach einem Jahr ab.',
-        'chat-teaser-dismissed (Session Storage): wird gesetzt, wenn du den Chat auf der Startseite öffnest oder den Hinweis darauf ausblendest, damit der Hinweis nicht erneut erscheint. Der Eintrag bleibt in deinem Browser und verschwindet, sobald du den Tab schließt.',
+        'NEXT_LOCALE (Cookie): speichert die zuletzt verwendete Sprachfassung („de“ oder „en“) und wird bei jeder Anfrage übermittelt. Speicherdauer: ein Jahr.',
+        'chat-teaser-dismissed (Session Storage): speichert, dass der Chat geöffnet oder der Hinweis darauf ausgeblendet wurde, damit der Hinweis nicht erneut erscheint. Der Eintrag wird nicht übermittelt. Speicherdauer: bis zum Schließen des Browser-Tabs.',
       ],
       more: [
-        'Beide sind nötig, damit Sprache und Chat so funktionieren, wie du es erwartest. Eine Einwilligung ist dafür nach § 25 Abs. 2 Nr. 2 TDDDG nicht erforderlich. Soweit dabei personenbezogene Daten verarbeitet werden, ist Art. 6 Abs. 1 Buchst. f DSGVO die Rechtsgrundlage. Mein berechtigtes Interesse ist eine Website, die sich einfach bedienen lässt.',
-        'Du kannst beide Einträge jederzeit in deinem Browser löschen.',
+        'Die Einträge sind für die Bereitstellung der Sprachauswahl und des Chats unbedingt erforderlich. Eine Einwilligung ist nach § 25 Abs. 2 Nr. 2 TDDDG nicht notwendig. Soweit dabei personenbezogene Daten verarbeitet werden, ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der nutzerfreundlichen Gestaltung der Website.',
+        'Du kannst die Einträge jederzeit über die Einstellungen deines Browsers löschen.',
       ],
     },
     {
       id: 'contact',
-      title: 'Chat und E-Mail',
+      title: 'Kontaktaufnahme per Chat und E-Mail',
       paragraphs: [
-        'Der Chat auf der Startseite ist ein vorbereiteter Dialog ohne KI. Was du eingibst, bleibt in deinem Browser und wird nicht an einen Server gesendet. Am Ende öffnet der Chat dein E-Mail-Programm mit einem fertigen Entwurf. Ich erhalte ihn erst, wenn du ihn selbst abschickst.',
-        'Wenn du mir schreibst, verarbeite ich deine E-Mail-Adresse, deinen Namen und den Inhalt deiner Nachricht, um dir zu antworten. Mein Postfach liegt bei Google Workspace (Google Cloud EMEA Limited, Irland).',
-        'Geht es um ein Projekt oder einen Vertrag, ist Art. 6 Abs. 1 Buchst. b DSGVO die Rechtsgrundlage. Bei allen anderen Nachrichten ist es Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist, sie zu beantworten.',
-        'Für das Löschen von E-Mails gibt es keine feste Frist. Ich lösche sie von Hand, wenn mir auffällt, dass dein Anliegen erledigt ist und ich sie nicht mehr brauche. Wenn du möchtest, dass ich deine E-Mails lösche, mache ich das, außer ich muss sie gesetzlich aufbewahren. Nach dem Löschen kann es bis zu 180 Tage dauern, bis Google sie vollständig entfernt hat. Länger bewahre ich sie auf, wenn das Gesetz es verlangt: Geschäftsbriefe sechs Jahre und Buchungsbelege acht Jahre (§ 147 AO).',
+        'Der Chat auf der Startseite folgt einem vorgegebenen Ablauf und verwendet keine künstliche Intelligenz. Deine Eingaben werden ausschließlich in deinem Browser verarbeitet und nicht an einen Server übermittelt. Am Ende des Dialogs öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Eine Übermittlung findet erst statt, wenn du diese Nachricht absendest.',
+        'Bei einer Kontaktaufnahme per E-Mail werden deine E-Mail-Adresse, dein Name und der Inhalt deiner Nachricht zur Bearbeitung deines Anliegens verarbeitet. Das Postfach wird über Google Workspace (Google Cloud EMEA Limited, Irland) bereitgestellt.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der Beantwortung der Anfragen.',
+        'Eine automatische Löschung von E-Mails nach einer festen Frist erfolgt nicht. Die Speicherdauer richtet sich danach, ob die Nachrichten für die Bearbeitung des Anliegens, für Rückfragen oder zur Erfüllung gesetzlicher Aufbewahrungspflichten noch erforderlich sind. Für Geschäftsbriefe gilt eine Aufbewahrungsfrist von sechs Jahren, für Buchungsbelege eine Frist von acht Jahren (§ 147 AO). Nach einer Löschung kann es bis zu 180 Tage dauern, bis die Daten vollständig aus den Systemen von Google entfernt sind. Dein Recht auf Löschung nach Art. 17 DSGVO bleibt unberührt.',
       ],
     },
     {
       id: 'fonts-links',
-      title: 'Schriften und Links',
+      title: 'Schriftarten und externe Links',
       paragraphs: [
-        'Die Schriften sind Teil dieser Website. Dein Browser lädt sie nicht von Google.',
-        'Verweise auf LinkedIn, GitHub, YouTube, spotfinder.work und andere Websites sind einfache Links. Erst wenn du einen Link anklickst, gehen Daten an den jeweiligen Anbieter. Dort gilt dessen Datenschutzerklärung.',
+        'Die Schriftarten sind lokal eingebunden. Beim Laden wird keine Verbindung zu Servern von Google hergestellt.',
+        'Die Website enthält Links zu externen Angeboten, unter anderem zu LinkedIn, GitHub, YouTube und spotfinder.work. Daten werden erst dann an den jeweiligen Anbieter übermittelt, wenn du einen Link aufrufst. Für die weitere Verarbeitung gilt die Datenschutzerklärung des jeweiligen Anbieters.',
       ],
     },
     {
       id: 'recipients',
-      title: 'Empfänger und Länder außerhalb der EU',
-      paragraphs: ['Diese Empfänger können Daten erhalten:'],
+      title: 'Empfänger und Übermittlung in Drittländer',
+      paragraphs: [
+        'Für den Betrieb der Website und der E-Mail-Kommunikation werden folgende Dienstleister eingesetzt:',
+      ],
       bullets: [
-        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: Auslieferung, Schutz und Besucherstatistik der Website',
+        'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA: Auslieferung und Schutz der Website, Zugriffsstatistiken',
         'Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland: E-Mail-Postfach',
-        'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland: Server in Nürnberg, auf dem die Website läuft',
+        'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland: Hosting des Webservers',
       ],
       more: [
-        'Cloudflare, Google und Hetzner verarbeiten die Daten in meinem Auftrag. Grundlage sind ihre Verträge zur Auftragsverarbeitung (Art. 28 DSGVO).',
-        'Daten können auch in den USA verarbeitet werden. Die Europäische Kommission hat entschieden, dass Unternehmen mit einer Zertifizierung nach dem EU-U.S. Data Privacy Framework ein angemessenes Schutzniveau bieten (Art. 45 DSGVO). Cloudflare und Google LLC sind nach eigenen Angaben zertifiziert. Greift diese Grundlage nicht, gelten die Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 Buchst. c DSGVO). Du findest sie über die hier verlinkten Verträge.',
+        'Die Dienstleister verarbeiten personenbezogene Daten im Auftrag des Verantwortlichen auf Grundlage von Verträgen zur Auftragsverarbeitung gemäß Art. 28 DSGVO.',
+        'Beim Einsatz von Cloudflare und Google können personenbezogene Daten in die USA übermittelt werden. Für Unternehmen, die nach dem EU-U.S. Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der Europäischen Kommission (Art. 45 DSGVO). Cloudflare und Google LLC sind nach eigenen Angaben zertifiziert. Soweit der Angemessenheitsbeschluss nicht greift, erfolgt die Übermittlung auf Grundlage der Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO). Diese sind über die nachfolgend verlinkten Verträge abrufbar.',
       ],
       links: [
         {
@@ -297,32 +301,32 @@ const de: PrivacyCopy = {
     },
     {
       id: 'rights',
-      title: 'Deine Rechte',
-      paragraphs: ['Du hast das Recht auf:'],
+      title: 'Deine Rechte als betroffene Person',
+      paragraphs: ['Nach Maßgabe der gesetzlichen Voraussetzungen stehen dir folgende Rechte zu:'],
       bullets: [
-        'Auskunft über deine gespeicherten Daten (Art. 15 DSGVO)',
-        'Berichtigung falscher Daten (Art. 16 DSGVO)',
+        'Auskunft über deine personenbezogenen Daten (Art. 15 DSGVO)',
+        'Berichtigung unrichtiger Daten (Art. 16 DSGVO)',
         'Löschung deiner Daten (Art. 17 DSGVO)',
         'Einschränkung der Verarbeitung (Art. 18 DSGVO)',
-        'Herausgabe deiner Daten in einem gängigen Format (Art. 20 DSGVO)',
+        'Datenübertragbarkeit (Art. 20 DSGVO)',
       ],
       more: [
-        'Eine formlose E-Mail an mich genügt.',
-        'Du bist nicht verpflichtet, mir Daten zu geben. Ohne die technischen Daten kann die Website aber nicht ausgeliefert werden, und ohne E-Mail-Adresse kann ich dir nicht antworten. Automatisierte Entscheidungen und Profiling gibt es nicht.',
+        'Zur Ausübung deiner Rechte genügt eine formlose Nachricht an die oben genannte E-Mail-Adresse.',
+        'Die Bereitstellung personenbezogener Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die technisch erforderlichen Daten kann die Website jedoch nicht ausgeliefert und ohne gültige E-Mail-Adresse eine Anfrage nicht beantwortet werden. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt (Art. 22 DSGVO).',
       ],
     },
     {
       id: 'objection',
       title: 'Widerspruchsrecht',
       paragraphs: [
-        'Soweit eine Verarbeitung auf Art. 6 Abs. 1 Buchst. f DSGVO beruht, kannst du ihr jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO). Ich verarbeite die Daten dann nicht mehr, außer es gibt zwingende schutzwürdige Gründe dafür oder sie werden für Rechtsansprüche gebraucht.',
+        'Du hast das Recht, aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit gegen die Verarbeitung deiner personenbezogenen Daten Widerspruch einzulegen, soweit diese auf Art. 6 Abs. 1 lit. f DSGVO beruht (Art. 21 DSGVO). Die Daten werden dann nicht mehr verarbeitet, es sei denn, es liegen zwingende schutzwürdige Gründe für die Verarbeitung vor, die deine Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.',
       ],
     },
     {
       id: 'authority',
-      title: 'Beschwerde bei der Aufsichtsbehörde',
+      title: 'Beschwerderecht bei der Aufsichtsbehörde',
       paragraphs: [
-        'Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort oder Arbeitsplatz (Art. 77 DSGVO). Für mich zuständig ist:',
+        'Du hast das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, insbesondere in dem Mitgliedstaat deines gewöhnlichen Aufenthaltsorts, deines Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77 DSGVO). Die für den Verantwortlichen zuständige Aufsichtsbehörde ist:',
         'Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit, Ludwig-Erhard-Str. 22, 20459 Hamburg',
       ],
       links: [{ label: 'Beschwerde online einreichen', href: urls.authorityComplaint }],
