@@ -30,7 +30,7 @@ type PrivacyCopy = {
 };
 
 /** Date of the last change to the text below. Update it together with `lastUpdated`. */
-export const PRIVACY_UPDATED_ISO = '2026-12-22';
+export const PRIVACY_UPDATED_ISO = '2026-12-23';
 
 const urls = {
   cloudflarePrivacy: 'https://www.cloudflare.com/privacypolicy/',
@@ -47,7 +47,7 @@ const en: PrivacyCopy = {
   metaDescription:
     'Which data the website sprotte.dev processes, why, who receives it, and which rights you have.',
   title: 'Privacy policy',
-  lastUpdated: 'For the website sprotte.dev. Last updated: December 22, 2026',
+  lastUpdated: 'For the website sprotte.dev. Last updated: December 23, 2026',
   tocTitle: 'On this page',
   intro:
     'This website has no ads, no accounts and no embedded social media content. It sets one cookie, which remembers your language. Cloudflare delivers the pages. No analytics script runs in your browser. If you write to me, your email arrives in a Google Workspace mailbox.',
@@ -117,7 +117,7 @@ const en: PrivacyCopy = {
         'The chat on the home page is a scripted conversation without AI. What you type stays in your browser and is not sent to a server. At the end, the chat opens your email program with a prepared draft. I receive it only if you send it yourself.',
         'If you write to me, I process your email address, your name and the content of your message in order to reply. My mailbox is hosted by Google Workspace (Google Cloud EMEA Limited, Ireland).',
         'If your message is about a project or a contract, the legal basis is Art. 6(1)(b) GDPR. For all other messages it is Art. 6(1)(f) GDPR. My legitimate interest is to answer them.',
-        'I delete emails once your request is settled and I no longer need them. After that, it can take Google up to 180 days to remove them completely. Longer periods apply where the law requires them: six years for business letters and eight years for accounting records (Section 147 of the German Fiscal Code).',
+        'There is no fixed period after which I delete emails. I delete them by hand when I notice that your request is settled and I no longer need them. If you ask me to delete your emails, I will do so unless the law requires me to keep them. After deletion, it can take Google up to 180 days to remove them completely. Longer periods apply where the law requires them: six years for business letters and eight years for accounting records (Section 147 of the German Fiscal Code).',
       ],
     },
     {
@@ -188,7 +188,7 @@ const de: PrivacyCopy = {
   metaDescription:
     'Welche Daten die Website sprotte.dev verarbeitet, wozu, wer sie erhält und welche Rechte du hast.',
   title: 'Datenschutzerklärung',
-  lastUpdated: 'Für die Website sprotte.dev. Stand: 22. Dezember 2026',
+  lastUpdated: 'Für die Website sprotte.dev. Stand: 23. Dezember 2026',
   tocTitle: 'Auf dieser Seite',
   intro:
     'Diese Website zeigt keine Werbung, hat keine Nutzerkonten und bindet keine Inhalte sozialer Netzwerke ein. Sie setzt ein Cookie, das sich deine Sprache merkt. Cloudflare liefert die Seiten aus. In deinem Browser läuft kein Analyse-Skript. Wenn du mir schreibst, landet deine E-Mail in einem Postfach bei Google Workspace.',
@@ -261,7 +261,7 @@ const de: PrivacyCopy = {
         'Der Chat auf der Startseite ist ein vorbereiteter Dialog ohne KI. Was du eingibst, bleibt in deinem Browser und wird nicht an einen Server gesendet. Am Ende öffnet der Chat dein E-Mail-Programm mit einem fertigen Entwurf. Ich erhalte ihn erst, wenn du ihn selbst abschickst.',
         'Wenn du mir schreibst, verarbeite ich deine E-Mail-Adresse, deinen Namen und den Inhalt deiner Nachricht, um dir zu antworten. Mein Postfach liegt bei Google Workspace (Google Cloud EMEA Limited, Irland).',
         'Geht es um ein Projekt oder einen Vertrag, ist Art. 6 Abs. 1 Buchst. b DSGVO die Rechtsgrundlage. Bei allen anderen Nachrichten ist es Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist, sie zu beantworten.',
-        'Ich lösche E-Mails, sobald dein Anliegen erledigt ist und ich sie nicht mehr brauche. Danach kann es bis zu 180 Tage dauern, bis Google sie vollständig entfernt hat. Länger bewahre ich sie auf, wenn das Gesetz es verlangt: Geschäftsbriefe sechs Jahre und Buchungsbelege acht Jahre (§ 147 AO).',
+        'Für das Löschen von E-Mails gibt es keine feste Frist. Ich lösche sie von Hand, wenn mir auffällt, dass dein Anliegen erledigt ist und ich sie nicht mehr brauche. Wenn du möchtest, dass ich deine E-Mails lösche, mache ich das, außer ich muss sie gesetzlich aufbewahren. Nach dem Löschen kann es bis zu 180 Tage dauern, bis Google sie vollständig entfernt hat. Länger bewahre ich sie auf, wenn das Gesetz es verlangt: Geschäftsbriefe sechs Jahre und Buchungsbelege acht Jahre (§ 147 AO).',
       ],
     },
     {
