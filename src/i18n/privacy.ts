@@ -186,7 +186,7 @@ const en: PrivacyCopy = {
 const de: PrivacyCopy = {
   metaTitle: 'Datenschutzerklärung | sprotte.dev',
   metaDescription:
-    'Informationen zur Verarbeitung personenbezogener Daten auf der Website sprotte.dev: Zwecke, Rechtsgrundlagen, Empfänger, Speicherdauer und deine Rechte.',
+    'Informationen zur Verarbeitung personenbezogener Daten auf der Website sprotte.dev: Zwecke, Rechtsgrundlagen, Empfänger, Speicherdauer und Ihre Rechte.',
   title: 'Datenschutzerklärung',
   lastUpdated: 'Für die Website sprotte.dev. Stand: 23. Dezember 2026',
   tocTitle: 'Auf dieser Seite',
@@ -196,7 +196,7 @@ const de: PrivacyCopy = {
     title: 'Verantwortlicher',
     lead: 'Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:',
     contact:
-      'Ein Datenschutzbeauftragter ist nicht bestellt. Fragen zum Datenschutz richte bitte an die oben genannte E-Mail-Adresse.',
+      'Ein Datenschutzbeauftragter ist nicht bestellt. Fragen zum Datenschutz richten Sie bitte an die oben genannte E-Mail-Adresse.',
     scope:
       'Diese Datenschutzerklärung gilt für die Website einschließlich der Produktseiten der Apps. Für die Apps selbst gelten gesonderte Datenschutzerklärungen:',
     appLinks: [
@@ -215,7 +215,7 @@ const de: PrivacyCopy = {
       id: 'visit',
       title: 'Bereitstellung der Website und Server-Protokolle',
       paragraphs: [
-        'Bei jedem Aufruf der Website übermittelt dein Browser technische Daten, die für die Auslieferung der Seiten erforderlich sind:',
+        'Bei jedem Aufruf der Website übermittelt Ihr Browser technische Daten, die für die Auslieferung der Seiten erforderlich sind:',
       ],
       bullets: [
         'IP-Adresse',
@@ -245,7 +245,7 @@ const de: PrivacyCopy = {
       id: 'browser-storage',
       title: 'Cookies und lokale Speicherung',
       paragraphs: [
-        'Die Website verwendet ausschließlich die folgenden funktionalen Einträge in deinem Browser:',
+        'Die Website verwendet ausschließlich die folgenden funktionalen Einträge in Ihrem Browser:',
       ],
       bullets: [
         'NEXT_LOCALE (Cookie): speichert die zuletzt verwendete Sprachfassung („de“ oder „en“) und wird bei jeder Anfrage übermittelt. Speicherdauer: ein Jahr.',
@@ -253,17 +253,17 @@ const de: PrivacyCopy = {
       ],
       more: [
         'Die Einträge sind für die Bereitstellung der Sprachauswahl und des Chats unbedingt erforderlich. Eine Einwilligung ist nach § 25 Abs. 2 Nr. 2 TDDDG nicht notwendig. Soweit dabei personenbezogene Daten verarbeitet werden, ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der nutzerfreundlichen Gestaltung der Website.',
-        'Du kannst die Einträge jederzeit über die Einstellungen deines Browsers löschen.',
+        'Sie können die Einträge jederzeit über die Einstellungen Ihres Browsers löschen.',
       ],
     },
     {
       id: 'contact',
       title: 'Kontaktaufnahme per Chat und E-Mail',
       paragraphs: [
-        'Der Chat auf der Startseite folgt einem vorgegebenen Ablauf und verwendet keine künstliche Intelligenz. Deine Eingaben werden ausschließlich in deinem Browser verarbeitet und nicht an einen Server übermittelt. Am Ende des Dialogs öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Eine Übermittlung findet erst statt, wenn du diese Nachricht absendest.',
-        'Bei einer Kontaktaufnahme per E-Mail werden deine E-Mail-Adresse, dein Name und der Inhalt deiner Nachricht zur Bearbeitung deines Anliegens verarbeitet. Das Postfach wird über Google Workspace (Google Cloud EMEA Limited, Irland) bereitgestellt.',
+        'Der Chat auf der Startseite folgt einem vorgegebenen Ablauf und verwendet keine künstliche Intelligenz. Ihre Eingaben werden ausschließlich in Ihrem Browser verarbeitet und nicht an einen Server übermittelt. Am Ende des Dialogs öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Eine Übermittlung findet erst statt, wenn Sie diese Nachricht absenden.',
+        'Bei einer Kontaktaufnahme per E-Mail werden Ihre E-Mail-Adresse, Ihr Name und der Inhalt Ihrer Nachricht zur Bearbeitung Ihres Anliegens verarbeitet. Das Postfach wird über Google Workspace (Google Cloud EMEA Limited, Irland) bereitgestellt.',
         'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der Beantwortung der Anfragen.',
-        'Eine automatische Löschung von E-Mails nach einer festen Frist erfolgt nicht. Die Speicherdauer richtet sich danach, ob die Nachrichten für die Bearbeitung des Anliegens, für Rückfragen oder zur Erfüllung gesetzlicher Aufbewahrungspflichten noch erforderlich sind. Für Geschäftsbriefe gilt eine Aufbewahrungsfrist von sechs Jahren, für Buchungsbelege eine Frist von acht Jahren (§ 147 AO). Nach einer Löschung kann es bis zu 180 Tage dauern, bis die Daten vollständig aus den Systemen von Google entfernt sind. Dein Recht auf Löschung nach Art. 17 DSGVO bleibt unberührt.',
+        'Eine automatische Löschung von E-Mails nach einer festen Frist erfolgt nicht. Die Speicherdauer richtet sich danach, ob die Nachrichten für die Bearbeitung des Anliegens, für Rückfragen oder zur Erfüllung gesetzlicher Aufbewahrungspflichten noch erforderlich sind. Für Geschäftsbriefe gilt eine Aufbewahrungsfrist von sechs Jahren, für Buchungsbelege eine Frist von acht Jahren (§ 147 AO). Nach einer Löschung kann es bis zu 180 Tage dauern, bis die Daten vollständig aus den Systemen von Google entfernt sind. Ihr Recht auf Löschung nach Art. 17 DSGVO bleibt unberührt.',
       ],
     },
     {
@@ -271,7 +271,7 @@ const de: PrivacyCopy = {
       title: 'Schriftarten und externe Links',
       paragraphs: [
         'Die Schriftarten sind lokal eingebunden. Beim Laden wird keine Verbindung zu Servern von Google hergestellt.',
-        'Die Website enthält Links zu externen Angeboten, unter anderem zu LinkedIn, GitHub, YouTube und spotfinder.work. Daten werden erst dann an den jeweiligen Anbieter übermittelt, wenn du einen Link aufrufst. Für die weitere Verarbeitung gilt die Datenschutzerklärung des jeweiligen Anbieters.',
+        'Die Website enthält Links zu externen Angeboten, unter anderem zu LinkedIn, GitHub, YouTube und spotfinder.work. Daten werden erst dann an den jeweiligen Anbieter übermittelt, wenn Sie einen Link aufrufen. Für die weitere Verarbeitung gilt die Datenschutzerklärung des jeweiligen Anbieters.',
       ],
     },
     {
@@ -301,17 +301,19 @@ const de: PrivacyCopy = {
     },
     {
       id: 'rights',
-      title: 'Deine Rechte als betroffene Person',
-      paragraphs: ['Nach Maßgabe der gesetzlichen Voraussetzungen stehen dir folgende Rechte zu:'],
+      title: 'Ihre Rechte als betroffene Person',
+      paragraphs: [
+        'Nach Maßgabe der gesetzlichen Voraussetzungen stehen Ihnen folgende Rechte zu:',
+      ],
       bullets: [
-        'Auskunft über deine personenbezogenen Daten (Art. 15 DSGVO)',
+        'Auskunft über Ihre personenbezogenen Daten (Art. 15 DSGVO)',
         'Berichtigung unrichtiger Daten (Art. 16 DSGVO)',
-        'Löschung deiner Daten (Art. 17 DSGVO)',
+        'Löschung Ihrer Daten (Art. 17 DSGVO)',
         'Einschränkung der Verarbeitung (Art. 18 DSGVO)',
         'Datenübertragbarkeit (Art. 20 DSGVO)',
       ],
       more: [
-        'Zur Ausübung deiner Rechte genügt eine formlose Nachricht an die oben genannte E-Mail-Adresse.',
+        'Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an die oben genannte E-Mail-Adresse.',
         'Die Bereitstellung personenbezogener Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die technisch erforderlichen Daten kann die Website jedoch nicht ausgeliefert und ohne gültige E-Mail-Adresse eine Anfrage nicht beantwortet werden. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt (Art. 22 DSGVO).',
       ],
     },
@@ -319,14 +321,14 @@ const de: PrivacyCopy = {
       id: 'objection',
       title: 'Widerspruchsrecht',
       paragraphs: [
-        'Du hast das Recht, aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit gegen die Verarbeitung deiner personenbezogenen Daten Widerspruch einzulegen, soweit diese auf Art. 6 Abs. 1 lit. f DSGVO beruht (Art. 21 DSGVO). Die Daten werden dann nicht mehr verarbeitet, es sei denn, es liegen zwingende schutzwürdige Gründe für die Verarbeitung vor, die deine Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.',
+        'Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Ihrer personenbezogenen Daten Widerspruch einzulegen, soweit diese auf Art. 6 Abs. 1 lit. f DSGVO beruht (Art. 21 DSGVO). Die Daten werden dann nicht mehr verarbeitet, es sei denn, es liegen zwingende schutzwürdige Gründe für die Verarbeitung vor, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.',
       ],
     },
     {
       id: 'authority',
       title: 'Beschwerderecht bei der Aufsichtsbehörde',
       paragraphs: [
-        'Du hast das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, insbesondere in dem Mitgliedstaat deines gewöhnlichen Aufenthaltsorts, deines Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77 DSGVO). Die für den Verantwortlichen zuständige Aufsichtsbehörde ist:',
+        'Sie haben das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77 DSGVO). Die für den Verantwortlichen zuständige Aufsichtsbehörde ist:',
         'Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit, Ludwig-Erhard-Str. 22, 20459 Hamburg',
       ],
       links: [{ label: 'Beschwerde online einreichen', href: urls.authorityComplaint }],
