@@ -152,6 +152,8 @@ export const de: Dictionary = {
   footer: {
     location: 'Hamburg',
     imprint: 'Impressum',
+    privacy: 'Datenschutz',
+    websitePrivacy: 'Datenschutz der Website',
   },
   imprint: {
     metaTitle: 'Impressum | sprotte.dev',

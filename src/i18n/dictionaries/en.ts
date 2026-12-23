@@ -155,6 +155,9 @@ export const en = {
   footer: {
     location: 'Hamburg, Germany',
     imprint: 'Imprint',
+    privacy: 'Privacy',
+    /** On the app pages, next to the app's own privacy policy. */
+    websitePrivacy: 'Website privacy',
   },
   imprint: {
     metaTitle: 'Imprint | sprotte.dev',
