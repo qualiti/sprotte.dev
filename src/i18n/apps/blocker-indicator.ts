@@ -135,6 +135,7 @@ const en = {
     subtitle: 'Spot blocked work instantly across Jira boards, JQL filters, and Epics.',
     intro:
       'Blocker Indicator for Jira automatically maintains a read-only Blocked Status custom field, optionally sets native Jira flags without touching manually flagged cards, and surfaces Epic bottlenecks in one clean panel.',
+    ctaMarketplace: 'Try it free on the Marketplace',
     ctaDocs: 'Quick Start & Docs',
     ctaSupport: 'Get Support',
     preview: {
@@ -882,6 +883,7 @@ const de: BlockerIndicatorCopy = {
     subtitle: 'Blockierte Aufgaben sofort erkennen: auf Jira-Boards, in JQL-Filtern und auf Epics.',
     intro:
       'Blocker Indicator for Jira pflegt automatisch ein schreibgeschütztes Blocked-Status-Custom-Field, setzt optional native Jira-Flags ohne manuell gesetzte Flags anzutasten und bündelt Engpässe direkt im Epic-Blocker-Panel.',
+    ctaMarketplace: 'Im Marketplace kostenlos testen',
     ctaDocs: 'Quick Start & Doku',
     ctaSupport: 'Support erhalten',
     preview: {

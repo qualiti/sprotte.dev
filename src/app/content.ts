@@ -18,9 +18,14 @@ export const profile = {
 /** Postal address on the imprint and the privacy policy, the same in both languages. */
 export const address = { street: 'Hammer Steindamm 147', city: '20535 Hamburg' };
 
+/** Marketplace listing of the Jira app, linked from its landing page and its project card. */
+export const BLOCKER_INDICATOR_MARKETPLACE_URL =
+  'https://marketplace.atlassian.com/apps/2540445215/blocker-indicator-blocked-issues-board-flags-for-jira';
+
 export type ProjectId =
   | 'seo-content-generator'
   | 'spotfinder'
+  | 'blocker-indicator'
   | 'event-scheduler'
   | 'billbee-sendcloud-adapter'
   | 'lumiverse';
@@ -52,6 +57,13 @@ export const projects: Project[] = [
     screenshot: '/projects/spotfinder-screenshot.jpg',
     stack: ['React', 'TypeScript', 'Remix', 'Tailwind', 'Redis', 'PostgreSQL'],
     link: 'https://spotfinder.work',
+  },
+  {
+    id: 'blocker-indicator',
+    name: 'Blocker Indicator for Jira',
+    image: '/projects/blocker-indicator.jpg',
+    stack: ['Atlassian Forge', 'UI Kit', 'Node.js', 'Jira API'],
+    link: BLOCKER_INDICATOR_MARKETPLACE_URL,
   },
   {
     id: 'event-scheduler',
