@@ -27,6 +27,7 @@ export type ProjectId =
   | 'spotfinder'
   | 'blocker-indicator'
   | 'event-scheduler'
+  | 'meeting-po-brief'
   | 'billbee-sendcloud-adapter'
   | 'lumiverse';
 
@@ -71,6 +72,13 @@ export const projects: Project[] = [
     image: '/projects/event-scheduler.jpg',
     stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind', 'Drizzle', 'PostgreSQL'],
     own: true,
+  },
+  {
+    id: 'meeting-po-brief',
+    name: 'Meeting PO Brief',
+    image: '/projects/meeting-po-brief.jpg',
+    stack: ['Atlassian Forge', 'Forge SQL', 'React', 'Jira API'],
+    link: 'https://marketplace.atlassian.com/apps/111949317/meeting-po-brief',
   },
   {
     id: 'billbee-sendcloud-adapter',

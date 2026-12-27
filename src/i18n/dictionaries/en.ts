@@ -61,6 +61,11 @@ export const en = {
         description:
           'A link-based availability poll for coordinating a group across a date range. Organizers create a poll for whole days or time slots in their timezone and share a private link. Participants mark each slot as available, maybe or busy without creating an account, and the app ranks the times that work for the most people.',
       },
+      'meeting-po-brief': {
+        tagline: 'Meeting briefs and Product Owner decisions in Jira',
+        description:
+          'A Jira Cloud app on the Atlassian Marketplace that turns boards, JQL filters, components and releases into concise meeting briefs. Each brief is frozen as a snapshot with a red, amber or green status, a summary and the changes since the last one, and records what the Product Owner decided. It only reads Jira data the signed-in user is allowed to see and runs entirely on Atlassian Forge, without external servers.',
+      },
       'billbee-sendcloud-adapter': {
         tagline: 'Automated shipping labels for Bettergy',
         description:

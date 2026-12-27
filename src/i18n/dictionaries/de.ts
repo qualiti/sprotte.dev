@@ -59,6 +59,11 @@ export const de: Dictionary = {
         description:
           'Eine Terminumfrage per Link, mit der sich eine Gruppe über einen Zeitraum abstimmt. Wer organisiert, legt eine Umfrage für ganze Tage oder Zeitfenster in der eigenen Zeitzone an und teilt einen privaten Link. Teilnehmende markieren jeden Termin als passt, vielleicht oder passt nicht, ganz ohne Konto, und die App zeigt die Termine, an denen die meisten können.',
       },
+      'meeting-po-brief': {
+        tagline: 'Meeting-Briefs und Product-Owner-Entscheidungen in Jira',
+        description:
+          'Eine Jira-Cloud-App im Atlassian Marketplace, die aus Boards, JQL-Filtern, Komponenten und Releases kompakte Meeting-Briefs macht. Jeder Brief wird als Snapshot eingefroren, mit Ampelstatus, Zusammenfassung und den Änderungen seit dem letzten Brief, und hält fest, was der Product Owner entschieden hat. Die App liest nur Jira-Daten, die der angemeldete Nutzer sehen darf, und läuft vollständig auf Atlassian Forge, ohne externe Server.',
+      },
       'billbee-sendcloud-adapter': {
         tagline: 'Automatisierte Versandetiketten für Bettergy',
         description:
