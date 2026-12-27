@@ -11,8 +11,6 @@ const en = {
     open: `Chat with ${profile.firstName}`,
     close: `Close chat with ${profile.firstName}`,
     closePanel: 'Close chat',
-    teaser: "Planning a project? Let's chat",
-    dismiss: 'Dismiss',
   },
   copyEmail: { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' },
   thread: {
@@ -24,7 +22,7 @@ const en = {
     somethingElse: 'Something else',
     timelines: [
       'As soon as possible',
-      'In the next 1–3 months',
+      'In the next 1 to 3 months',
       'Later this year',
       'Just exploring',
     ],
@@ -81,8 +79,6 @@ const de: ChatDictionary = {
     open: `Mit ${profile.firstName} chatten`,
     close: `Chat mit ${profile.firstName} schließen`,
     closePanel: 'Chat schließen',
-    teaser: 'Du planst ein Projekt? Lass uns chatten',
-    dismiss: 'Ausblenden',
   },
   copyEmail: { idle: 'Kopieren', copied: 'Kopiert', failed: 'Kopieren fehlgeschlagen' },
   thread: {
@@ -99,7 +95,7 @@ const de: ChatDictionary = {
     somethingElse: 'Etwas anderes',
     timelines: [
       'So bald wie möglich',
-      'In den nächsten 1–3 Monaten',
+      'In den nächsten 1 bis 3 Monaten',
       'Später in diesem Jahr',
       'Ich schaue mich nur um',
     ],

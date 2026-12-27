@@ -42,7 +42,7 @@ type LegalSection = {
 };
 
 const en = {
-  appBadge: 'Jira Cloud App · Runs on Atlassian',
+  appBadge: 'Jira Cloud app, Runs on Atlassian',
   nav: {
     label: 'Meeting PO Brief navigation',
     backHome: 'Back to sprotte.dev',
@@ -76,10 +76,8 @@ const en = {
   common: {
     vendorLabel: 'Vendor',
     vendorValue: `${profile.company} (${profile.name})`,
-    contactLabel: 'Support & Privacy Contact',
-    securityContactLabel: 'Security Contact',
-    platformLabel: 'Platform',
-    platformValue: '100% Atlassian Forge (Runs on Atlassian)',
+    contactLabel: 'Support and privacy contact',
+    securityContactLabel: 'Security contact',
     lastUpdatedLabel: 'Last updated',
     lastUpdatedDate: 'December 18, 2026',
     policiesUpdatedDate: 'December 27, 2026',
@@ -87,7 +85,7 @@ const en = {
     emailPrivacySubject: `${APP_NAME} - Privacy / GDPR Request`,
     emailSecuritySubject: `${APP_NAME} - Security Report`,
     onThisPage: 'On this page',
-    documentLabel: 'Document',
+    pagesLabel: 'Pages',
   },
   overview: {
     title: APP_NAME,
@@ -95,15 +93,10 @@ const en = {
       'Structured meeting snapshots and Product Owner decisions, natively inside Jira Cloud.',
     intro:
       'Meeting PO Brief helps product and engineering teams turn Jira boards, JQL scopes, components, and releases into concise frozen meeting briefs with RAG status, issue deltas, and clear @PO decisions.',
-    ctaPrivacy: 'Read Privacy Policy',
-    ctaSecurity: 'Security Policy',
-    ctaTerms: 'Terms of Service',
-    highlightsTitle: 'Built for Atlassian Cloud trust',
+    ctaMarketplace: 'View on the Marketplace',
+    ctaSupport: 'Get support',
+    highlightsTitle: 'Your data stays in Atlassian Cloud',
     highlights: [
-      {
-        title: 'Runs on Atlassian',
-        text: '100% native Atlassian Forge app. No external servers, no external network egress, no third-party data transfers, and no tracking.',
-      },
       {
         title: 'Read-only Jira access',
         text: 'Reads Jira issues and user display references strictly on behalf of the signed-in Jira user, respecting your existing Jira permissions.',
@@ -114,7 +107,7 @@ const en = {
       },
     ] satisfies Highlight[],
     highlightsText:
-      'Every request, computation, and record stays inside Atlassian Cloud. There is no Sprotte Development server in the loop.',
+      'The app runs entirely on Atlassian Forge. There is no Sprotte Development server involved, no third-party data transfer, and no tracking.',
     architecture: {
       boundaryLabel: 'Atlassian Cloud',
       nodes: [
@@ -125,7 +118,7 @@ const en = {
       readLabel: 'read-only',
       storeLabel: 'app storage',
       outsideTitle: 'External servers',
-      outsideText: 'None: zero external egress',
+      outsideText: 'None',
       scopesLabel: 'Requested scopes',
     },
     preview: {
@@ -147,13 +140,12 @@ const en = {
       decision: 'Move PAY-212 to Release 2.5, keep the release date.',
     },
     support: {
-      eyebrow: 'Support',
-      title: 'Need help or have a question?',
-      text: 'Whether you have a setup question, spotted a bug, need help with a GDPR data request, or want to share feedback, send an email directly to our support team.',
+      title: 'Support',
+      text: 'Send an email for setup questions, bugs, GDPR data requests, or feedback.',
       responseNote:
         'Support hours: Monday to Friday, 09:00 to 17:00 CET (excluding German public holidays).',
       securityNote: 'For security vulnerability reports or security incidents, contact',
-      checklistTitle: 'Helpful details to include',
+      checklistTitle: 'Please include',
       checklist: [
         'Your Jira Cloud site URL or organization name (optional)',
         'A short description of the question, issue, or feature request',
@@ -161,8 +153,7 @@ const en = {
       ],
     },
     legal: {
-      eyebrow: 'Documentation & Legal',
-      title: 'Marketplace policies & agreements',
+      title: 'Policies',
       privacyCardTitle: 'Privacy Policy',
       privacyCardText:
         'Full details on our Runs on Atlassian architecture, Forge scopes, Forge SQL data storage, retention, deletion, and GDPR rights.',
@@ -172,13 +163,10 @@ const en = {
       termsCardTitle: 'Terms of Service (EULA)',
       termsCardText:
         'Licensing via the Atlassian Marketplace, availability under Atlassian Cloud/Forge, acceptable use, and limitation of liability.',
-      readLink: 'Read document',
     },
   },
   privacy: {
-    eyebrow: 'Legal · Data Protection',
     title: 'Privacy Policy',
-    subtitle: `Privacy Policy for ${APP_NAME} (Jira Cloud App)`,
     intro: `This Privacy Policy explains how ${profile.company} (${profile.name}) handles data when you install and use ${APP_NAME} in Atlassian Jira Cloud. Because ${APP_NAME} is built 100% natively on Atlassian Forge and qualifies for Atlassian's Runs on Atlassian program, all app code and data remain strictly inside Atlassian Cloud infrastructure.`,
     atAGlance: [
       {
@@ -323,31 +311,13 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    relatedLinkLabel: 'Also read: Security Policy',
   },
   security: {
-    eyebrow: 'Security & Trust · Documentation',
     title: 'Security Policy',
-    subtitle: `Security Documentation & Architecture for ${APP_NAME} (Jira Cloud App)`,
     intro: `This Security Policy describes the technical architecture, least-privilege access model, data protection controls, and vulnerability management practices for ${APP_NAME}. Built 100% natively on Atlassian Forge under the Runs on Atlassian model, ${APP_NAME} runs exclusively on Atlassian-managed infrastructure with zero external servers and zero outbound network egress.`,
-    atAGlance: [
-      {
-        title: '100% Runs on Atlassian',
-        text: 'Native Forge compute and Forge SQL storage only. Zero external servers, no Forge Remote, and no Web Triggers.',
-      },
-      {
-        title: 'User-Scoped Least Privilege',
-        text: 'All Jira REST API calls run via asUser() with minimal scopes. No asApp() Jira calls and no stored secrets.',
-      },
-      {
-        title: 'Hardened & Zero Logging',
-        text: 'Parameterized SQL, escaped JQL, client-side exports, no backend console logging, and pre-release SCA audits.',
-      },
-    ] satisfies Highlight[],
     controlsTitle: 'Security Architecture & Controls Summary',
     controlsIntro:
       'Key technical guarantees verified for Atlassian Marketplace Privacy & Security review and customer security assessments:',
-    controlsHeader: 'security-profile · Atlassian Forge (Runs on Atlassian)',
     controls: [
       {
         area: 'Runtime & Egress',
@@ -463,23 +433,9 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    contactBox: {
-      title: 'Security & Support Contacts',
-      subtitle:
-        'Reach the right channel directly for vulnerability reports, incident inquiries, or day-to-day product support.',
-      securityLabel: 'Security & Vulnerability Disclosure',
-      securityHint: 'Responsible disclosure, security incidents, and security questionnaires',
-      supportLabel: 'General Support & Privacy',
-      supportHint: 'Product questions, setup assistance, bug reports, and GDPR inquiries',
-      hoursLabel: 'Support Hours',
-      hoursValue: 'Monday to Friday, 09:00 to 17:00 CET (excluding German public holidays)',
-    },
-    relatedLinkLabel: 'Also read: Privacy Policy',
   },
   terms: {
-    eyebrow: 'Legal · End User License Agreement',
     title: 'Terms of Service (EULA)',
-    subtitle: `Terms of Service & End User License Agreement for ${APP_NAME}`,
     intro: `These Terms of Service and End User License Agreement ("Terms") govern the installation and use of ${APP_NAME} ("the App"), a Jira Cloud application developed by ${profile.company} (${profile.name}) ("Vendor", "we", "us"). By installing or using the App via the Atlassian Marketplace, you agree to these Terms on behalf of yourself and your organization.`,
     sections: [
       {
@@ -559,14 +515,13 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    relatedLinkLabel: 'Also read: Privacy Policy',
   },
 };
 
 export type MeetingPoBriefCopy = typeof en;
 
 const de: MeetingPoBriefCopy = {
-  appBadge: 'Jira-Cloud-App · Runs on Atlassian',
+  appBadge: 'Jira-Cloud-App, Runs on Atlassian',
   nav: {
     label: 'Meeting PO Brief Navigation',
     backHome: 'Zurück zu sprotte.dev',
@@ -600,10 +555,8 @@ const de: MeetingPoBriefCopy = {
   common: {
     vendorLabel: 'Anbieter',
     vendorValue: `${profile.company} (${profile.name})`,
-    contactLabel: 'Support- & Datenschutzkontakt',
+    contactLabel: 'Support- und Datenschutzkontakt',
     securityContactLabel: 'Sicherheitskontakt',
-    platformLabel: 'Plattform',
-    platformValue: '100 % Atlassian Forge (Runs on Atlassian)',
     lastUpdatedLabel: 'Stand',
     lastUpdatedDate: '18. Dezember 2026',
     policiesUpdatedDate: '27. Dezember 2026',
@@ -611,7 +564,7 @@ const de: MeetingPoBriefCopy = {
     emailPrivacySubject: `${APP_NAME} - Datenschutz- / DSGVO-Anfrage`,
     emailSecuritySubject: `${APP_NAME} - Sicherheitsmeldung`,
     onThisPage: 'Auf dieser Seite',
-    documentLabel: 'Dokument',
+    pagesLabel: 'Seiten',
   },
   overview: {
     title: APP_NAME,
@@ -619,15 +572,10 @@ const de: MeetingPoBriefCopy = {
       'Strukturierte Meeting-Snapshots und Product-Owner-Entscheidungen, nativ in Jira Cloud.',
     intro:
       'Meeting PO Brief hilft Produkt- und Entwicklungsteams dabei, Jira-Boards, JQL-Scopes, Komponenten und Releases in kompakte, eingefrorene Meeting-Briefs mit RAG-Status, Issue-Deltas und klaren @PO-Entscheidungen zu überführen.',
-    ctaPrivacy: 'Datenschutzerklärung lesen',
-    ctaSecurity: 'Sicherheitsrichtlinie',
-    ctaTerms: 'Nutzungsbedingungen',
-    highlightsTitle: 'Entwickelt für maximales Vertrauen in Atlassian Cloud',
+    ctaMarketplace: 'Im Marketplace ansehen',
+    ctaSupport: 'Support erhalten',
+    highlightsTitle: 'Deine Daten bleiben in Atlassian Cloud',
     highlights: [
-      {
-        title: 'Runs on Atlassian',
-        text: '100 % native Atlassian-Forge-App. Kein externer Server, kein externer Egress, keine Weitergabe an Dritte und kein Tracking.',
-      },
       {
         title: 'Nur-Lese-Zugriff auf Jira',
         text: 'Liest Jira-Vorgänge und Benutzerreferenzen ausschließlich im Namen des angemeldeten Jira-Users unter Beachtung bestehender Jira-Berechtigungen.',
@@ -638,7 +586,7 @@ const de: MeetingPoBriefCopy = {
       },
     ],
     highlightsText:
-      'Jede Anfrage, jede Berechnung und jeder Datensatz bleibt in Atlassian Cloud. Kein Server von Sprotte Development ist beteiligt.',
+      'Die App läuft vollständig auf Atlassian Forge. Es ist kein Server von Sprotte Development beteiligt, es gibt keine Weitergabe an Dritte und kein Tracking.',
     architecture: {
       boundaryLabel: 'Atlassian Cloud',
       nodes: [
@@ -649,7 +597,7 @@ const de: MeetingPoBriefCopy = {
       readLabel: 'nur lesend',
       storeLabel: 'App-Speicher',
       outsideTitle: 'Externe Server',
-      outsideText: 'Keine: kein externer Egress',
+      outsideText: 'Keine',
       scopesLabel: 'Angeforderte Scopes',
     },
     preview: {
@@ -671,13 +619,12 @@ const de: MeetingPoBriefCopy = {
       decision: 'PAY-212 in Release 2.5 verschieben, Release-Datum halten.',
     },
     support: {
-      eyebrow: 'Support',
-      title: 'Hilfe benötigt oder Fragen zur App?',
-      text: 'Ob Einrichtung, Fehlerbericht, DSGVO-Anfrage oder Feedback: Schreib einfach direkt per E-Mail an unser Support-Team.',
+      title: 'Support',
+      text: 'Schreib eine E-Mail bei Fragen zur Einrichtung, Fehlern, DSGVO-Anfragen oder Feedback.',
       responseNote:
         'Supportzeiten: Montag bis Freitag, 09:00 bis 17:00 Uhr MEZ (außer an deutschen Feiertagen).',
       securityNote: 'Für Schwachstellenmeldungen oder Sicherheitsvorfälle kontaktiere bitte',
-      checklistTitle: 'Hilfreiche Angaben für eine schnelle Antwort',
+      checklistTitle: 'Hilfreiche Angaben',
       checklist: [
         'Deine Jira-Cloud-Site-URL oder dein Organisationsname (optional)',
         'Eine kurze Beschreibung deiner Frage, des Problems oder deines Wunsches',
@@ -685,24 +632,20 @@ const de: MeetingPoBriefCopy = {
       ],
     },
     legal: {
-      eyebrow: 'Dokumentation & Rechtliches',
-      title: 'Marketplace-Richtlinien & Vereinbarungen',
-      privacyCardTitle: 'Datenschutzerklärung (Privacy Policy)',
+      title: 'Rechtliches',
+      privacyCardTitle: 'Datenschutzerklärung',
       privacyCardText:
         'Alle Details zur Runs-on-Atlassian-Architektur, Forge-Berechtigungen, Datenspeicherung in Forge SQL, Aufbewahrung, Löschung und DSGVO-Rechten.',
-      securityCardTitle: 'Sicherheitsrichtlinie (Security Policy)',
+      securityCardTitle: 'Sicherheitsrichtlinie',
       securityCardText:
         'Technische Sicherheitsdokumentation zu Forge-Runtime, asUser()-Least-Privilege, Verschlüsselung, Data Residency, Anwendungssicherheit und Schwachstellenmeldung.',
-      termsCardTitle: 'Nutzungsbedingungen (Terms / EULA)',
+      termsCardTitle: 'Nutzungsbedingungen (EULA)',
       termsCardText:
         'Lizenzierung über den Atlassian Marketplace, Verfügbarkeit im Rahmen von Atlassian Cloud/Forge, zulässige Nutzung und Haftungsbeschränkung.',
-      readLink: 'Dokument öffnen',
     },
   },
   privacy: {
-    eyebrow: 'Rechtliches · Datenschutz',
     title: 'Datenschutzerklärung',
-    subtitle: `Datenschutzerklärung für ${APP_NAME} (Jira-Cloud-App)`,
     intro: `Diese Datenschutzerklärung erläutert, wie ${profile.company} (${profile.name}) mit Daten bei der Installation und Nutzung von ${APP_NAME} in Atlassian Jira Cloud umgeht. Da ${APP_NAME} zu 100 % nativ auf Atlassian Forge läuft und für das Atlassian-Programm „Runs on Atlassian“ qualifiziert ist, verbleiben sämtliche Berechnungen und Daten ausschließlich innerhalb der Atlassian-Cloud-Infrastruktur.`,
     atAGlance: [
       {
@@ -847,31 +790,13 @@ const de: MeetingPoBriefCopy = {
         ],
       },
     ],
-    relatedLinkLabel: 'Siehe auch: Sicherheitsrichtlinie',
   },
   security: {
-    eyebrow: 'Sicherheit & Vertrauen · Dokumentation',
     title: 'Sicherheitsrichtlinie',
-    subtitle: `Sicherheitsdokumentation & Architektur für ${APP_NAME} (Jira-Cloud-App)`,
     intro: `Diese Sicherheitsrichtlinie beschreibt die technische Architektur, das Least-Privilege-Berechtigungsmodell, die Datensicherheitsmaßnahmen sowie den Umgang mit Schwachstellen für ${APP_NAME}. Da ${APP_NAME} zu 100 % nativ auf Atlassian Forge im Rahmen von „Runs on Atlassian“ entwickelt wurde, laufen Code und Datenspeicherung ausschließlich auf der von Atlassian verwalteten Cloud-Infrastruktur ohne externe Server und ohne ausgehenden Netzwerkverkehr.`,
-    atAGlance: [
-      {
-        title: '100 % Runs on Atlassian',
-        text: 'Ausschließlich nativer Forge-Compute und Forge-SQL-Speicher. Keine externen Server, kein Forge Remote und keine Web Triggers.',
-      },
-      {
-        title: 'asUser()-Least-Privilege',
-        text: 'Alle Jira-REST-API-Aufrufe laufen über asUser() mit minimalen Scopes. Keine asApp()-Jira-Aufrufe und keine gespeicherten Secrets.',
-      },
-      {
-        title: 'Gehärtet & ohne Logging',
-        text: 'Parametrisiertes SQL, escapetes JQL, lokale Exporte im Browser, kein Backend-Console-Logging und SCA-Prüfungen vor Releases.',
-      },
-    ],
     controlsTitle: 'Sicherheitsarchitektur & Kontrollen im Überblick',
     controlsIntro:
       'Zentrale technische Sicherheitsmerkmale für die Atlassian-Marketplace-Prüfung (Privacy & Security) sowie für interne Sicherheitsbewertungen:',
-    controlsHeader: 'security-profile · Atlassian Forge (Runs on Atlassian)',
     controls: [
       {
         area: 'Runtime & Egress',
@@ -987,23 +912,9 @@ const de: MeetingPoBriefCopy = {
         ],
       },
     ],
-    contactBox: {
-      title: 'Sicherheits- & Support-Kontakte',
-      subtitle:
-        'Direkte Kontaktwege für Schwachstellenmeldungen, Sicherheitsvorfälle sowie allgemeinen Produktsupport.',
-      securityLabel: 'Sicherheit & Schwachstellenmeldung',
-      securityHint: 'Responsible Disclosure, Sicherheitsvorfälle und Sicherheitsfragebögen',
-      supportLabel: 'Allgemeiner Support & Datenschutz',
-      supportHint: 'Produktfragen, Einrichtung, Fehlerberichte und DSGVO-Anfragen',
-      hoursLabel: 'Supportzeiten',
-      hoursValue: 'Montag bis Freitag, 09:00 bis 17:00 Uhr MEZ (außer an deutschen Feiertagen)',
-    },
-    relatedLinkLabel: 'Siehe auch: Datenschutzerklärung',
   },
   terms: {
-    eyebrow: 'Rechtliches · Endbenutzer-Lizenzvertrag',
     title: 'Nutzungsbedingungen (EULA)',
-    subtitle: `Nutzungsbedingungen & Endbenutzer-Lizenzvertrag für ${APP_NAME}`,
     intro: `Diese Nutzungsbedingungen einschließlich Endbenutzer-Lizenzvertrag („Bedingungen“) regeln die Installation und Nutzung von ${APP_NAME} („App“), einer Jira-Cloud-Anwendung von ${profile.company} (${profile.name}) („Anbieter“, „wir“). Durch die Installation oder Nutzung der App über den Atlassian Marketplace stimmst du diesen Bedingungen für dich bzw. deine Organisation zu.`,
     sections: [
       {
@@ -1083,7 +994,6 @@ const de: MeetingPoBriefCopy = {
         ],
       },
     ],
-    relatedLinkLabel: 'Siehe auch: Datenschutzerklärung',
   },
 };
 

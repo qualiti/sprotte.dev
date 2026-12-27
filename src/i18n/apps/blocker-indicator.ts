@@ -41,7 +41,6 @@ export type LegalSection = {
 };
 
 export type QuickStartStep = {
-  step: string;
   title: string;
   text: string;
 };
@@ -49,7 +48,6 @@ export type QuickStartStep = {
 export type DocFeatureSection = {
   id: string;
   title: string;
-  summary: string;
   paragraphs: string[];
   bullets?: string[];
   codeBlock?: {
@@ -69,7 +67,7 @@ export type SupportFaqItem = {
 };
 
 const en = {
-  appBadge: 'Jira Cloud App · Runs on Atlassian',
+  appBadge: 'Jira Cloud app, Runs on Atlassian',
   nav: {
     label: 'Blocker Indicator for Jira navigation',
     backHome: 'Back to sprotte.dev',
@@ -89,7 +87,7 @@ const en = {
     docs: {
       title: `Documentation - ${APP_NAME} | ${profile.company}`,
       description:
-        'Quick Start Guide and user documentation for Blocker Indicator for Jira: Blocked Status field, JQL, native Flagged field, Epic Blocker Panel, project overrides, and batch sync.',
+        'Quick start guide and user documentation for Blocker Indicator for Jira: Blocked Status field, JQL, native Flagged field, Epic Blocker Panel, project overrides, and batch sync.',
     },
     support: {
       title: `Support - ${APP_NAME} | ${profile.company}`,
@@ -115,11 +113,9 @@ const en = {
   common: {
     vendorLabel: 'Vendor',
     vendorValue: `${profile.company} (${profile.name})`,
-    contactLabel: 'Support Contact',
-    privacyContactLabel: 'Privacy & Security Contact',
-    securityContactLabel: 'Security Contact',
-    platformLabel: 'Platform',
-    platformValue: '100% Atlassian Forge (Runs on Atlassian)',
+    contactLabel: 'Support contact',
+    privacyContactLabel: 'Privacy and security contact',
+    securityContactLabel: 'Security contact',
     lastUpdatedLabel: 'Last updated',
     lastUpdatedDate: 'December 18, 2026',
     emailSupportSubject: `${APP_NAME} - Support Request`,
@@ -128,16 +124,15 @@ const en = {
     emailPrivacySubject: `${APP_NAME} - Privacy / GDPR Request`,
     emailSecuritySubject: `${APP_NAME} - Security Report`,
     onThisPage: 'On this page',
-    documentLabel: 'Pages & Legal',
+    pagesLabel: 'Pages',
   },
   overview: {
     title: APP_NAME,
     subtitle: 'Spot blocked work instantly across Jira boards, JQL filters, and Epics.',
     intro:
-      'Blocker Indicator for Jira automatically maintains a read-only Blocked Status custom field, optionally sets native Jira flags without touching manually flagged cards, and surfaces Epic bottlenecks in one clean panel.',
+      'Blocker Indicator for Jira automatically maintains a read-only Blocked Status custom field, optionally sets native Jira flags without touching manually flagged cards, and lists the biggest blockers of an Epic in one panel.',
     ctaMarketplace: 'Try it free on the Marketplace',
-    ctaDocs: 'Quick Start & Docs',
-    ctaSupport: 'Get Support',
+    ctaDocs: 'Read the docs',
     preview: {
       caption: 'Illustrative Epic Blocker Panel & board card indicator',
       panelLabel: 'Epic Blocker Panel',
@@ -154,16 +149,12 @@ const en = {
       ],
       manualNote: 'Manual Jira flags are detected and never cleared automatically.',
     },
-    highlightsTitle: 'Built for Atlassian Cloud trust',
+    highlightsTitle: 'Your data stays in Atlassian Cloud',
     highlightsText:
-      'Every trigger, batch sync job, and configuration record stays inside Atlassian Cloud. There is no external backend operated by Sprotte Development.',
+      'The app runs entirely on Atlassian Forge. There is no Sprotte Development server involved, no external API call, and no tracking.',
     highlights: [
       {
-        title: '100% Runs on Atlassian',
-        text: 'Built natively on Atlassian Forge (Node.js 24 & UI Kit). Zero external servers, zero external API calls, and zero tracking.',
-      },
-      {
-        title: 'Zero personal data stored',
+        title: 'No personal data stored',
         text: 'Only app settings, cached field IDs, sync status, and a boolean flag-ownership property are stored. No user names, emails, or ticket content.',
       },
       {
@@ -181,22 +172,20 @@ const en = {
       readLabel: 'Jira API',
       storeLabel: 'app storage',
       outsideTitle: 'External servers',
-      outsideText: 'None: zero external egress',
+      outsideText: 'None',
       scopesLabel: 'Minimal Forge scopes',
     },
     pagesSection: {
-      eyebrow: 'Resources & Marketplace Policies',
-      title: 'Everything you need to evaluate and run the app',
-      openLink: 'Open page',
+      title: 'Documentation and policies',
       cards: [
         {
           key: 'docs' as const,
-          title: 'Setup & User Docs',
-          text: 'Quick Start Guide, JQL examples, Board Card Layout, Epic Blocker Panel, project overrides, and Initial Sync instructions.',
+          title: 'Setup and user docs',
+          text: 'Quick start guide, JQL examples, Board Card Layout, Epic Blocker Panel, project overrides, and Initial Sync instructions.',
         },
         {
           key: 'support' as const,
-          title: 'Support & Contact',
+          title: 'Support',
           text: `Direct email support at ${SUPPORT_EMAIL}, typical response times, bug report checklist, and troubleshooting FAQ.`,
         },
         {
@@ -218,54 +207,45 @@ const en = {
     },
   },
   docs: {
-    eyebrow: 'Documentation · Setup & User Guide',
-    title: 'Setup & User Documentation',
-    subtitle: `Quick Start Guide and feature reference for ${APP_NAME}`,
+    title: 'Documentation',
     intro:
       'Get up and running in a few minutes. Blocker Indicator for Jira updates blocked indicators automatically as issue links and statuses change, and supports a one-click batch sync for existing issues.',
     quickStartId: 'quick-start',
-    quickStartTitle: 'Quick Start Guide',
+    quickStartTitle: 'Quick start',
     quickStartIntro:
       'Follow these steps after installing Blocker Indicator for Jira from the Atlassian Marketplace:',
     quickStartSteps: [
       {
-        step: '01',
         title: 'Install from the Atlassian Marketplace',
         text: 'Add Blocker Indicator for Jira to your Jira Cloud site. Forge automatically provisions the read-only Blocked Status custom field.',
       },
       {
-        step: '02',
         title: 'Review Global Defaults',
-        text: 'Open Jira Apps -> Blocker Indicator to confirm your blocker link types (default: Blocks / is blocked by), completion rule, and optional auto-flagging.',
+        text: 'Open Jira Apps → Blocker Indicator to confirm your blocker link types (default: Blocks / is blocked by), completion rule, and optional auto-flagging.',
       },
       {
-        step: '03',
         title: 'Optional: Add Flagged to your Edit Screen',
         text: 'If you enable native Jira flagging, make sure the standard Flagged field is present on the Edit Screen of each project where automatic flagging should run.',
       },
       {
-        step: '04',
         title: 'Run an Initial Sync',
         text: 'Start a global or per-project sync from the app settings to calculate Blocked Status (and flags, if enabled) for issues that already exist in your site.',
       },
       {
-        step: '05',
         title: 'Surface Blocked Status where your team works',
-        text: 'Add Blocked Status to Board Card Layouts, JQL filters, Jira dashboards, and the Epic Child Work Items table via Configure columns -> Blocked Status.',
+        text: 'Add Blocked Status to Board Card Layouts, JQL filters, Jira dashboards, and the Epic Child Work Items table via Configure columns → Blocked Status.',
       },
     ] satisfies QuickStartStep[],
     features: [
       {
         id: 'blocked-status-field',
-        title: '1. Blocked Status Custom Field (Read-Only)',
-        summary:
-          'Automatically reflects how many active blockers currently hold up an issue, ready for JQL, boards, dashboards, and Epic tables.',
+        title: 'Blocked Status custom field',
         paragraphs: [
           'Blocker Indicator for Jira maintains a read-only custom field named Blocked Status on every managed issue. When an issue has open blockers, the field shows the count (for example, Blocked (2)). Once all blocking issues are completed or unlinked, the field is cleared automatically.',
           'Because the value is stored in a real Jira custom field managed via Atlassian Forge, you can query, filter, sort, and display it across native Jira views without extra macros.',
         ],
         bullets: [
-          'Board Card Layout: Add Blocked Status in Board settings -> Card layout so blocked cards stand out on Scrum and Kanban boards.',
+          'Board Card Layout: Add Blocked Status in Board settings → Card layout so blocked cards stand out on Scrum and Kanban boards.',
           'Epic Child Work Items table: Open any Epic, click Configure columns on the Child work items table, and enable Blocked Status.',
           'Filters & Dashboards: Build saved filters, Filter Results gadgets, or Two-Dimensional Filter Statistics around blocked work.',
         ],
@@ -280,26 +260,22 @@ const en = {
       },
       {
         id: 'native-flagged-field',
-        title: '2. Native Jira Flagged Field (Optional)',
-        summary:
-          'Highlights blocked cards yellow with a red flag on Jira boards and backlogs while protecting every manually set flag.',
+        title: 'Native Jira flags (optional)',
         paragraphs: [
-          "When automatic flagging is enabled, Blocker Indicator for Jira sets Jira's native Flagged field whenever an issue becomes blocked, and removes the flag once all blockers are resolved or removed.",
+          "When automatic flagging is enabled, Blocker Indicator for Jira sets Jira's native Flagged field whenever an issue becomes blocked, and removes the flag once all blockers are resolved or removed. Flagged cards appear yellow with a red flag on boards and backlogs.",
           'To ensure team workflows are never disrupted, the app stores a minimal Jira issue property (jira-blocker-indicator.flag-managed, containing only a boolean and timestamp) whenever it sets a flag. If a team member flagged an issue manually, the app detects that it does not own the flag and will never clear it when blockers resolve.',
         ],
         callout: {
           tone: 'warning',
           title: 'Admin requirement for automatic flagging',
-          text: 'Jira only allows apps to update the native Flagged field if Flagged is placed on the Edit Screen of the respective project. If cards are not being flagged automatically, open Project settings -> Screens and add the Flagged field to the Edit Issue screen.',
+          text: 'Jira only allows apps to update the native Flagged field if Flagged is placed on the Edit Screen of the respective project. If cards are not being flagged automatically, open Project settings → Screens and add the Flagged field to the Edit Issue screen.',
         },
       },
       {
         id: 'epic-blocker-panel',
-        title: '3. Epic Blocker Panel',
-        summary:
-          'Inspect every blocked child issue and identify top bottleneck blockers directly inside an Epic.',
+        title: 'Epic Blocker Panel',
         paragraphs: [
-          'Open any Epic and select App actions -> Blocker Indicator to open the Epic Blocker Panel. It evaluates all child issues of the Epic live and organizes the results into two focused tabs:',
+          'Open any Epic and select App actions → Blocker Indicator to open the Epic Blocker Panel. It evaluates all child issues of the Epic live and organizes the results into two focused tabs:',
         ],
         bullets: [
           'Blocked issues tab: Lists each blocked child issue in the Epic along with its currently open blockers.',
@@ -309,11 +285,9 @@ const en = {
       },
       {
         id: 'configuration-overrides',
-        title: '4. Global Configuration & Project Overrides',
-        summary:
-          'Set sensible site-wide defaults and customize or disable behavior per project whenever teams work differently.',
+        title: 'Global settings and project overrides',
         paragraphs: [
-          'Jira Administrators configure site-wide defaults under Jira Apps -> Blocker Indicator. Project Administrators can override those settings for individual projects under Project settings -> Blocker Indicator.',
+          'Jira Administrators configure site-wide defaults under Jira Apps → Blocker Indicator. Project Administrators can override those settings for individual projects under Project settings → Blocker Indicator.',
         ],
         bullets: [
           'Project override modes: Choose between Use global defaults, Use custom settings, or Turn off for this project.',
@@ -324,12 +298,10 @@ const en = {
       },
       {
         id: 'initial-full-sync',
-        title: '5. Initial & Full Sync',
-        summary:
-          'Backfill existing Jira issues safely in the background after installation or settings changes.',
+        title: 'Sync existing issues',
         paragraphs: [
           'Day-to-day updates happen automatically via Forge events whenever issue links, statuses, or resolutions change. To bring existing issues up to date right after installation, or after changing link types or completion rules, trigger an asynchronous batch sync.',
-          'You can run a Global Sync from Jira Apps -> Blocker Indicator or a targeted Project Sync from Project settings -> Blocker Indicator. The configuration view displays the last sync job status so administrators can verify completion.',
+          'You can run a Global Sync from Jira Apps → Blocker Indicator or a targeted Project Sync from Project settings → Blocker Indicator. The configuration view displays the last sync job status so administrators can verify completion.',
         ],
         callout: {
           tone: 'info',
@@ -338,16 +310,12 @@ const en = {
         },
       },
     ] satisfies DocFeatureSection[],
-    relatedSupportLabel: 'Need help? Visit Support',
-    relatedPrivacyLabel: 'Read Privacy Policy',
   },
   support: {
-    eyebrow: 'Support · Help & Feedback',
-    title: 'Support & Contact',
-    subtitle: `Direct developer support for ${APP_NAME}`,
+    title: 'Support',
     intro:
-      'Have a setup question, spotted a bug, or want to suggest a feature? Reach out directly by email. Support is provided personally by the developer behind Sprotte Development.',
-    responseTitle: 'Response Times & Availability',
+      'Have a setup question, spotted a bug, or want to suggest a feature? Reach out directly by email, in English or German. Support is provided personally by the developer behind Sprotte Development.',
+    responseTitle: 'Response times',
     responseItems: [
       {
         label: 'Standard inquiries',
@@ -356,22 +324,14 @@ const en = {
       },
       {
         label: 'Critical issues',
-        value: 'Prioritized (few business hours)',
+        value: 'Prioritized, within a few business hours',
         note: 'Sync failures, unexpected flagging behavior, or permission errors receive priority handling.',
       },
-      {
-        label: 'Support channel',
-        value: SUPPORT_EMAIL,
-        note: 'Direct email support in English or German. No bots or multi-tier ticket queues.',
-      },
     ],
-    channelsTitle: 'Send an Email',
-    channelsText:
-      'Pick a prefilled template below or copy the address directly. Including the checklist items helps us resolve issues in a single reply.',
     securityNote: 'For security vulnerability reports or security incidents, contact',
     bugReport: {
-      title: 'Reporting a Bug',
-      cta: 'Email Bug Report',
+      title: 'Report a bug',
+      cta: 'Email a bug report',
       intro: 'To help us diagnose and fix a bug quickly, please include:',
       items: [
         'Your Jira Cloud site URL or organization name (optional)',
@@ -382,8 +342,8 @@ const en = {
       ],
     },
     featureRequest: {
-      title: 'Feature Requests & Feedback',
-      cta: 'Suggest a Feature',
+      title: 'Suggest a feature',
+      cta: 'Email a suggestion',
       intro: 'We actively evolve Blocker Indicator based on real Jira workflows. Tell us:',
       items: [
         'The workflow or bottleneck you want to solve on your boards, JQL filters, or Epics',
@@ -392,14 +352,14 @@ const en = {
       ],
     },
     billing: {
-      title: 'Billing, Trials & Marketplace Licensing',
+      title: 'Billing and trials',
       text: `${APP_NAME} is Paid via Atlassian Marketplace. Free trials, user tier pricing, invoices, renewals, cancellations, and refund requests are managed directly by Atlassian through your Atlassian Billing administration portal. If you have questions about evaluating the app or choosing settings for your team, feel free to email us anytime.`,
     },
-    faqTitle: 'Quick Troubleshooting FAQ',
+    faqTitle: 'Troubleshooting',
     faq: [
       {
         q: 'Why is the native Jira Flagged field not being set on blocked issues?',
-        a: "First verify that automatic flagging is enabled in Global Defaults or your project's custom settings. Next, check Project settings -> Screens and confirm that the standard Flagged field is added to the Edit Screen for the affected issue types. Jira requires the field on the Edit Screen before any app can update it.",
+        a: "First verify that automatic flagging is enabled in Global Defaults or your project's custom settings. Next, check Project settings → Screens and confirm that the standard Flagged field is added to the Edit Screen for the affected issue types. Jira requires the field on the Edit Screen before any app can update it.",
       },
       {
         q: 'Will the app remove flags that my team added manually?',
@@ -407,20 +367,16 @@ const en = {
       },
       {
         q: 'Why do older issues not show Blocked Status right after installation?',
-        a: 'Live triggers update issues whenever links or statuses change going forward. To populate Blocked Status for existing issues, run an Initial Sync from Jira Apps -> Blocker Indicator (global) or Project settings -> Blocker Indicator (single project).',
+        a: 'Live triggers update issues whenever links or statuses change going forward. To populate Blocked Status for existing issues, run an Initial Sync from Jira Apps → Blocker Indicator (global) or Project settings → Blocker Indicator (single project).',
       },
       {
         q: 'How do I show Blocked Status in the Epic Child Work Items table?',
         a: 'Open an Epic in Jira Cloud, locate the Child work items section, click Configure columns, and select Blocked Status. You can also add Blocked Status to your Board Card Layout and use it directly in JQL queries such as "Blocked Status" is not EMPTY.',
       },
     ] satisfies SupportFaqItem[],
-    relatedDocsLabel: 'Read Setup & User Docs',
-    relatedPrivacyLabel: 'Read Privacy Policy',
   },
   privacy: {
-    eyebrow: 'Legal · Data Protection',
     title: 'Privacy Policy',
-    subtitle: `Privacy Policy for ${APP_NAME} (Jira Cloud App)`,
     intro: `This Privacy Policy explains how ${profile.company} (${profile.name}) handles data when you install and use ${APP_NAME} in Atlassian Jira Cloud. Because ${APP_NAME} is built 100% natively on Atlassian Forge and qualifies for Atlassian's Runs on Atlassian program, all app logic and stored configuration remain strictly inside Atlassian Cloud infrastructure.`,
     atAGlance: [
       {
@@ -555,31 +511,13 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    relatedLinkLabel: 'Also read: Security Policy',
   },
   security: {
-    eyebrow: 'Security & Trust · Documentation',
     title: 'Security Policy',
-    subtitle: `Security Documentation & Architecture for ${APP_NAME} (Jira Cloud App)`,
     intro: `This Security Policy describes the architecture, access model, data handling, and vulnerability management practices for ${APP_NAME}. The app is built 100% natively on Atlassian Forge under the Runs on Atlassian model: all of its code runs on Atlassian-managed infrastructure, and it makes no network requests outside your Jira Cloud site.`,
-    atAGlance: [
-      {
-        title: '100% Runs on Atlassian',
-        text: 'Forge functions, Forge Key-Value Storage, and a Forge queue only. No external servers, no egress permissions, no web triggers.',
-      },
-      {
-        title: 'Permission-Checked Access',
-        text: 'Settings and syncs require Jira or project admin rights, verified as the signed-in user. The Epic panel reads Jira via asUser().',
-      },
-      {
-        title: 'Narrow, Defined Writes',
-        text: 'The app writes only the Blocked Status field, the optional Flagged field, and one technical issue property.',
-      },
-    ] satisfies Highlight[],
     controlsTitle: 'Security Architecture & Controls Summary',
     controlsIntro:
       'Key technical controls, as implemented in the app code and Forge manifest, for Atlassian Marketplace review and customer security assessments:',
-    controlsHeader: 'security-profile · Atlassian Forge (Runs on Atlassian)',
     controls: [
       {
         area: 'Runtime & Egress',
@@ -713,24 +651,9 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    contactBox: {
-      title: 'Security & Support Contacts',
-      subtitle:
-        'Reach the right channel directly for vulnerability reports, incident inquiries, privacy requests, or day-to-day product support.',
-      securityLabel: 'Security & Privacy',
-      securityHint:
-        'Responsible disclosure, security incidents, security questionnaires, and privacy requests',
-      supportLabel: 'General Support',
-      supportHint: 'Product questions, setup assistance, bug reports, and feature requests',
-      hoursLabel: 'Support Hours',
-      hoursValue: 'Monday to Friday, 09:00 to 17:00 CET (excluding German public holidays)',
-    },
-    relatedLinkLabel: 'Also read: Privacy Policy',
   },
   terms: {
-    eyebrow: 'Legal · End User License Agreement',
     title: 'Terms of Service (EULA)',
-    subtitle: `Terms of Service & End User License Agreement for ${APP_NAME}`,
     intro: `These Terms of Service and End User License Agreement ("Terms") govern the installation and use of ${APP_NAME} ("the App"), a Jira Cloud application developed by ${profile.company} (${profile.name}) ("Vendor", "we", "us"). By installing, evaluating, or using the App via the Atlassian Marketplace, you agree to these Terms on behalf of yourself and your organization.`,
     sections: [
       {
@@ -810,14 +733,13 @@ const en = {
         ],
       },
     ] satisfies LegalSection[],
-    relatedLinkLabel: 'Also read: Privacy Policy',
   },
 };
 
 export type BlockerIndicatorCopy = typeof en;
 
 const de: BlockerIndicatorCopy = {
-  appBadge: 'Jira-Cloud-App · Runs on Atlassian',
+  appBadge: 'Jira-Cloud-App, Runs on Atlassian',
   nav: {
     label: 'Blocker Indicator for Jira Navigation',
     backHome: 'Zurück zu sprotte.dev',
@@ -837,7 +759,7 @@ const de: BlockerIndicatorCopy = {
     docs: {
       title: `Dokumentation - ${APP_NAME} | ${profile.company}`,
       description:
-        'Quick-Start-Guide und Nutzer-Dokumentation für Blocker Indicator for Jira: Blocked-Status-Feld, JQL, natives Flagged-Feld, Epic-Blocker-Panel, Projekt-Overrides und Batch-Sync.',
+        'Schnellstart und Nutzer-Dokumentation für Blocker Indicator for Jira: Blocked-Status-Feld, JQL, natives Flagged-Feld, Epic-Blocker-Panel, Projekt-Overrides und Batch-Sync.',
     },
     support: {
       title: `Support - ${APP_NAME} | ${profile.company}`,
@@ -864,10 +786,8 @@ const de: BlockerIndicatorCopy = {
     vendorLabel: 'Anbieter',
     vendorValue: `${profile.company} (${profile.name})`,
     contactLabel: 'Support-Kontakt',
-    privacyContactLabel: 'Datenschutz- & Sicherheitskontakt',
+    privacyContactLabel: 'Datenschutz- und Sicherheitskontakt',
     securityContactLabel: 'Sicherheitskontakt',
-    platformLabel: 'Plattform',
-    platformValue: '100 % Atlassian Forge (Runs on Atlassian)',
     lastUpdatedLabel: 'Stand',
     lastUpdatedDate: '18. Dezember 2026',
     emailSupportSubject: `${APP_NAME} - Support-Anfrage`,
@@ -876,7 +796,7 @@ const de: BlockerIndicatorCopy = {
     emailPrivacySubject: `${APP_NAME} - Datenschutz- / DSGVO-Anfrage`,
     emailSecuritySubject: `${APP_NAME} - Sicherheitsmeldung`,
     onThisPage: 'Auf dieser Seite',
-    documentLabel: 'Seiten & Rechtliches',
+    pagesLabel: 'Seiten',
   },
   overview: {
     title: APP_NAME,
@@ -884,8 +804,7 @@ const de: BlockerIndicatorCopy = {
     intro:
       'Blocker Indicator for Jira pflegt automatisch ein schreibgeschütztes Blocked-Status-Custom-Field, setzt optional native Jira-Flags ohne manuell gesetzte Flags anzutasten und bündelt Engpässe direkt im Epic-Blocker-Panel.',
     ctaMarketplace: 'Im Marketplace kostenlos testen',
-    ctaDocs: 'Quick Start & Doku',
-    ctaSupport: 'Support erhalten',
+    ctaDocs: 'Zur Doku',
     preview: {
       caption: 'Beispielhafte Darstellung von Epic-Blocker-Panel und Board-Kartenstatus',
       panelLabel: 'Epic Blocker Panel',
@@ -902,14 +821,10 @@ const de: BlockerIndicatorCopy = {
       ],
       manualNote: 'Manuell gesetzte Jira-Flags werden erkannt und niemals automatisch entfernt.',
     },
-    highlightsTitle: 'Entwickelt für maximales Vertrauen in Atlassian Cloud',
+    highlightsTitle: 'Deine Daten bleiben in Atlassian Cloud',
     highlightsText:
-      'Jeder Trigger, jeder Batch-Sync und jede Einstellung bleibt vollständig innerhalb von Atlassian Cloud. Sprotte Development betreibt kein externes Backend.',
+      'Die App läuft vollständig auf Atlassian Forge. Es ist kein Server von Sprotte Development beteiligt, es gibt keine externen API-Aufrufe und kein Tracking.',
     highlights: [
-      {
-        title: '100 % Runs on Atlassian',
-        text: 'Nativ auf Atlassian Forge gebaut (Node.js 24 & UI Kit). Keine externen Server, keine externen API-Aufrufe und kein Tracking.',
-      },
       {
         title: 'Keine personenbezogenen Daten',
         text: 'Gespeichert werden nur App-Konfiguration, gecachte Feld-IDs, Sync-Status und eine Boolean-Flag-Property. Keine Namen, E-Mails oder Ticket-Inhalte.',
@@ -929,22 +844,20 @@ const de: BlockerIndicatorCopy = {
       readLabel: 'Jira API',
       storeLabel: 'App-Speicher',
       outsideTitle: 'Externe Server',
-      outsideText: 'Keine: kein externer Egress',
+      outsideText: 'Keine',
       scopesLabel: 'Minimale Forge-Scopes',
     },
     pagesSection: {
-      eyebrow: 'Ressourcen & Marketplace-Richtlinien',
-      title: 'Alle Infos für Einrichtung, Support und Compliance',
-      openLink: 'Seite öffnen',
+      title: 'Doku und Rechtliches',
       cards: [
         {
           key: 'docs',
-          title: 'Setup & Nutzer-Doku',
-          text: 'Quick-Start-Guide, JQL-Beispiele, Board Card Layout, Epic-Blocker-Panel, Projekt-Overrides und Hinweise zum Initial Sync.',
+          title: 'Einrichtung und Nutzung',
+          text: 'Schnellstart, JQL-Beispiele, Board Card Layout, Epic-Blocker-Panel, Projekt-Overrides und Hinweise zum Initial Sync.',
         },
         {
           key: 'support',
-          title: 'Support & Kontakt',
+          title: 'Support',
           text: `Direkter E-Mail-Support über ${SUPPORT_EMAIL}, Reaktionszeiten, Checkliste für Fehlerberichte und Troubleshooting-FAQ.`,
         },
         {
@@ -954,7 +867,7 @@ const de: BlockerIndicatorCopy = {
         },
         {
           key: 'security',
-          title: 'Sicherheitsrichtlinie (Security Policy)',
+          title: 'Sicherheitsrichtlinie',
           text: 'Technische Sicherheitsdokumentation: Forge-Architektur, Berechtigungsprüfungen, begrenzte Jira-Schreibzugriffe, Speicherung, Sicherheitsmaßnahmen und Meldung von Schwachstellen.',
         },
         {
@@ -966,54 +879,45 @@ const de: BlockerIndicatorCopy = {
     },
   },
   docs: {
-    eyebrow: 'Dokumentation · Einrichtung & Nutzung',
-    title: 'Setup- & Nutzer-Dokumentation',
-    subtitle: `Quick-Start-Guide und Funktionsreferenz für ${APP_NAME}`,
+    title: 'Dokumentation',
     intro:
       'In wenigen Minuten einsatzbereit. Blocker Indicator for Jira hält Blocker-Anzeigen bei jeder Änderung an Links oder Status automatisch aktuell und aktualisiert bestehende Tickets per asynchronem Batch-Sync.',
     quickStartId: 'quick-start',
-    quickStartTitle: 'Quick-Start-Guide',
+    quickStartTitle: 'Schnellstart',
     quickStartIntro:
       'Folge diesen Schritten nach der Installation von Blocker Indicator for Jira über den Atlassian Marketplace:',
     quickStartSteps: [
       {
-        step: '01',
         title: 'Aus dem Atlassian Marketplace installieren',
         text: 'Installiere Blocker Indicator for Jira in deiner Jira-Cloud-Site. Atlassian Forge legt das schreibgeschützte Custom Field Blocked Status automatisch an.',
       },
       {
-        step: '02',
         title: 'Globale Defaults prüfen',
-        text: 'Öffne Jira Apps -> Blocker Indicator und prüfe die Link-Typen (Standard: Blocks / is blocked by), die Erledigt-Regel und die Option für automatisches Flagging.',
+        text: 'Öffne Jira Apps → Blocker Indicator und prüfe die Link-Typen (Standard: Blocks / is blocked by), die Erledigt-Regel und die Option für automatisches Flagging.',
       },
       {
-        step: '03',
         title: 'Optional: Flagged auf den Edit-Screen legen',
         text: 'Wenn du das native Jira-Flagging aktivierst, stelle sicher, dass das Standardfeld Flagged auf dem Edit-Screen der jeweiligen Projekte liegt.',
       },
       {
-        step: '04',
         title: 'Initial Sync starten',
         text: 'Starte einen globalen oder projektbezogenen Sync in den App-Einstellungen, damit Blocked Status (und ggf. Flags) für alle bestehenden Tickets berechnet werden.',
       },
       {
-        step: '05',
         title: 'Blocked Status in Boards, Filtern und Epics einblenden',
-        text: 'Füge Blocked Status im Board Card Layout, in JQL-Filtern, Dashboards und in der Epic Child-Work-Items-Tabelle über Configure columns -> Blocked Status hinzu.',
+        text: 'Füge Blocked Status im Board Card Layout, in JQL-Filtern, Dashboards und in der Epic Child-Work-Items-Tabelle über Configure columns → Blocked Status hinzu.',
       },
     ],
     features: [
       {
         id: 'blocked-status-field',
-        title: '1. Blocked Status Custom Field (schreibgeschützt)',
-        summary:
-          'Zeigt automatisch die Anzahl offener Blocker an: direkt nutzbar in JQL, Boards, Dashboards und Epic-Tabellen.',
+        title: 'Custom Field Blocked Status',
         paragraphs: [
           'Blocker Indicator for Jira pflegt automatisch das schreibgeschützte Custom Field Blocked Status. Sobald offene Blocker existieren, zeigt das Feld die Anzahl an (z. B. Blocked (2)). Sobald alle Blocker erledigt oder entfernt sind, wird das Feld automatisch geleert.',
           'Da es sich um ein echtes Jira-Custom-Field auf Basis von Atlassian Forge handelt, lässt sich der Wert überall in Jira nativ filtern, sortieren und einblenden.',
         ],
         bullets: [
-          'Board Card Layout: Füge Blocked Status unter Board-Einstellungen -> Kartenlayout hinzu, um blockierte Karten auf Scrum- und Kanban-Boards direkt zu erkennen.',
+          'Board Card Layout: Füge Blocked Status unter Board-Einstellungen → Kartenlayout hinzu, um blockierte Karten auf Scrum- und Kanban-Boards direkt zu erkennen.',
           'Epic Child-Work-Items-Tabelle: Öffne ein Epic, wähle in der Child-Work-Items-Tabelle Configure columns und aktiviere Blocked Status.',
           'Filter & Dashboards: Nutze das Feld in gespeicherten Filtern, Filter-Ergebnis-Gadgets oder zweidimensionalen Dashboard-Statistiken.',
         ],
@@ -1028,26 +932,22 @@ const de: BlockerIndicatorCopy = {
       },
       {
         id: 'native-flagged-field',
-        title: '2. Natives Jira Flagged-Feld (optional)',
-        summary:
-          'Markiert blockierte Karten auf Boards und im Backlog gelb mit rotem Flag und schützt dabei zuverlässig manuell gesetzte Flags.',
+        title: 'Native Jira-Flags (optional)',
         paragraphs: [
-          'Ist das automatische Flagging aktiv, setzt Blocker Indicator for Jira automatisch das native Jira-Feld Flagged, sobald ein Ticket blockiert wird, und entfernt das Flag wieder, sobald keine offenen Blocker mehr vorliegen.',
+          'Ist das automatische Flagging aktiv, setzt Blocker Indicator for Jira automatisch das native Jira-Feld Flagged, sobald ein Ticket blockiert wird, und entfernt das Flag wieder, sobald keine offenen Blocker mehr vorliegen. Geflaggte Karten erscheinen auf Boards und im Backlog gelb mit rotem Flag.',
           'Manuell gesetzte Flags bleiben jederzeit geschützt: Immer wenn die App ein Flag setzt, speichert sie eine minimale Issue Property (jira-blocker-indicator.flag-managed mit Boolean und Zeitstempel) auf dem Ticket. Wurde ein Flag von Hand gesetzt, erkennt die App das sofort und entfernt dieses Flag beim Auflösen von Blockern niemals.',
         ],
         callout: {
           tone: 'warning',
           title: 'Wichtiger Admin-Hinweis für automatisches Flagging',
-          text: 'Jira erlaubt Apps das Bearbeiten des nativen Flagged-Felds nur, wenn das Feld Flagged auf dem Edit-Screen (Bearbeitungsbildschirm) des jeweiligen Projekts liegt. Prüfe bei Bedarf unter Projekteinstellungen -> Bildschirme, ob Flagged im Edit-Screen enthalten ist.',
+          text: 'Jira erlaubt Apps das Bearbeiten des nativen Flagged-Felds nur, wenn das Feld Flagged auf dem Edit-Screen (Bearbeitungsbildschirm) des jeweiligen Projekts liegt. Prüfe bei Bedarf unter Projekteinstellungen → Bildschirme, ob Flagged im Edit-Screen enthalten ist.',
         },
       },
       {
         id: 'epic-blocker-panel',
-        title: '3. Epic Blocker Panel',
-        summary:
-          'Alle blockierten Child-Issues und die wichtigsten Engpass-Blocker direkt auf dem Epic im Blick.',
+        title: 'Epic Blocker Panel',
         paragraphs: [
-          'Öffne ein Epic und wähle App-Aktionen -> Blocker Indicator, um das Epic Blocker Panel anzuzeigen. Das Panel wertet alle Child-Issues live aus und strukturiert sie in zwei Tabs:',
+          'Öffne ein Epic und wähle App-Aktionen → Blocker Indicator, um das Epic Blocker Panel anzuzeigen. Das Panel wertet alle Child-Issues live aus und strukturiert sie in zwei Tabs:',
         ],
         bullets: [
           'Tab Blocked issues: Zeigt jedes blockierte Child-Issue des Epics samt seinen aktuell offenen Blockern.',
@@ -1057,11 +957,9 @@ const de: BlockerIndicatorCopy = {
       },
       {
         id: 'configuration-overrides',
-        title: '4. Globale Konfiguration & Projekt-Overrides',
-        summary:
-          'Einheitliche Standardregeln für die gesamte Site, bei Bedarf pro Projekt anpassbar oder abschaltbar.',
+        title: 'Globale Einstellungen und Projekt-Overrides',
         paragraphs: [
-          'Jira-Administratoren verwalten die globalen Standardwerte unter Jira Apps -> Blocker Indicator. Projektadministratoren können das Verhalten gezielt pro Projekt unter Project settings -> Blocker Indicator überschreiben.',
+          'Jira-Administratoren verwalten die globalen Standardwerte unter Jira Apps → Blocker Indicator. Projektadministratoren können das Verhalten gezielt pro Projekt unter Project settings → Blocker Indicator überschreiben.',
         ],
         bullets: [
           'Projekt-Modi: Wähle zwischen Use global defaults, Use custom settings oder Turn off for this project.',
@@ -1072,12 +970,10 @@ const de: BlockerIndicatorCopy = {
       },
       {
         id: 'initial-full-sync',
-        title: '5. Initial & Full Sync',
-        summary:
-          'Asynchroner Batch-Sync für bestehende Tickets nach der Installation oder nach Konfigurationsänderungen.',
+        title: 'Bestehende Tickets synchronisieren',
         paragraphs: [
           'Im laufenden Betrieb aktualisiert die App betroffene Tickets automatisch bei Link-, Status- oder Lösungsänderungen. Für bestehende Tickets direkt nach der Installation oder nach einer Änderung der Link-Typen bzw. Erledigt-Regel steht ein asynchroner Batch-Sync bereit.',
-          'Der Sync lässt sich global unter Jira Apps -> Blocker Indicator oder gezielt pro Projekt unter Project settings -> Blocker Indicator starten. Der letzte Sync-Job-Status wird direkt in den Einstellungen angezeigt.',
+          'Der Sync lässt sich global unter Jira Apps → Blocker Indicator oder gezielt pro Projekt unter Project settings → Blocker Indicator starten. Der letzte Sync-Job-Status wird direkt in den Einstellungen angezeigt.',
         ],
         callout: {
           tone: 'info',
@@ -1086,16 +982,12 @@ const de: BlockerIndicatorCopy = {
         },
       },
     ],
-    relatedSupportLabel: 'Hilfe benötigt? Zum Support',
-    relatedPrivacyLabel: 'Datenschutzerklärung lesen',
   },
   support: {
-    eyebrow: 'Support · Hilfe & Feedback',
-    title: 'Support & Kontakt',
-    subtitle: `Direkter Entwickler-Support für ${APP_NAME}`,
+    title: 'Support',
     intro:
-      'Fragen zur Einrichtung, ein Fehlerbericht oder ein Feature-Wunsch? Schreib einfach direkt per E-Mail. Support erfolgt persönlich durch den Entwickler von Sprotte Development.',
-    responseTitle: 'Reaktionszeiten & Erreichbarkeit',
+      'Fragen zur Einrichtung, ein Fehlerbericht oder ein Feature-Wunsch? Schreib einfach direkt per E-Mail, auf Deutsch oder Englisch. Support erfolgt persönlich durch den Entwickler von Sprotte Development.',
+    responseTitle: 'Reaktionszeiten',
     responseItems: [
       {
         label: 'Reguläre Anfragen',
@@ -1104,21 +996,13 @@ const de: BlockerIndicatorCopy = {
       },
       {
         label: 'Kritische Probleme',
-        value: 'Priorisiert (wenige Geschäftsstunden)',
+        value: 'Priorisiert, innerhalb weniger Geschäftsstunden',
         note: 'Sync-Fehler, unerwartetes Flagging-Verhalten oder Berechtigungsprobleme werden vorrangig bearbeitet.',
       },
-      {
-        label: 'Support-Kanal',
-        value: SUPPORT_EMAIL,
-        note: 'Direkter E-Mail-Support auf Deutsch oder Englisch. Keine Bots, keine mehrstufigen Warteschlangen.',
-      },
     ],
-    channelsTitle: 'E-Mail senden',
-    channelsText:
-      'Wähle eine passende Vorlage oder kopiere die E-Mail-Adresse. Mit den Angaben aus den Checklisten können wir dein Anliegen meist schon mit der ersten Antwort lösen.',
     securityNote: 'Für Schwachstellenmeldungen oder Sicherheitsvorfälle kontaktiere bitte',
     bugReport: {
-      title: 'Fehlerbericht (Bug Report)',
+      title: 'Fehler melden',
       cta: 'Fehler per E-Mail melden',
       intro: 'Für eine schnelle Analyse und Behebung helfen uns diese Angaben:',
       items: [
@@ -1130,8 +1014,8 @@ const de: BlockerIndicatorCopy = {
       ],
     },
     featureRequest: {
-      title: 'Feature-Wünsche & Feedback',
-      cta: 'Feature vorschlagen',
+      title: 'Feature vorschlagen',
+      cta: 'Vorschlag per E-Mail senden',
       intro:
         'Wir entwickeln Blocker Indicator eng an realen Jira-Workflows weiter. Schreib uns gern:',
       items: [
@@ -1141,14 +1025,14 @@ const de: BlockerIndicatorCopy = {
       ],
     },
     billing: {
-      title: 'Abrechnung, Testphase & Marketplace-Lizenz',
+      title: 'Abrechnung und Testphase',
       text: `${APP_NAME} wird über Paid via Atlassian Marketplace lizenziert. Kostenlose Testphasen, Benutzerstufen, Rechnungen, Verlängerungen, Kündigungen und Erstattungen werden direkt durch Atlassian über dein Atlassian-Billing-Portal verwaltet. Bei Fragen zur Evaluation oder zur optimalen Konfiguration für dein Team melde dich jederzeit per E-Mail.`,
     },
-    faqTitle: 'Häufige Fragen zur Fehlerbehebung',
+    faqTitle: 'Fehlerbehebung',
     faq: [
       {
         q: 'Warum wird das native Jira-Feld Flagged bei blockierten Tickets nicht gesetzt?',
-        a: 'Prüfe zuerst, ob automatisches Flagging in den globalen Defaults oder im Projekt-Override aktiviert ist. Prüfe anschließend unter Projekteinstellungen -> Bildschirme, ob das Standardfeld Flagged auf dem Edit-Screen der jeweiligen Vorgangstypen liegt. Jira setzt dies voraus, damit Apps das Feld aktualisieren dürfen.',
+        a: 'Prüfe zuerst, ob automatisches Flagging in den globalen Defaults oder im Projekt-Override aktiviert ist. Prüfe anschließend unter Projekteinstellungen → Bildschirme, ob das Standardfeld Flagged auf dem Edit-Screen der jeweiligen Vorgangstypen liegt. Jira setzt dies voraus, damit Apps das Feld aktualisieren dürfen.',
       },
       {
         q: 'Entfernt die App Flags, die unser Team manuell gesetzt hat?',
@@ -1156,20 +1040,16 @@ const de: BlockerIndicatorCopy = {
       },
       {
         q: 'Warum zeigen ältere Tickets direkt nach der Installation noch keinen Blocked Status?',
-        a: 'Die Live-Trigger aktualisieren Tickets ab sofort bei jeder Link- oder Statusänderung. Für bereits bestehende Tickets starte einfach einmalig den Initial Sync unter Jira Apps -> Blocker Indicator (global) oder Project settings -> Blocker Indicator (pro Projekt).',
+        a: 'Die Live-Trigger aktualisieren Tickets ab sofort bei jeder Link- oder Statusänderung. Für bereits bestehende Tickets starte einfach einmalig den Initial Sync unter Jira Apps → Blocker Indicator (global) oder Project settings → Blocker Indicator (pro Projekt).',
       },
       {
         q: 'Wie blende ich Blocked Status in der Epic Child-Work-Items-Tabelle ein?',
         a: 'Öffne ein Epic in Jira Cloud, klicke im Bereich Child work items auf Configure columns und aktiviere Blocked Status. Zusätzlich kannst du Blocked Status im Board Card Layout einblenden und direkt in JQL nutzen, z. B. mit "Blocked Status" is not EMPTY.',
       },
     ],
-    relatedDocsLabel: 'Zur Setup- & Nutzer-Doku',
-    relatedPrivacyLabel: 'Datenschutzerklärung lesen',
   },
   privacy: {
-    eyebrow: 'Rechtliches · Datenschutz',
     title: 'Datenschutzerklärung',
-    subtitle: `Datenschutzerklärung für ${APP_NAME} (Jira-Cloud-App)`,
     intro: `Diese Datenschutzerklärung erläutert, wie ${profile.company} (${profile.name}) mit Daten bei der Installation und Nutzung von ${APP_NAME} in Atlassian Jira Cloud umgeht. Da ${APP_NAME} zu 100 % nativ auf Atlassian Forge läuft und für das Atlassian-Programm „Runs on Atlassian“ qualifiziert ist, verbleiben sämtliche Berechnungen und Konfigurationsdaten ausschließlich innerhalb der Atlassian-Cloud-Infrastruktur.`,
     atAGlance: [
       {
@@ -1304,31 +1184,13 @@ const de: BlockerIndicatorCopy = {
         ],
       },
     ],
-    relatedLinkLabel: 'Siehe auch: Sicherheitsrichtlinie',
   },
   security: {
-    eyebrow: 'Sicherheit & Vertrauen · Dokumentation',
     title: 'Sicherheitsrichtlinie',
-    subtitle: `Sicherheitsdokumentation & Architektur für ${APP_NAME} (Jira-Cloud-App)`,
     intro: `Diese Sicherheitsrichtlinie beschreibt Architektur, Zugriffsmodell, Datenverarbeitung und den Umgang mit Schwachstellen bei ${APP_NAME}. Die App ist zu 100 % nativ auf Atlassian Forge nach dem Modell „Runs on Atlassian“ gebaut: Ihr gesamter Code läuft auf von Atlassian betriebener Infrastruktur, und sie sendet keine Netzwerkanfragen an Ziele außerhalb deiner Jira-Cloud-Site.`,
-    atAGlance: [
-      {
-        title: '100 % Runs on Atlassian',
-        text: 'Nur Forge-Funktionen, Forge Key-Value Storage und eine Forge-Queue. Keine externen Server, keine Egress-Berechtigungen, keine Web Triggers.',
-      },
-      {
-        title: 'Geprüfte Berechtigungen',
-        text: 'Einstellungen und Syncs erfordern Jira- oder Projekt-Adminrechte, geprüft als angemeldeter User. Das Epic-Panel liest Jira per asUser().',
-      },
-      {
-        title: 'Eng begrenzte Schreibzugriffe',
-        text: 'Die App schreibt nur das Feld Blocked Status, optional das Feld Flagged und eine technische Issue Property.',
-      },
-    ],
     controlsTitle: 'Sicherheitsarchitektur & Maßnahmen im Überblick',
     controlsIntro:
       'Die wichtigsten technischen Maßnahmen, wie sie im App-Code und im Forge-Manifest umgesetzt sind, für den Atlassian Marketplace Review und Sicherheitsbewertungen von Kunden:',
-    controlsHeader: 'security-profile · Atlassian Forge (Runs on Atlassian)',
     controls: [
       {
         area: 'Runtime & Egress',
@@ -1464,24 +1326,9 @@ const de: BlockerIndicatorCopy = {
         ],
       },
     ],
-    contactBox: {
-      title: 'Sicherheits- & Support-Kontakte',
-      subtitle:
-        'Erreiche direkt den passenden Kanal für Schwachstellenmeldungen, Sicherheitsvorfälle, Datenschutzanfragen oder den alltäglichen Produkt-Support.',
-      securityLabel: 'Sicherheit & Datenschutz',
-      securityHint:
-        'Responsible Disclosure, Sicherheitsvorfälle, Sicherheitsfragebögen und Datenschutzanfragen',
-      supportLabel: 'Allgemeiner Support',
-      supportHint: 'Produktfragen, Hilfe bei der Einrichtung, Fehlerberichte und Feature-Wünsche',
-      hoursLabel: 'Supportzeiten',
-      hoursValue: 'Montag bis Freitag, 09:00 bis 17:00 Uhr MEZ (außer an deutschen Feiertagen)',
-    },
-    relatedLinkLabel: 'Siehe auch: Datenschutzerklärung',
   },
   terms: {
-    eyebrow: 'Rechtliches · Endbenutzer-Lizenzvertrag',
     title: 'Nutzungsbedingungen (EULA)',
-    subtitle: `Nutzungsbedingungen & Endbenutzer-Lizenzvertrag für ${APP_NAME}`,
     intro: `Diese Nutzungsbedingungen einschließlich Endbenutzer-Lizenzvertrag („Bedingungen“) regeln die Installation und Nutzung von ${APP_NAME} („App“), einer Jira-Cloud-Anwendung von ${profile.company} (${profile.name}) („Anbieter“, „wir“). Durch die Installation, Evaluierung oder Nutzung der App über den Atlassian Marketplace stimmst du diesen Bedingungen für dich bzw. deine Organisation zu.`,
     sections: [
       {
@@ -1561,7 +1408,6 @@ const de: BlockerIndicatorCopy = {
         ],
       },
     ],
-    relatedLinkLabel: 'Siehe auch: Datenschutzerklärung',
   },
 };
 

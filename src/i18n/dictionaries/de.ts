@@ -4,7 +4,7 @@ import type { Dictionary } from './en';
 export const de: Dictionary = {
   meta: {
     title: 'sprotte.dev | Softwareentwickler',
-    description: `${profile.name} – Full Stack Software Engineer aus Hamburg. Webanwendungen, Automatisierungen und Integrationen.`,
+    description: `${profile.name} - Full Stack Software Engineer aus Hamburg. Webanwendungen, Automatisierungen und Integrationen.`,
     ogLocale: 'de_DE',
   },
   languageSwitch: 'Sprache wählen',
@@ -12,42 +12,33 @@ export const de: Dictionary = {
     label: 'Hauptnavigation',
     work: 'Projekte',
     process: 'Ablauf',
-    experience: 'Erfahrung',
+    experience: 'Über mich',
     faq: 'FAQ',
   },
   startProject: 'Projekt starten',
   hero: {
-    role: 'Full Stack Engineer',
     title: 'Web-Apps, die einfach funktionieren.',
-    subtitle: 'Von einem Full Stack Engineer aus Hamburg.',
-    intro: `Ich entwickle Web-Apps, Automatisierungen und Integrationen für kleine Teams und Gründer, von der ersten Idee bis zum Launch. Seit ${profile.since} arbeite ich mit TypeScript und React.`,
+    intro: `Ich bin Full Stack Engineer in Hamburg und entwickle Web-Apps, Automatisierungen und Integrationen für kleine Teams und Gründer. Mit TypeScript und React arbeite ich seit ${profile.since}.`,
     seeWork: 'Projekte ansehen',
-    availability: 'Offen für neue Projekte · Antwort in 24 h',
-    featured: 'Live-Projekt',
-    visit: (host) => `${host} besuchen`,
+    availability: 'Offen für neue Projekte. Ich antworte meist innerhalb eines Tages.',
     visitNewTab: (name) => `${name} besuchen (öffnet in neuem Tab)`,
   },
-  stack: {
-    label: 'Tech-Stack',
-    title: 'Mein Stack im Alltag',
-  },
   work: {
-    eyebrow: 'Ausgewählte Projekte',
     title: 'Was ich gebaut habe',
     text: 'Plattformen für Kunden, eigene Produkte und das Community-Projekt, mit dem alles angefangen hat.',
-    privateProject: 'nicht öffentliches Kundenprojekt',
-    privateOwnProject: 'eigenes Projekt, nicht öffentlich',
+    privateProject: 'Nicht öffentliches Kundenprojekt',
+    privateOwnProject: 'Eigenes Projekt, nicht öffentlich',
     imageAlt: (name) => `Illustration zu ${name}`,
     projects: {
       'seo-content-generator': {
         tagline: 'KI-Schreib- und Prüfschleifen für einen Kunden',
         description:
-          'Eine Plattform für einen Kunden, die ganze Topical Maps mit bis zu 100 Seiten pro Lauf erstellt. Worker bündeln Keyword-Daten, Webquellen und Stilregeln der jeweiligen Website in einem festen Briefing. Ein KI-Agent mit eigenen Tools (OpenAI, Anthropic oder Google) schreibt Text, FAQ, Links sowie Metadaten und prüft seinen Entwurf dabei selbst. Danach kontrolliert Code Struktur, Länge und Regeln, während ein unabhängiges Modell ohne den Verlauf des Schreibers jede Tatsachenbehauptung mit den Quellen abgleicht. Rückmeldungen lösen begrenzte Korrekturrunden aus, und redaktionelle Fragen gehen mit Antwortvorschlag ans Team. Freigegebene Seiten landen als Entwurf in WordPress, Shopify, Jimdo oder Google Docs.',
+          'Eine Plattform für einen Kunden, die ganze Topical Maps mit bis zu 100 Seiten pro Lauf erstellt. Ein KI-Agent schreibt jede Seite nach einem Briefing aus Keyword-Daten, Webquellen und den Stilregeln der Website. Danach prüft Code Struktur und Länge, und ein unabhängiges Modell gleicht jede Tatsachenbehauptung mit den Quellen ab. Freigegebene Seiten landen als Entwurf in WordPress, Shopify, Jimdo oder Google Docs.',
       },
       spotfinder: {
         tagline: 'Cafés zum Arbeiten in deiner Stadt finden',
         description:
-          'Eine Plattform, mit der man das passende Café oder den passenden Arbeitsplatz in der eigenen Stadt findet. Nutzer können Cafés, Coworking-Spaces und weitere Orte zum Arbeiten suchen, bewerten und teilen, mit standortbasierter Suche, Bewertungen aus der Community und interaktiven Karten.',
+          'Cafés, Coworking-Spaces und weitere Orte zum Arbeiten suchen, bewerten und teilen, mit standortbasierter Suche, Bewertungen aus der Community und interaktiven Karten.',
       },
       'blocker-indicator': {
         tagline: 'Blockierte Aufgaben in Jira sofort erkennen',
@@ -67,7 +58,7 @@ export const de: Dictionary = {
       'billbee-sendcloud-adapter': {
         tagline: 'Automatisierte Versandetiketten für Bettergy',
         description:
-          'Anbindung der Sendcloud-API an Billbee, damit Versandetiketten für Bestellungen automatisch erstellt werden. Das vereinfacht das Fulfillment und steigert Effizienz und Kundenzufriedenheit. Entwickelt im Auftrag von Bettergy, um den Versand für deren Geschäftskunden zu vereinfachen.',
+          'Anbindung der Sendcloud-API an Billbee, damit Versandetiketten für Bestellungen automatisch erstellt werden. Entwickelt im Auftrag von Bettergy, um den Versand für deren Geschäftskunden zu vereinfachen.',
       },
       lumiverse: {
         tagline: 'Multiplayer-Gaming-Community mit Tausenden Spielern',
@@ -77,9 +68,7 @@ export const de: Dictionary = {
     },
   },
   process: {
-    eyebrow: 'So arbeite ich',
-    title: 'Unkompliziert, von der ersten Nachricht bis zum Launch',
-    step: (n) => `Schritt ${n}`,
+    title: 'So arbeite ich',
     steps: [
       {
         title: 'Kennenlernen',
@@ -96,11 +85,11 @@ export const de: Dictionary = {
     ],
   },
   about: {
-    eyebrow: 'Erfahrung',
-    title: 'Ein bisschen über mich',
-    bio: 'Hi! Ich bin Tony. Meine Leidenschaft für Software begann schon in meiner Jugend, und seitdem entwickle ich meine Fähigkeiten stetig weiter. Am liebsten baue ich Webanwendungen, mit einem klaren Fokus auf Full-Stack-Architektur.',
+    title: 'Über mich',
+    bio: 'Ich bin Tony. Software entwickle ich seit meiner Jugend, am liebsten Webanwendungen über den ganzen Stack.',
     intro:
-      'Hauptberuflich arbeite ich in Vollzeit bei der Geno Digital Solutions GmbH. In meiner Freizeit setze ich eigene Projekte mit meiner Firma Sprotte Development um.',
+      'Hauptberuflich arbeite ich in Vollzeit bei der Geno Digital Solutions GmbH. In meiner Freizeit setze ich Projekte mit meiner Firma Sprotte Development um.',
+    stack: 'Stack im Alltag',
     experiences: [
       {
         title: 'Full Stack Software Engineer',
@@ -119,22 +108,21 @@ export const de: Dictionary = {
       {
         title: 'Full Stack Software Engineer',
         company: 'data experts gmbh',
-        period: '2020 – 2026',
+        period: '2020 bis 2026',
         description:
           'Entwicklung von Webanwendungen für das Fördermittelmanagement in der Landwirtschaft, mit skalierbaren Backend-Services und intuitiven Frontends für Behörden und landwirtschaftliche Akteure.',
       },
       {
         title: 'B.Sc. Angewandte Informatik',
         company: 'NORDAKADEMIE Hochschule der Wirtschaft',
-        period: '2020 – 2024',
+        period: '2020 bis 2024',
         description:
           'Duales Studium mit Schwerpunkt Software Engineering, parallel als Entwickler bei der data experts gmbh.',
       },
     ],
   },
   faq: {
-    eyebrow: 'FAQ',
-    title: 'Gute Fragen',
+    title: 'Häufige Fragen',
     items: [
       {
         q: 'Arbeitest du auch mit kleinen Unternehmen?',
@@ -155,9 +143,8 @@ export const de: Dictionary = {
     ],
   },
   contact: {
-    title: 'Du hast ein Projekt im Kopf? Lass uns darüber sprechen.',
-    text: 'Beantworte im Chat ein paar kurze Fragen, und deine E-Mail ist fertig zum Absenden. Keine Formulare, kein Druck.',
-    location: 'Aus Hamburg · Antwort meist innerhalb eines Tages',
+    title: 'Erzähl mir von deinem Projekt',
+    text: 'Beantworte im Chat ein paar Fragen, und deine E-Mail ist fertig zum Absenden. Oder schreib mir direkt:',
   },
   footer: {
     location: 'Hamburg',

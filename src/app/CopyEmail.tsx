@@ -26,7 +26,7 @@ export function CopyEmail({ email = profile.email }: { email?: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1.5 rounded-full border border-(--au-line) bg-white px-3 py-1.5 text-xs font-medium text-(--au-muted) transition hover:text-(--au-ink)"
+      className="inline-flex min-w-24 items-center justify-center gap-1.5 rounded-full border border-(--au-line) bg-white px-3 py-1.5 text-xs font-medium text-(--au-muted) transition hover:text-(--au-ink)"
     >
       {status === 'copied' ? (
         <Check className="size-3.5 text-[#16a34a]" />

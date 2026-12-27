@@ -6,7 +6,8 @@ import { getPrivacyCopy, PRIVACY_UPDATED_ISO, type PrivacySection } from '@/i18n
 import { address, mailto, profile } from '@/app/content';
 import { SiteFooter } from '@/app/SiteFooter';
 import { SiteHeader } from '@/app/SiteHeader';
-import { BulletList, LegalLayout, SectionHeading } from '../apps/meeting-po-brief/LegalDocument';
+import { BulletList, SectionHeading } from '../apps/DocumentBlocks';
+import { LegalLayout } from '../apps/meeting-po-brief/LegalDocument';
 
 const PATH = '/privacy';
 
@@ -36,11 +37,11 @@ export async function generateMetadata({
 }
 
 const sectionClass = 'scroll-mt-28 space-y-4 py-10 first:pt-0 last:pb-0';
-const linkClass = 'text-(--au-blue) underline-offset-4 hover:underline';
+const linkClass = 'text-(--au-blue-deep) underline-offset-4 hover:underline';
 
 function Paragraphs({ texts }: { texts: string[] }) {
   return texts.map((text) => (
-    <p key={text} className="leading-[1.75] text-(--au-ink)/75">
+    <p key={text} className="leading-[1.75] text-(--au-ink)/80">
       {text}
     </p>
   ));
@@ -68,21 +69,23 @@ export default async function PrivacyPage({ params }: PageProps<'/[lang]/privacy
   const { controller } = copy;
 
   const toc = [{ id: 'controller', title: controller.title }, ...copy.sections].map(
-    ({ id, title }, i) => ({ id, num: String(i + 1).padStart(2, '0'), label: title }),
+    ({ id, title }, i) => ({ id, label: `${i + 1}. ${title}` }),
   );
 
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader lang={lang} path={PATH} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1">
+      <main className="flex-1">
         <div className="px-5 pt-16 md:pt-24">
-          <h1 className="au-display text-[2rem] font-semibold sm:text-4xl md:text-5xl">
-            {copy.title}
-          </h1>
-          <p className="mt-4 text-lg text-(--au-muted)">
-            <time dateTime={PRIVACY_UPDATED_ISO}>{copy.lastUpdated}</time>
-          </p>
+          <div className="mx-auto max-w-6xl">
+            <h1 className="au-display text-[2rem] font-semibold sm:text-4xl md:text-5xl">
+              {copy.title}
+            </h1>
+            <p className="mt-4 text-lg text-(--au-muted)">
+              <time dateTime={PRIVACY_UPDATED_ISO}>{copy.lastUpdated}</time>
+            </p>
+          </div>
         </div>
 
         <LegalLayout tocTitle={copy.tocTitle} toc={toc}>
@@ -90,7 +93,7 @@ export default async function PrivacyPage({ params }: PageProps<'/[lang]/privacy
 
           <div className="divide-y divide-(--au-line)">
             <section id="controller" className={sectionClass}>
-              <SectionHeading num={toc[0].num}>{controller.title}</SectionHeading>
+              <SectionHeading>{toc[0].label}</SectionHeading>
               <Paragraphs texts={[controller.lead]} />
               <address className="leading-relaxed not-italic">
                 {profile.name}
@@ -112,7 +115,7 @@ export default async function PrivacyPage({ params }: PageProps<'/[lang]/privacy
 
             {copy.sections.map((section, i) => (
               <section key={section.id} id={section.id} className={sectionClass}>
-                <SectionHeading num={toc[i + 1].num}>{section.title}</SectionHeading>
+                <SectionHeading>{toc[i + 1].label}</SectionHeading>
                 <Paragraphs texts={section.paragraphs} />
                 {section.bullets && <BulletList items={section.bullets} />}
                 {section.more && <Paragraphs texts={section.more} />}

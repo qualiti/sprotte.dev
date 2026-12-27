@@ -22,6 +22,10 @@ export const address = { street: 'Hammer Steindamm 147', city: '20535 Hamburg' }
 export const BLOCKER_INDICATOR_MARKETPLACE_URL =
   'https://marketplace.atlassian.com/apps/2540445215/blocker-indicator-blocked-issues-board-flags-for-jira';
 
+/** Marketplace listing of Meeting PO Brief, linked from its landing page and its project card. */
+export const MEETING_PO_BRIEF_MARKETPLACE_URL =
+  'https://marketplace.atlassian.com/apps/111949317/meeting-po-brief';
+
 export type ProjectId =
   | 'seo-content-generator'
   | 'spotfinder'
@@ -78,7 +82,7 @@ export const projects: Project[] = [
     name: 'Meeting PO Brief',
     image: '/projects/meeting-po-brief.jpg',
     stack: ['Atlassian Forge', 'Forge SQL', 'React', 'Jira API'],
-    link: 'https://marketplace.atlassian.com/apps/111949317/meeting-po-brief',
+    link: MEETING_PO_BRIEF_MARKETPLACE_URL,
   },
   {
     id: 'billbee-sendcloud-adapter',

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Mail, MessagesSquare, Plus, Rocket, Wrench } from 'lucide-react';
+import { ArrowUpRight, Mail, Plus } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
@@ -10,54 +10,24 @@ import { CopyEmail } from '../CopyEmail';
 import { LanguageSwitch } from '../LanguageSwitch';
 import { SiteFooter, socials } from '../SiteFooter';
 
-/** Icons of the process steps, in the same order as the steps in the dictionaries. */
-const stepIcons = [MessagesSquare, Wrench, Rocket];
-
 /** The project shown large in the hero: the first one with a real screenshot and a live link. */
 const featured = projects.find((p): p is Project & { link: string; screenshot: string } =>
   Boolean(p.screenshot && p.link),
 );
 
 const primaryButton =
-  'inline-flex h-12 items-center gap-2 rounded-full bg-(--au-blue) px-6 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgb(10_124_255/0.6)] transition hover:-translate-y-0.5 hover:bg-(--au-blue-deep)';
+  'inline-flex h-12 items-center gap-2 rounded-full bg-(--au-blue-deep) px-6 text-[0.95rem] font-semibold text-white transition hover:bg-(--au-blue-darkest)';
 const secondaryButton =
-  'inline-flex h-12 items-center gap-2 rounded-full border border-(--au-line) bg-white/80 px-6 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 hover:bg-white';
+  'inline-flex h-12 items-center gap-2 rounded-full border border-(--au-line) bg-white/80 px-6 text-[0.95rem] font-semibold transition hover:bg-white';
+
+const sectionTitle = 'au-display text-4xl font-semibold md:text-5xl';
 
 function hostOf(url: string) {
   return new URL(url).host.replace(/^www\./, '');
 }
 
-function SectionHeading({
-  eyebrow,
-  title,
-  text,
-}: {
-  eyebrow: string;
-  title: string;
-  text?: string;
-}) {
-  return (
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold text-(--au-blue)">{eyebrow}</p>
-      <h2 className="au-display mt-2 text-4xl font-semibold md:text-5xl">{title}</h2>
-      {text && <p className="mt-4 text-lg text-(--au-muted)">{text}</p>}
-    </div>
-  );
-}
-
-function BrowserFrame({
-  src,
-  alt,
-  url,
-  priority,
-  sizes = '(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw',
-}: {
-  src: string;
-  alt: string;
-  url: string;
-  priority?: boolean;
-  sizes?: string;
-}) {
+/** Screenshot of a live site in a browser frame. */
+function BrowserFrame({ src, url }: { src: string; url: string }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-(--au-line) bg-white p-1.5 shadow-[0_1px_2px_rgb(11_18_32/0.04),0_24px_48px_-24px_rgb(11_18_32/0.25)]">
       <div className="flex items-center gap-3 px-2.5 py-2">
@@ -71,14 +41,14 @@ function BrowserFrame({
         </span>
         <span className="w-[42px]" aria-hidden />
       </div>
-      <div className="relative aspect-16/9 overflow-hidden rounded-xl bg-(--au-soft)">
+      <div className="relative aspect-16/9 overflow-hidden rounded-[10px] bg-(--au-soft)">
         <Image
           src={src}
-          alt={alt}
+          alt=""
           fill
-          priority={priority}
-          sizes={sizes}
-          className="object-cover transition duration-700 group-hover:scale-[1.03]"
+          priority
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          className="object-cover"
         />
       </div>
     </div>
@@ -98,8 +68,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
   return (
     <ChatProvider>
-      <header className="sticky top-0 z-40 border-b border-(--au-line) bg-white/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <header className="sticky top-0 z-40 border-b border-(--au-line) bg-white/70 px-5 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between">
           <a href="#top" className="au-display flex items-center gap-2 text-lg font-semibold">
             <span className="grid size-7 place-items-center rounded-lg bg-(--au-ink) text-xs text-white">
               TS
@@ -107,7 +77,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             sprotte.dev
           </a>
           <nav aria-label={dict.nav.label} className="hidden md:block">
-            <ul className="flex gap-8 text-sm font-medium text-(--au-muted)">
+            <ul className="flex gap-8 text-sm font-medium text-(--au-ink)/80">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="transition hover:text-(--au-ink)">
@@ -120,8 +90,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           <div className="flex items-center gap-3">
             <LanguageSwitch current={lang} label={dict.languageSwitch} />
             {/* Hidden on phones, where the floating chat button is always in reach. */}
-            <OpenChatButton className="hidden h-10 items-center gap-1.5 rounded-full bg-(--au-ink) px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-black sm:inline-flex">
-              {dict.startProject} <ArrowRight className="size-4" />
+            <OpenChatButton className="hidden h-10 items-center rounded-full bg-(--au-ink) px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-black sm:inline-flex">
+              {dict.startProject}
             </OpenChatButton>
           </div>
         </div>
@@ -129,7 +99,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
       <main id="top">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden px-5 pt-20 pb-24 md:pt-28">
+        <section className="relative isolate overflow-hidden px-5 pt-16 pb-16 md:pt-24 md:pb-20">
           <div className="au-mesh" aria-hidden>
             <span className="au-mesh-sky" />
             <span className="au-mesh-mint" />
@@ -137,22 +107,20 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </div>
 
           <div className="mx-auto max-w-4xl text-center">
-            <div className="au-rise au-surface mx-auto inline-flex items-center gap-2.5 rounded-full py-1 pr-4 pl-1 text-sm">
-              <Avatar size={30} priority />
-              <span className="font-semibold">{profile.displayName}</span>
-              <span className="text-(--au-muted)">· {dict.hero.role}</span>
-            </div>
+            <p className="au-rise flex items-center justify-center gap-3 font-semibold">
+              <Avatar size={40} priority />
+              {profile.displayName}
+            </p>
 
             <h1
-              className="au-rise au-display mt-8 text-[clamp(2.4rem,5.2vw,4.25rem)] leading-[1.05] font-semibold text-balance"
+              className="au-rise au-display mt-6 text-[clamp(2.4rem,5.2vw,4.25rem)] leading-[1.05] font-semibold text-balance"
               style={{ animationDelay: '80ms' }}
             >
               {dict.hero.title}
-              <span className="block text-(--au-muted)">{dict.hero.subtitle}</span>
             </h1>
 
             <p
-              className="au-rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-(--au-muted) md:text-xl"
+              className="au-rise mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-(--au-ink)/80 md:text-xl"
               style={{ animationDelay: '160ms' }}
             >
               {dict.hero.intro}
@@ -162,19 +130,16 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
               className="au-rise mt-10 flex flex-wrap justify-center gap-3"
               style={{ animationDelay: '240ms' }}
             >
-              <OpenChatButton className={primaryButton}>
-                {dict.startProject} <ArrowRight className="size-4" />
-              </OpenChatButton>
+              <OpenChatButton className={primaryButton}>{dict.startProject}</OpenChatButton>
               <a href="#work" className={secondaryButton}>
                 {dict.hero.seeWork}
               </a>
             </div>
 
             <p
-              className="au-rise mt-6 inline-flex items-center gap-2 text-sm text-(--au-muted)"
+              className="au-rise mt-5 text-sm text-(--au-muted)"
               style={{ animationDelay: '320ms' }}
             >
-              <span className="size-2 rounded-full bg-[#22c55e]" />
               {dict.hero.availability}
             </p>
           </div>
@@ -187,182 +152,136 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
               target="_blank"
               rel="noreferrer"
               aria-label={dict.hero.visitNewTab(featured.name)}
-              className="group relative mx-auto mt-16 block max-w-5xl rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--au-blue)"
+              className="group mx-auto mt-14 block max-w-5xl rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--au-blue)"
             >
-              <div className="transition duration-500 group-hover:-translate-y-1.5">
-                <BrowserFrame
-                  src={featured.screenshot}
-                  alt=""
-                  url={hostOf(featured.link)}
-                  priority
-                  sizes="(min-width: 1024px) 1024px, 100vw"
-                />
-              </div>
-              <div className="au-glass relative mt-4 rounded-2xl p-4 text-left sm:absolute sm:-bottom-6 sm:left-4 sm:mt-0 sm:max-w-xs md:-left-8">
-                <p className="text-xs font-semibold text-(--au-blue)">{dict.hero.featured}</p>
-                <p className="mt-1 font-semibold">{featured.name}</p>
-                <p className="mt-0.5 text-sm text-(--au-muted)">
+              <BrowserFrame src={featured.screenshot} url={hostOf(featured.link)} />
+              <p className="mt-4 flex items-start justify-between gap-4">
+                <span className="text-(--au-muted)">
+                  <span className="font-semibold text-(--au-ink) decoration-(--au-blue) decoration-2 underline-offset-4 group-hover:underline">
+                    {featured.name}
+                  </span>{' '}
                   {dict.work.projects[featured.id].tagline}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-(--au-blue) group-hover:underline">
-                  {dict.hero.visit(hostOf(featured.link))} <ArrowUpRight className="size-4" />
                 </span>
-              </div>
+                <ArrowUpRight className="mt-0.5 size-5 shrink-0 transition group-hover:text-(--au-blue)" />
+              </p>
             </a>
           )}
         </section>
 
-        {/* Stack strip */}
-        <section
-          aria-label={dict.stack.label}
-          className="border-y border-(--au-line) bg-(--au-soft)/60"
-        >
-          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 py-8 md:flex-row md:justify-between">
-            <p className="text-sm font-medium text-(--au-muted)">{dict.stack.title}</p>
-            <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3">
-              {profile.stack.map((tech) => (
-                <li key={tech} className="au-display text-xl font-semibold text-(--au-ink)/75">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* Work */}
-        <section id="work" className="scroll-mt-20 px-5 py-28">
-          <SectionHeading
-            eyebrow={dict.work.eyebrow}
-            title={dict.work.title}
-            text={dict.work.text}
-          />
-          <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
-            {projects.map((project) => (
-              <article key={project.name} className="group relative">
-                <div className="transition duration-500 group-hover:-translate-y-1.5">
-                  <BrowserFrame
-                    src={project.image}
-                    alt={dict.work.imageAlt(project.name)}
-                    url={
-                      project.link
+        <section id="work" className="scroll-mt-16 border-t border-(--au-line) px-5 py-20 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <h2 className={sectionTitle}>{dict.work.title}</h2>
+            <p className="mt-4 max-w-2xl text-lg text-(--au-muted)">{dict.work.text}</p>
+            <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+              {projects.map((project) => (
+                <article key={project.name} className="group relative">
+                  <div className="relative aspect-16/9 overflow-hidden rounded-2xl bg-(--au-soft)">
+                    <Image
+                      src={project.image}
+                      alt={dict.work.imageAlt(project.name)}
+                      fill
+                      sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="mt-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="au-display text-2xl font-semibold">
+                        {project.link ? (
+                          // The link's ::after covers the whole card, so the card is one click target.
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="decoration-(--au-blue) decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-['']"
+                          >
+                            {project.name}
+                          </a>
+                        ) : (
+                          project.name
+                        )}
+                      </h3>
+                      {project.link && (
+                        <ArrowUpRight
+                          aria-hidden
+                          className="mt-1.5 size-5 shrink-0 transition group-hover:text-(--au-blue)"
+                        />
+                      )}
+                    </div>
+                    <p className="mt-1 font-medium">{dict.work.projects[project.id].tagline}</p>
+                    <p className="mt-3 leading-relaxed text-(--au-muted)">
+                      {dict.work.projects[project.id].description}
+                    </p>
+                    <p className="mt-3 text-sm text-(--au-muted)">{project.stack.join(', ')}</p>
+                    <p className="mt-1 text-sm text-(--au-muted)">
+                      {project.link
                         ? hostOf(project.link)
                         : project.own
                           ? dict.work.privateOwnProject
-                          : dict.work.privateProject
-                    }
-                  />
-                </div>
-                <div className="mt-6 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="au-display text-2xl font-semibold">
-                      {project.link ? (
-                        // The link's ::after covers the whole card, so the card is one click target.
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="decoration-(--au-blue) decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-['']"
-                        >
-                          {project.name}
-                        </a>
-                      ) : (
-                        project.name
-                      )}
-                    </h3>
-                    <p className="mt-1 text-(--au-muted)">
-                      {dict.work.projects[project.id].tagline}
+                          : dict.work.privateProject}
                     </p>
                   </div>
-                  {project.link && (
-                    <span
-                      aria-hidden
-                      className="grid size-10 shrink-0 place-items-center rounded-full border border-(--au-line) transition group-hover:border-(--au-blue) group-hover:text-(--au-blue)"
-                    >
-                      <ArrowUpRight className="size-4.5" />
-                    </span>
-                  )}
-                </div>
-                <p className="mt-3 leading-relaxed text-(--au-muted)">
-                  {dict.work.projects[project.id].description}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full bg-(--au-soft) px-3 py-1 text-xs font-medium text-(--au-muted)"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Process */}
-        <section id="process" className="scroll-mt-20 bg-(--au-soft) px-5 py-28">
-          <SectionHeading eyebrow={dict.process.eyebrow} title={dict.process.title} />
-          <ol className="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-3">
-            {dict.process.steps.map((step, i) => {
-              const Icon = stepIcons[i];
-              return (
-                <li key={step.title} className="au-card rounded-3xl p-8">
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-(--au-blue)/10 text-(--au-blue)">
-                      <Icon className="size-5.5" />
-                    </span>
-                    <span
-                      aria-hidden
-                      className="au-display text-sm font-semibold text-(--au-muted)"
-                    >
-                      {dict.process.step(i + 1)}
-                    </span>
-                  </div>
-                  <h3 className="au-display mt-8 text-2xl font-semibold">{step.title}</h3>
+        <section id="process" className="scroll-mt-16 bg-(--au-soft) px-5 py-20 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <h2 className={sectionTitle}>{dict.process.title}</h2>
+            <ol className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
+              {dict.process.steps.map((step, i) => (
+                <li key={step.title}>
+                  <h3 className="au-display text-2xl font-semibold">
+                    <span className="text-(--au-blue)">{i + 1}.</span> {step.title}
+                  </h3>
                   <p className="mt-3 leading-relaxed text-(--au-muted)">{step.text}</p>
                 </li>
-              );
-            })}
-          </ol>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        {/* Experience */}
-        <section id="experience" className="scroll-mt-20 px-5 py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_2fr]">
+        {/* About */}
+        <section id="experience" className="scroll-mt-16 px-5 py-20 md:py-24">
+          <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-[2fr_3fr]">
             <div>
-              <p className="text-sm font-semibold text-(--au-blue)">{dict.about.eyebrow}</p>
-              <h2 className="au-display mt-2 text-4xl font-semibold md:text-5xl">
-                {dict.about.title}
-              </h2>
-              <p className="mt-5 leading-relaxed text-(--au-muted)">{dict.about.bio}</p>
-              <p className="mt-4 leading-relaxed text-(--au-muted)">{dict.about.intro}</p>
-              <div className="mt-6 flex gap-2">
+              <h2 className={sectionTitle}>{dict.about.title}</h2>
+              <p className="mt-5 leading-relaxed">{dict.about.bio}</p>
+              <p className="mt-4 leading-relaxed">{dict.about.intro}</p>
+              <p className="mt-4 leading-relaxed">
+                {dict.about.stack}: {profile.stack.join(', ')}
+              </p>
+              <ul className="mt-6 flex gap-6">
                 {socials.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-(--au-line) px-4 text-sm font-medium transition hover:border-(--au-blue) hover:text-(--au-blue)"
-                  >
-                    <Icon className="size-4" /> {label}
-                  </a>
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 py-1 font-semibold transition hover:text-(--au-blue-deep)"
+                    >
+                      <Icon className="size-4.5" /> {label}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="divide-y divide-(--au-line)">
               {dict.about.experiences.map((exp) => (
                 <li
                   key={exp.title + exp.company}
-                  className="au-card rounded-2xl p-6 transition hover:-translate-y-1"
+                  className="grid gap-x-6 gap-y-1 py-7 first:pt-0 last:pb-0 sm:grid-cols-[8rem_1fr] lg:first:pt-2"
                 >
-                  <p className="text-xs font-semibold text-(--au-blue)">{exp.period}</p>
-                  <h3 className="mt-2 text-lg leading-snug font-semibold">{exp.title}</h3>
-                  <p className="text-sm text-(--au-muted)">{exp.company}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-(--au-muted)">
-                    {exp.description}
-                  </p>
+                  <p className="text-sm leading-7 text-(--au-muted) tabular-nums">{exp.period}</p>
+                  <div>
+                    <h3 className="text-lg leading-7 font-semibold">{exp.title}</h3>
+                    <p>{exp.company}</p>
+                    <p className="mt-2 leading-relaxed text-(--au-muted)">{exp.description}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -370,18 +289,20 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-20 border-t border-(--au-line) px-5 py-28">
-          <SectionHeading eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
-          <div className="mx-auto mt-12 max-w-3xl divide-y divide-(--au-line) border-y border-(--au-line)">
-            {dict.faq.items.map((faq) => (
-              <details key={faq.q}>
-                <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg font-semibold">
-                  {faq.q}
-                  <Plus className="au-faq-icon size-5 shrink-0 text-(--au-muted) transition-transform duration-300" />
-                </summary>
-                <p className="-mt-2 pb-6 leading-relaxed text-(--au-muted)">{faq.a}</p>
-              </details>
-            ))}
+        <section id="faq" className="scroll-mt-16 border-t border-(--au-line) px-5 py-20 md:py-24">
+          <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 lg:grid-cols-[2fr_3fr]">
+            <h2 className={`${sectionTitle} text-balance`}>{dict.faq.title}</h2>
+            <div className="divide-y divide-(--au-line)">
+              {dict.faq.items.map((faq) => (
+                <details key={faq.q}>
+                  <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-lg font-semibold">
+                    {faq.q}
+                    <Plus className="au-faq-icon size-5 shrink-0 text-(--au-muted) transition-transform duration-300" />
+                  </summary>
+                  <p className="-mt-1 pr-11 pb-6 leading-relaxed text-(--au-muted)">{faq.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -390,22 +311,19 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#e6f3ff_0%,#e9f9f2_55%,#fff1e4_100%)] px-6 py-14 md:px-14 md:py-16">
             <div className="grid items-center gap-12 lg:grid-cols-2">
               <div>
-                <h2 className="au-display text-4xl leading-tight font-semibold md:text-5xl">
+                <h2 className={`${sectionTitle} leading-tight text-balance`}>
                   {dict.contact.title}
                 </h2>
-                <p className="mt-5 max-w-md text-lg text-(--au-muted)">{dict.contact.text}</p>
-                <div className="mt-8 flex flex-col gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={mailto()}
-                      className="inline-flex items-center gap-2 font-semibold hover:text-(--au-blue)"
-                    >
-                      <Mail className="size-4.5 text-(--au-blue)" />
-                      {profile.email}
-                    </a>
-                    <CopyEmail />
-                  </div>
-                  <p className="text-sm text-(--au-muted)">{dict.contact.location}</p>
+                <p className="mt-5 max-w-md text-lg text-(--au-ink)/80">{dict.contact.text}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={mailto()}
+                    className="inline-flex items-center gap-2 font-semibold hover:text-(--au-blue-deep)"
+                  >
+                    <Mail className="size-4.5" />
+                    {profile.email}
+                  </a>
+                  <CopyEmail />
                 </div>
               </div>
               <InlineChat />
@@ -415,7 +333,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       </main>
 
       <SiteFooter lang={lang} />
-      {/* Lets the footer links scroll clear of the floating chat button and its teaser. */}
+      {/* Lets the footer links scroll clear of the floating chat button. */}
       <div className="h-16" aria-hidden />
     </ChatProvider>
   );

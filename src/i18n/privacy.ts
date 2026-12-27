@@ -30,7 +30,7 @@ type PrivacyCopy = {
 };
 
 /** Date of the last change to the text below. Update it together with `lastUpdated`. */
-export const PRIVACY_UPDATED_ISO = '2026-12-23';
+export const PRIVACY_UPDATED_ISO = '2026-12-27';
 
 const urls = {
   cloudflarePrivacy: 'https://www.cloudflare.com/privacypolicy/',
@@ -47,7 +47,7 @@ const en: PrivacyCopy = {
   metaDescription:
     'Information on the processing of personal data on the website sprotte.dev: purposes, legal bases, recipients, retention and your rights.',
   title: 'Privacy policy',
-  lastUpdated: 'For the website sprotte.dev. Last updated: December 23, 2026',
+  lastUpdated: 'For the website sprotte.dev. Last updated: December 27, 2026',
   tocTitle: 'On this page',
   intro:
     'This privacy policy explains which personal data is processed when you use the website sprotte.dev, for which purposes and on which legal basis. The website contains no advertising, no user accounts and no analytics scripts.',
@@ -99,15 +99,14 @@ const en: PrivacyCopy = {
     },
     {
       id: 'browser-storage',
-      title: 'Cookies and local storage',
-      paragraphs: ['The website uses only the following functional entries in your browser:'],
+      title: 'Cookies',
+      paragraphs: ['The website uses only the following functional cookie:'],
       bullets: [
         'NEXT_LOCALE (cookie): stores the language version last used ("en" or "de") and is transmitted with each request. Storage period: one year.',
-        'chat-teaser-dismissed (session storage): stores that the chat has been opened or the chat hint has been dismissed, so that the hint is not shown again. The entry is not transmitted. Storage period: until the browser tab is closed.',
       ],
       more: [
-        'These entries are strictly necessary to provide the language selection and the chat. Under Section 25(2) no. 2 of the German Telecommunications Digital Services Data Protection Act (TDDDG), they do not require consent. Where personal data is processed in this context, the legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in the user-friendly design of the website.',
-        'You can delete these entries at any time in your browser settings.',
+        'This cookie is strictly necessary to provide the language selection. Under Section 25(2) no. 2 of the German Telecommunications Digital Services Data Protection Act (TDDDG), it does not require consent. Where personal data is processed in this context, the legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in the user-friendly design of the website.',
+        'You can delete this cookie at any time in your browser settings.',
       ],
     },
     {
@@ -188,7 +187,7 @@ const de: PrivacyCopy = {
   metaDescription:
     'Informationen zur Verarbeitung personenbezogener Daten auf der Website sprotte.dev: Zwecke, Rechtsgrundlagen, Empfänger, Speicherdauer und Ihre Rechte.',
   title: 'Datenschutzerklärung',
-  lastUpdated: 'Für die Website sprotte.dev. Stand: 23. Dezember 2026',
+  lastUpdated: 'Für die Website sprotte.dev. Stand: 27. Dezember 2026',
   tocTitle: 'Auf dieser Seite',
   intro:
     'Diese Datenschutzerklärung informiert darüber, welche personenbezogenen Daten bei der Nutzung der Website sprotte.dev verarbeitet werden, zu welchen Zwecken und auf welcher Rechtsgrundlage dies geschieht. Die Website enthält keine Werbung, keine Nutzerkonten und keine Analyse-Skripte.',
@@ -243,17 +242,14 @@ const de: PrivacyCopy = {
     },
     {
       id: 'browser-storage',
-      title: 'Cookies und lokale Speicherung',
-      paragraphs: [
-        'Die Website verwendet ausschließlich die folgenden funktionalen Einträge in Ihrem Browser:',
-      ],
+      title: 'Cookies',
+      paragraphs: ['Die Website verwendet ausschließlich das folgende funktionale Cookie:'],
       bullets: [
         'NEXT_LOCALE (Cookie): speichert die zuletzt verwendete Sprachfassung („de“ oder „en“) und wird bei jeder Anfrage übermittelt. Speicherdauer: ein Jahr.',
-        'chat-teaser-dismissed (Session Storage): speichert, dass der Chat geöffnet oder der Hinweis darauf ausgeblendet wurde, damit der Hinweis nicht erneut erscheint. Der Eintrag wird nicht übermittelt. Speicherdauer: bis zum Schließen des Browser-Tabs.',
       ],
       more: [
-        'Die Einträge sind für die Bereitstellung der Sprachauswahl und des Chats unbedingt erforderlich. Eine Einwilligung ist nach § 25 Abs. 2 Nr. 2 TDDDG nicht notwendig. Soweit dabei personenbezogene Daten verarbeitet werden, ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der nutzerfreundlichen Gestaltung der Website.',
-        'Sie können die Einträge jederzeit über die Einstellungen Ihres Browsers löschen.',
+        'Das Cookie ist für die Bereitstellung der Sprachauswahl unbedingt erforderlich. Eine Einwilligung ist nach § 25 Abs. 2 Nr. 2 TDDDG nicht notwendig. Soweit dabei personenbezogene Daten verarbeitet werden, ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der nutzerfreundlichen Gestaltung der Website.',
+        'Sie können das Cookie jederzeit über die Einstellungen Ihres Browsers löschen.',
       ],
     },
     {

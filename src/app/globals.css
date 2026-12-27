@@ -19,7 +19,9 @@
   --au-ink: #0b1220;
   --au-muted: #5b6475;
   --au-blue: #0a7cff;
+  /* White text needs the deep blue: on --au-blue it only reaches a contrast of 3.9:1. */
   --au-blue-deep: #0063d6;
+  --au-blue-darkest: #0050ad;
   --au-line: rgb(11 18 32 / 0.08);
   --au-soft: #f6f8fb;
 }
@@ -152,18 +154,7 @@ body {
   }
 }
 
-/* Chat: teaser bubble and new messages */
-.au-pop {
-  animation: au-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes au-pop {
-  from {
-    opacity: 0;
-    transform: translateX(8px) scale(0.96);
-  }
-}
-
+/* Chat: new messages */
 .au-msg {
   animation: au-msg 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -223,7 +214,6 @@ details[open] .au-faq-icon {
 @media (prefers-reduced-motion: reduce) {
   .au-mesh span,
   .au-rise,
-  .au-pop,
   .au-msg,
   .au-typing span {
     animation: none;
