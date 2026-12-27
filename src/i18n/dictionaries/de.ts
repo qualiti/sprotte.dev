@@ -49,6 +49,11 @@ export const de: Dictionary = {
         description:
           'Eine Plattform, mit der man das passende Café oder den passenden Arbeitsplatz in der eigenen Stadt findet. Nutzer können Cafés, Coworking-Spaces und weitere Orte zum Arbeiten suchen, bewerten und teilen, mit standortbasierter Suche, Bewertungen aus der Community und interaktiven Karten.',
       },
+      'blocker-indicator': {
+        tagline: 'Blockierte Aufgaben in Jira sofort erkennen',
+        description:
+          'Eine Jira-Cloud-App im Atlassian Marketplace, die zeigt, welche Vorgänge feststecken und woran es liegt. Sie hält ein Blocked-Status-Feld für Boards, Filter und Dashboards aktuell, setzt auf Wunsch automatisch Jira-Flags, ohne manuell gesetzte anzutasten, und listet die größten Blocker eines Epics in einem Panel auf. Die App läuft vollständig auf Atlassian Forge, ohne externe Server.',
+      },
       'event-scheduler': {
         tagline: 'Einen Termin finden, der für alle passt',
         description:

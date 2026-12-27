@@ -27,6 +27,9 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <a href={`/${lang}/apps/meeting-po-brief`} className="transition hover:text-(--au-ink)">
             Meeting PO Brief
           </a>
+          <a href={`/${lang}/apps/blocker-indicator`} className="transition hover:text-(--au-ink)">
+            Blocker Indicator
+          </a>
           <div className="flex gap-5">
             {socials.map(({ label, href, icon: Icon }) => (
               <a

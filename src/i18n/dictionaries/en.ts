@@ -51,6 +51,11 @@ export const en = {
         description:
           'A platform designed to help users find the perfect café or workspace in their city. It allows users to search, review, and share details about cafés, coworking spaces, and other work-friendly spots, with location-based search, user-generated reviews and interactive maps.',
       },
+      'blocker-indicator': {
+        tagline: 'Spot blocked work in Jira at a glance',
+        description:
+          'A Jira Cloud app on the Atlassian Marketplace that shows which issues are stuck and what is holding them up. It keeps a Blocked Status field up to date for boards, filters and dashboards, can set Jira flags automatically without touching manual ones, and lists the biggest blockers of an Epic in one panel. It runs entirely on Atlassian Forge, without external servers.',
+      },
       'event-scheduler': {
         tagline: 'Find a date that works for the whole group',
         description:

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Database,
   FileText,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
   Workflow,
 } from 'lucide-react';
+import { BLOCKER_INDICATOR_MARKETPLACE_URL } from '@/app/content';
 import { isLocale } from '@/i18n/config';
 import {
   APP_SLUG,
@@ -32,9 +34,9 @@ const pageCardIcons = {
 };
 
 const primaryButton =
-  'inline-flex h-12 items-center gap-2 rounded-full bg-(--au-blue) px-6 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgb(10_124_255/0.6)] transition hover:-translate-y-0.5 hover:bg-(--au-blue-deep)';
+  'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-(--au-blue) px-6 text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_-8px_rgb(10_124_255/0.6)] transition hover:-translate-y-0.5 hover:bg-(--au-blue-deep)';
 const secondaryButton =
-  'inline-flex h-12 items-center gap-2 rounded-full border border-(--au-line) bg-white/80 px-6 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 hover:bg-white';
+  'inline-flex h-12 items-center justify-center gap-2 rounded-full border border-(--au-line) bg-white/80 px-6 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 hover:bg-white';
 
 export async function generateMetadata({
   params,
@@ -246,7 +248,7 @@ export default async function BlockerIndicatorOverviewPage({
           <span className="au-mesh-apricot" />
         </div>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <p className="au-surface au-rise inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-(--au-ink)/80">
               <span className="relative flex size-2" aria-hidden>
@@ -277,14 +279,28 @@ export default async function BlockerIndicatorOverviewPage({
               {overview.intro}
             </p>
 
-            <div className="au-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
-              <a href={`/${lang}${APP_SLUG}/docs`} className={primaryButton}>
-                {overview.ctaDocs}
-                <ArrowRight className="size-4" />
+            <div
+              className="au-rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+              style={{ animationDelay: '240ms' }}
+            >
+              <a
+                href={BLOCKER_INDICATOR_MARKETPLACE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={primaryButton}
+              >
+                {overview.ctaMarketplace}
+                <ArrowUpRight className="size-4" />
               </a>
-              <a href={`/${lang}${APP_SLUG}/support`} className={secondaryButton}>
-                {overview.ctaSupport}
-              </a>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a href={`/${lang}${APP_SLUG}/docs`} className={secondaryButton}>
+                  {overview.ctaDocs}
+                  <ArrowRight className="size-4" />
+                </a>
+                <a href={`/${lang}${APP_SLUG}/support`} className={secondaryButton}>
+                  {overview.ctaSupport}
+                </a>
+              </div>
             </div>
           </div>
 
