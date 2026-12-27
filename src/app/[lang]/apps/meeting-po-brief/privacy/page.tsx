@@ -2,7 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Ban, CloudOff, Database, EyeOff, KeyRound, ShieldCheck, Trash2 } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, SUPPORT_EMAIL, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
+import {
+  APP_SLUG,
+  POLICIES_UPDATED_ISO,
+  SUPPORT_EMAIL,
+  getMeetingPoBriefCopy,
+} from '@/i18n/apps/meeting-po-brief';
 import { mailto } from '@/app/content';
 import { AppShell, buildMeetingPoBriefMetadata } from '../AppShell';
 import {
@@ -54,6 +59,8 @@ export default async function MeetingPoBriefPrivacyPage({
         subtitle={privacy.subtitle}
         common={common}
         contactHref={contactHref}
+        lastUpdatedIso={POLICIES_UPDATED_ISO}
+        lastUpdatedDate={common.policiesUpdatedDate}
       />
 
       <LegalLayout tocTitle={common.onThisPage} toc={toc}>

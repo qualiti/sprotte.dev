@@ -4,6 +4,7 @@ import { Clock, CloudOff, KeyRound, Lock, Mail, Shield, ShieldCheck } from 'luci
 import { isLocale } from '@/i18n/config';
 import {
   APP_SLUG,
+  POLICIES_UPDATED_ISO,
   SECURITY_EMAIL,
   SUPPORT_EMAIL,
   getMeetingPoBriefCopy,
@@ -60,6 +61,8 @@ export default async function MeetingPoBriefSecurityPage({
         contactHref={securityHref}
         contactEmail={SECURITY_EMAIL}
         contactLabel={common.securityContactLabel}
+        lastUpdatedIso={POLICIES_UPDATED_ISO}
+        lastUpdatedDate={common.policiesUpdatedDate}
       />
 
       <LegalLayout tocTitle={common.onThisPage} toc={toc}>
