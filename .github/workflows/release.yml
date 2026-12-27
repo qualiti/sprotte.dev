@@ -1,12 +1,20 @@
-name: Publish Docker image
+name: Release
 
 on:
   release:
     types: [published]
+  # Deploys an already published version again, for example to roll back.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published version to deploy, for example v3.7.1
+        required: true
+        type: string
 
 jobs:
   push_to_registry:
     name: Push Docker image to Github Registry
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -47,3 +55,49 @@ jobs:
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
           create-storage-record: false
+
+  deploy:
+    name: Deploy to production
+    needs: push_to_registry
+    # Also runs when the build was skipped (manual deploy), but never after a failed build or for a pre-release.
+    if: ${{ !failure() && !cancelled() && !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    environment:
+      name: production
+      url: https://sprotte.dev
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      # With this key the server accepts nothing but a version, which it validates. SSH errors are hidden because logs are public.
+      - name: Deploy version
+        env:
+          VERSION: ${{ github.event.release.tag_name || inputs.version }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/key"
+          printf 'production %s\n' "$DEPLOY_HOST_KEY" > "$RUNNER_TEMP/known_hosts"
+
+          code=0
+          ssh -i "$RUNNER_TEMP/key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=15 \
+            -o StrictHostKeyChecking=yes \
+            -o HostKeyAlias=production \
+            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+            "$DEPLOY_USER@$DEPLOY_HOST" "$VERSION" 2> /dev/null || code=$?
+
+          if [[ $code -eq 255 ]]; then
+            echo "::error::Could not connect to the server. Check the secrets of the production environment."
+          elif [[ $code -ne 0 ]]; then
+            echo "::error::Deploying $VERSION failed. See the message above."
+          fi
+          exit "$code"

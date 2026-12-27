@@ -24,8 +24,14 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Publishing a GitHub release runs the [Release workflow](.github/workflows/release.yml). It builds the Docker image, pushes it to the GitHub Container Registry and deploys exactly that version to [sprotte.dev](https://sprotte.dev). Pre-releases are built but not deployed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After the switch, the server checks that the site responds. If it does not, the server goes back to the previous version and the workflow fails.
+
+To roll back by hand, deploy an older version again:
+
+```bash
+gh workflow run release.yml -f version=v3.7.0
+```
