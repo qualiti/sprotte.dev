@@ -4,6 +4,8 @@ import type { Locale } from '../config';
 export const APP_SLUG = '/apps/meeting-po-brief';
 export const APP_NAME = 'Meeting PO Brief';
 export const LAST_UPDATED_ISO = '2026-12-18';
+/** The privacy and security policies change together, the terms have their own date. */
+export const POLICIES_UPDATED_ISO = '2026-12-27';
 export const SUPPORT_EMAIL = 'support@sprotte.dev';
 export const SECURITY_EMAIL = 'security@sprotte.dev';
 
@@ -80,6 +82,7 @@ const en = {
     platformValue: '100% Atlassian Forge (Runs on Atlassian)',
     lastUpdatedLabel: 'Last updated',
     lastUpdatedDate: 'December 18, 2026',
+    policiesUpdatedDate: 'December 27, 2026',
     emailSupportSubject: `${APP_NAME} - Support Request`,
     emailPrivacySubject: `${APP_NAME} - Privacy / GDPR Request`,
     emailSecuritySubject: `${APP_NAME} - Security Report`,
@@ -210,7 +213,7 @@ const en = {
         scope: 'storage:app',
         access: 'App storage',
         purpose:
-          'Stores brief stream configurations, frozen meeting snapshots, and PO decisions in Atlassian-hosted Forge SQL scoped to your Jira Cloud site.',
+          'Stores brief stream configurations, live brief drafts, frozen meeting snapshots, and PO decisions in Atlassian-hosted Forge SQL scoped to your Jira Cloud site.',
       },
     ] satisfies PermissionItem[],
     storedDataTitle: 'Data Stored in Atlassian-Hosted Forge SQL',
@@ -227,6 +230,16 @@ const en = {
         ],
       },
       {
+        title: 'Live Brief Drafts',
+        description:
+          'Unfinished input, saved automatically so it is not lost. Each person has their own draft per stream, and the app shows it only to that person.',
+        details: [
+          'Draft title, RAG status, and summary text',
+          'Added, changed, or removed Product Owner (@PO) decisions',
+          'Atlassian accountId of the author and time of the last change',
+        ],
+      },
+      {
         title: 'Frozen Meeting Snapshots',
         description: 'Point-in-time snapshots frozen by your team to document meeting outcomes.',
         details: [
@@ -238,11 +251,11 @@ const en = {
       {
         title: 'Personal Jira References (Stored > 24 Hours)',
         description:
-          'Minimal Jira user identifiers persisted inside frozen snapshots and PO decisions so ownership remains clear over time.',
+          'To identify people, the app stores only their Atlassian accountId in drafts, frozen snapshots, and PO decisions. Display names are not stored. They are looked up in Jira each time a brief is shown.',
         details: [
-          'Atlassian accountId and display name of snapshot authors',
-          'Atlassian accountId and display name of tagged @PO decision owners',
-          'Atlassian accountId and display name of issue assignees',
+          'Atlassian accountId of draft and snapshot authors',
+          'Atlassian accountId of tagged @PO decision owners',
+          'Atlassian accountId of issue assignees',
         ],
       },
     ] satisfies StoredDataCategory[],
@@ -270,7 +283,7 @@ const en = {
         id: 'purpose',
         title: '3. Purpose & Legal Basis of Processing',
         paragraphs: [
-          'Data is processed exclusively to deliver the core functionality of Meeting PO Brief inside your Jira Cloud site: computing meeting briefs from your Jira scope, storing frozen snapshots, and recording @PO decisions.',
+          'Data is processed exclusively to deliver the core functionality of Meeting PO Brief inside your Jira Cloud site: computing meeting briefs from your Jira scope, saving live drafts, storing frozen snapshots, and recording @PO decisions.',
           'Under the EU General Data Protection Regulation (GDPR), processing takes place on the basis of contract performance (Art. 6(1)(b) GDPR) and legitimate interests in structured project and product documentation (Art. 6(1)(f) GDPR), subject to your organization’s Jira Cloud terms and Atlassian’s Data Processing Addendum.',
         ],
       },
@@ -282,6 +295,7 @@ const en = {
         ],
         bullets: [
           'In-app deletion: Authorized users can permanently remove data at any time using the "Delete Stream" or "Delete Frozen Brief" actions directly inside Meeting PO Brief.',
+          'Live drafts: When you freeze a brief, the content of your draft is deleted. Only an empty record with your Atlassian accountId and a timestamp remains until the stream is deleted. Deleting a stream deletes the drafts of all people in it.',
           'App uninstallation: When a Jira Site Administrator uninstalls Meeting PO Brief from the Jira Cloud site, Atlassian automatically deletes all app-stored Forge SQL data in accordance with Atlassian Cloud data retention policies.',
         ],
       },
@@ -405,7 +419,7 @@ const en = {
         id: 'storage-residency',
         title: '3. Data Storage, Encryption & Data Residency',
         paragraphs: [
-          'Persisted application data is limited to what is required to provide Meeting PO Brief inside your Jira Cloud site: brief stream configurations, frozen meeting snapshots, snapshot issue copies, meeting-to-meeting deltas, and Product Owner (@PO) decisions. All of this data is stored exclusively in Atlassian-hosted Forge SQL.',
+          'Persisted application data is limited to what is required to provide Meeting PO Brief inside your Jira Cloud site: brief stream configurations, live brief drafts, frozen meeting snapshots, snapshot issue copies, meeting-to-meeting deltas, and Product Owner (@PO) decisions. To identify people, only their Atlassian accountId is stored, not their display name. All of this data is stored exclusively in Atlassian-hosted Forge SQL.',
           'Encryption in transit (TLS) and encryption at rest are provided and managed by Atlassian Cloud and Atlassian Forge. Tenant isolation between Jira Cloud sites is enforced natively by Forge hosted storage.',
           'Data Residency automatically follows your organization’s Jira Cloud realm through Atlassian Forge hosted storage, with no external replication or vendor-operated storage locations.',
           'Document exports in PDF, HTML, and Markdown formats are generated entirely client-side in the user’s browser. Exported files are never uploaded to or processed by any external server.',
@@ -434,6 +448,7 @@ const en = {
         ],
         bullets: [
           'In-app self-service deletion: Authorized users can permanently delete brief streams and individual frozen meeting snapshots directly inside Meeting PO Brief at any time.',
+          'Live drafts: Freezing a brief deletes the content of the draft. Deleting a stream deletes all of its drafts.',
           'Automatic cleanup on uninstallation: When a Jira Site Administrator uninstalls Meeting PO Brief, Atlassian automatically deletes all Forge app storage associated with the installation in accordance with Atlassian’s cloud data retention policy.',
           'No off-platform backups: Because Sprotte Development operates no external servers, no secondary copies of customer data exist outside Atlassian Cloud.',
         ],
@@ -591,6 +606,7 @@ const de: MeetingPoBriefCopy = {
     platformValue: '100 % Atlassian Forge (Runs on Atlassian)',
     lastUpdatedLabel: 'Stand',
     lastUpdatedDate: '18. Dezember 2026',
+    policiesUpdatedDate: '27. Dezember 2026',
     emailSupportSubject: `${APP_NAME} - Support-Anfrage`,
     emailPrivacySubject: `${APP_NAME} - Datenschutz- / DSGVO-Anfrage`,
     emailSecuritySubject: `${APP_NAME} - Sicherheitsmeldung`,
@@ -721,7 +737,7 @@ const de: MeetingPoBriefCopy = {
         scope: 'storage:app',
         access: 'App-Speicher',
         purpose:
-          'Speichert Brief-Stream-Konfigurationen, eingefrorene Meeting-Snapshots und PO-Entscheidungen im Atlassian-gehosteten Forge-SQL-Speicher deiner Jira-Site.',
+          'Speichert Brief-Stream-Konfigurationen, Live-Entwürfe, eingefrorene Meeting-Snapshots und PO-Entscheidungen im Atlassian-gehosteten Forge-SQL-Speicher deiner Jira-Site.',
       },
     ],
     storedDataTitle: 'Gespeicherte Daten (Atlassian-gehostetes Forge SQL)',
@@ -738,6 +754,16 @@ const de: MeetingPoBriefCopy = {
         ],
       },
       {
+        title: 'Live-Entwürfe',
+        description:
+          'Noch nicht eingefrorene Eingaben, die automatisch gespeichert werden, damit nichts verloren geht. Jede Person hat pro Stream einen eigenen Entwurf, den die App nur ihr anzeigt.',
+        details: [
+          'Titel, RAG-Status und Zusammenfassung des Entwurfs',
+          'Hinzugefügte, geänderte oder entfernte Product-Owner-Entscheidungen (@PO)',
+          'Atlassian accountId der Person und Zeitpunkt der letzten Änderung',
+        ],
+      },
+      {
         title: 'Eingefrorene Meeting-Snapshots',
         description: 'Zeitpunktbezogene Snapshots zur Dokumentation von Meeting-Ergebnissen.',
         details: [
@@ -749,11 +775,11 @@ const de: MeetingPoBriefCopy = {
       {
         title: 'Personenbezogene Jira-Referenzen (> 24 Stunden)',
         description:
-          'Minimale Jira-Benutzerreferenzen in Snapshots und PO-Entscheidungen, damit Verantwortlichkeiten dauerhaft nachvollziehbar bleiben.',
+          'Um Personen zuzuordnen, speichert die App in Entwürfen, Snapshots und PO-Entscheidungen nur deren Atlassian accountId. Anzeigenamen werden nicht gespeichert, sondern bei jeder Anzeige eines Briefs aus Jira abgerufen.',
         details: [
-          'Atlassian accountId und Anzeigename (Display Name) von Snapshot-Autoren',
-          'Atlassian accountId und Anzeigename getaggter @PO-Decision-Owner',
-          'Atlassian accountId und Anzeigename von Issue-Assignees',
+          'Atlassian accountId von Entwurfs- und Snapshot-Autoren',
+          'Atlassian accountId getaggter @PO-Decision-Owner',
+          'Atlassian accountId von Issue-Assignees',
         ],
       },
     ],
@@ -781,7 +807,7 @@ const de: MeetingPoBriefCopy = {
         id: 'purpose',
         title: '3. Zweck & Rechtsgrundlage der Verarbeitung',
         paragraphs: [
-          'Die Verarbeitung erfolgt ausschließlich zur Bereitstellung der Funktionen von Meeting PO Brief in eurer Jira-Cloud-Site: Erstellung von Briefs aus eurem Jira-Scope, Speicherung eingefrorener Snapshots sowie Dokumentation von @PO-Entscheidungen.',
+          'Die Verarbeitung erfolgt ausschließlich zur Bereitstellung der Funktionen von Meeting PO Brief in eurer Jira-Cloud-Site: Erstellung von Briefs aus eurem Jira-Scope, Speicherung von Live-Entwürfen und eingefrorenen Snapshots sowie Dokumentation von @PO-Entscheidungen.',
           'Rechtsgrundlage nach DSGVO ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) sowie das berechtigte Interesse an einer nachvollziehbaren Produkt- und Meeting-Dokumentation (Art. 6 Abs. 1 lit. f DSGVO) im Rahmen eurer Atlassian-Cloud-Nutzung und des Atlassian Data Processing Addendum.',
         ],
       },
@@ -793,6 +819,7 @@ const de: MeetingPoBriefCopy = {
         ],
         bullets: [
           'Löschung in der App: Berechtigte Nutzer können Daten jederzeit direkt in Meeting PO Brief über „Delete Stream“ oder „Delete Frozen Brief“ dauerhaft entfernen.',
+          'Live-Entwürfe: Beim Einfrieren eines Briefs wird der Inhalt deines Entwurfs gelöscht. Bis zur Löschung des Streams bleibt nur ein leerer Eintrag mit deiner Atlassian accountId und einem Zeitstempel. Mit einem Stream werden auch die Entwürfe aller Personen darin gelöscht.',
           'Deinstallation der App: Wird Meeting PO Brief von einem Jira-Site-Administrator deinstalliert, löscht Atlassian sämtliche im Forge-SQL-Speicher abgelegten App-Daten gemäß den geltenden Atlassian-Cloud-Aufbewahrungsrichtlinien.',
         ],
       },
@@ -916,7 +943,7 @@ const de: MeetingPoBriefCopy = {
         id: 'storage-residency',
         title: '3. Datenspeicherung, Verschlüsselung & Data Residency',
         paragraphs: [
-          'Persistierte Anwendungsdaten beschränken sich auf die für Meeting PO Brief erforderlichen Inhalte: Brief-Stream-Konfigurationen, eingefrorene Meeting-Snapshots, Snapshot-Vorgangskopien, Meeting-zu-Meeting-Deltas und Product-Owner-Entscheidungen (@PO). Alle Daten werden ausschließlich im Atlassian-gehosteten Forge-SQL-Speicher abgelegt.',
+          'Persistierte Anwendungsdaten beschränken sich auf die für Meeting PO Brief erforderlichen Inhalte: Brief-Stream-Konfigurationen, Live-Entwürfe, eingefrorene Meeting-Snapshots, Snapshot-Vorgangskopien, Meeting-zu-Meeting-Deltas und Product-Owner-Entscheidungen (@PO). Um Personen zuzuordnen, wird nur deren Atlassian accountId gespeichert, nicht der Anzeigename. Alle Daten werden ausschließlich im Atlassian-gehosteten Forge-SQL-Speicher abgelegt.',
           'Die Verschlüsselung bei der Übertragung (TLS) sowie im Ruhezustand (Encryption at Rest) wird direkt von Atlassian Cloud und Atlassian Forge bereitgestellt und verwaltet. Die Mandantentrennung zwischen Jira-Cloud-Sites wird nativ durch den gehosteten Forge-Speicher durchgesetzt.',
           'Data Residency folgt über den gehosteten Forge-Speicher automatisch der Jira-Cloud-Region (Realm) deiner Organisation, ohne externe Replikation oder vom Anbieter betriebene Speicherorte.',
           'Exporte im PDF-, HTML- und Markdown-Format werden vollständig clientseitig im Browser des Nutzers generiert und niemals an einen externen Server gesendet.',
@@ -945,6 +972,7 @@ const de: MeetingPoBriefCopy = {
         ],
         bullets: [
           'Löschung direkt in der App: Berechtigte Nutzer können Brief-Streams und eingefrorene Meeting-Snapshots jederzeit dauerhaft direkt in Meeting PO Brief löschen.',
+          'Live-Entwürfe: Beim Einfrieren eines Briefs wird der Inhalt des Entwurfs gelöscht. Mit einem Stream werden auch alle zugehörigen Entwürfe gelöscht.',
           'Automatische Bereinigung bei Deinstallation: Nach der Deinstallation von Meeting PO Brief durch einen Jira-Site-Administrator löscht Atlassian den zugehörigen Forge-App-Speicher automatisch gemäß den Atlassian-Aufbewahrungsrichtlinien.',
           'Keine externen Backups: Da Sprotte Development keine externen Server betreibt, existieren keine Kopien von Kundendaten außerhalb von Atlassian Cloud.',
         ],

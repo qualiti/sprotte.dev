@@ -24,6 +24,8 @@ export function LegalHero({
   contactHref,
   contactEmail = SUPPORT_EMAIL,
   contactLabel,
+  lastUpdatedIso = LAST_UPDATED_ISO,
+  lastUpdatedDate = common.lastUpdatedDate,
 }: {
   eyebrow: string;
   title: string;
@@ -32,6 +34,8 @@ export function LegalHero({
   contactHref: string;
   contactEmail?: string;
   contactLabel?: string;
+  lastUpdatedIso?: string;
+  lastUpdatedDate?: string;
 }) {
   const facts: { label: string; value: ReactNode }[] = [
     { label: common.vendorLabel, value: common.vendorValue },
@@ -50,7 +54,7 @@ export function LegalHero({
     { label: common.platformLabel, value: common.platformValue },
     {
       label: common.lastUpdatedLabel,
-      value: <time dateTime={LAST_UPDATED_ISO}>{common.lastUpdatedDate}</time>,
+      value: <time dateTime={lastUpdatedIso}>{lastUpdatedDate}</time>,
     },
   ];
 
