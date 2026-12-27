@@ -1,16 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, SUPPORT_EMAIL, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
+import { SUPPORT_EMAIL, getMeetingPoBriefCopy } from '@/i18n/apps/meeting-po-brief';
 import { mailto } from '@/app/content';
 import { AppShell, buildMeetingPoBriefMetadata } from '../AppShell';
-import {
-  LegalFooterNav,
-  LegalHero,
-  LegalLayout,
-  LegalSections,
-  splitNumberedTitle,
-} from '../LegalDocument';
+import { Intro } from '../../DocumentBlocks';
+import { LegalHero, LegalLayout, LegalSections } from '../LegalDocument';
 
 export async function generateMetadata({
   params,
@@ -34,31 +29,19 @@ export default async function MeetingPoBriefTermsPage({
 
   const toc = terms.sections.map((section) => ({
     id: section.id,
-    ...splitNumberedTitle(section.title),
+    label: section.title,
   }));
 
   return (
     <AppShell lang={lang} activePage="terms">
-      <LegalHero
-        eyebrow={terms.eyebrow}
-        title={terms.title}
-        subtitle={terms.subtitle}
-        common={common}
-        contactHref={contactHref}
-      />
+      <LegalHero title={terms.title} common={common} contactHref={contactHref} />
 
       <LegalLayout tocTitle={common.onThisPage} toc={toc}>
-        <p className="au-display mb-12 border-l-2 border-(--au-blue) pl-5 text-lg leading-relaxed text-(--au-ink)/90 md:text-xl">
-          {terms.intro}
-        </p>
+        <div className="mb-10">
+          <Intro>{terms.intro}</Intro>
+        </div>
 
         <LegalSections sections={terms.sections} />
-
-        <LegalFooterNav
-          relatedHref={`/${lang}${APP_SLUG}/privacy`}
-          relatedLabel={terms.relatedLinkLabel}
-          contactHref={contactHref}
-        />
       </LegalLayout>
     </AppShell>
   );

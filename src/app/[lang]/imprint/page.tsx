@@ -42,8 +42,8 @@ export default async function ImprintPage({ params }: PageProps<'/[lang]/imprint
     <div className="flex min-h-screen flex-col">
       <SiteHeader lang={lang} path={PATH} />
 
-      <main className="flex-1 py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-5">
+      <main className="flex-1 px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-6xl">
           <h1 className="au-display text-4xl font-semibold md:text-5xl">{imprint.title}</h1>
           <p className="mt-4 text-lg text-(--au-muted)">{imprint.legalBasis}</p>
 
@@ -64,7 +64,10 @@ export default async function ImprintPage({ params }: PageProps<'/[lang]/imprint
             <h2 className="au-display text-2xl font-semibold">{imprint.contact}</h2>
             <p className="mt-3 leading-relaxed text-(--au-muted)">
               {imprint.email}:{' '}
-              <a href={mailto()} className="text-(--au-blue) underline-offset-4 hover:underline">
+              <a
+                href={mailto()}
+                className="text-(--au-blue-deep) underline-offset-4 hover:underline"
+              >
                 {profile.email}
               </a>
             </p>

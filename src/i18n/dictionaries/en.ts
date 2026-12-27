@@ -14,42 +14,33 @@ export const en = {
     label: 'Main',
     work: 'Work',
     process: 'Process',
-    experience: 'Experience',
+    experience: 'About',
     faq: 'FAQ',
   },
   startProject: 'Start a project',
   hero: {
-    role: 'Full Stack Engineer',
     title: 'Web software that just works.',
-    subtitle: 'Built by a full stack engineer in Hamburg.',
-    intro: `I build web apps, automations and integrations for small teams and founders, from first idea to launch. Writing TypeScript and React since ${profile.since}.`,
+    intro: `I'm a full stack engineer in Hamburg. I build web apps, automations and integrations for small teams and founders, and have worked with TypeScript and React since ${profile.since}.`,
     seeWork: 'See my work',
-    availability: 'Open to new projects · replies within a day',
-    featured: 'Live project',
-    visit: (host: string) => `Visit ${host}`,
+    availability: 'Open to new projects. I usually reply within a day.',
     visitNewTab: (name: string) => `Visit ${name} (opens in a new tab)`,
   },
-  stack: {
-    label: 'Tech stack',
-    title: 'My everyday stack',
-  },
   work: {
-    eyebrow: 'Selected work',
     title: "Things I've built",
     text: 'Client platforms, my own products and the community project where it all started.',
-    privateProject: 'private client project',
-    privateOwnProject: 'personal project, not public',
+    privateProject: 'Private client project',
+    privateOwnProject: 'Personal project, not public',
     imageAlt: (name: string) => `${name} illustration`,
     projects: {
       'seo-content-generator': {
         tagline: 'AI writing and review loops for a client',
         description:
-          "A platform for a client that produces topical maps of up to 100 pages per run. Workers lock keyword data, web sources and each website's style rules into a brief. A tool-using AI agent (OpenAI, Anthropic or Google) drafts text, FAQs, links and metadata, validating its own work. Code checks structure, length and rules, while an independent model without the writer's history verifies every claim against the sources. Review feedback triggers capped revision rounds, and editorial questions go to staff with a suggested answer. Approved pages land as drafts in WordPress, Shopify, Jimdo or Google Docs.",
+          "A platform for a client that produces topical maps of up to 100 pages per run. An AI agent drafts each page from a brief with keyword data, web sources and the website's style rules. Code then checks structure and length, and an independent model verifies every claim against the sources. Approved pages land as drafts in WordPress, Shopify, Jimdo or Google Docs.",
       },
       spotfinder: {
         tagline: 'Find work-friendly cafés in your city',
         description:
-          'A platform designed to help users find the perfect café or workspace in their city. It allows users to search, review, and share details about cafés, coworking spaces, and other work-friendly spots, with location-based search, user-generated reviews and interactive maps.',
+          'Search, review and share cafés, coworking spaces and other places to work, with location-based search, user reviews and interactive maps.',
       },
       'blocker-indicator': {
         tagline: 'Spot blocked work in Jira at a glance',
@@ -69,7 +60,7 @@ export const en = {
       'billbee-sendcloud-adapter': {
         tagline: 'Automated shipping labels for Bettergy',
         description:
-          'Integrated the Sendcloud API with Billbee to automate the creation of shipping labels for orders, streamlining the fulfillment process and improving efficiency and customer satisfaction. Developed at the request of Bettergy to simplify shipping for their business customers.',
+          'Connects the Sendcloud API to Billbee, so shipping labels for orders are created automatically. Built for Bettergy to simplify shipping for their business customers.',
       },
       lumiverse: {
         tagline: 'Multiplayer gaming community, thousands of players',
@@ -79,10 +70,7 @@ export const en = {
     } satisfies Record<ProjectId, ProjectCopy>,
   },
   process: {
-    eyebrow: 'How I work',
-    title: 'Simple, from first message to launch',
-    step: (n: number) => `Step ${n}`,
-    /** Same order as the icons in the page: talk, build, launch. */
+    title: 'How I work',
     steps: [
       {
         title: 'Talk',
@@ -99,45 +87,44 @@ export const en = {
     ],
   },
   about: {
-    eyebrow: 'Experience',
-    title: 'A bit about me',
-    bio: "Hi there! I'm Tony. My passion for creating software began in my early youth, and I've been honing my skills ever since. I have a particular love for building web applications, with a strong focus on Full Stack architecture.",
+    title: 'About me',
+    bio: "I'm Tony. I started creating software when I was young and never stopped. What I like building most is web applications, across the full stack.",
     intro:
-      'By day, I work full-time at Geno Digital Solutions GmbH, and in my free time, I dive into side projects under my own company, Sprotte Development.',
+      'I work full-time at Geno Digital Solutions GmbH. In my free time I take on projects under my own company, Sprotte Development.',
+    stack: 'Everyday stack',
     experiences: [
       {
         title: 'Full Stack Software Engineer',
         company: 'Geno Digital Solutions GmbH',
-        period: '2026 – Present',
+        period: 'Since 2026',
         description:
           'Building automation solutions for cooperative banks that combine AI and robotic process automation to streamline core banking processes such as mortgage production, loan disbursement and garnishment processing, delivered as a service to more than 100 banks.',
       },
       {
         title: 'Owner & Developer',
         company: 'Sprotte Development',
-        period: '2024 – Present',
+        period: 'Since 2024',
         description:
           'Founded and run Sprotte Development, building products like spotfinder and client projects end-to-end, from ideation and design to implementation and deployment.',
       },
       {
         title: 'Full Stack Software Engineer',
         company: 'data experts gmbh',
-        period: '2020 – 2026',
+        period: '2020 to 2026',
         description:
           'Developed web applications for funding management in agriculture, designing scalable back-end services and intuitive front-ends for government agencies and agricultural stakeholders.',
       },
       {
         title: 'B.Sc. Applied Computer Science',
         company: 'Nordakademie University of Applied Sciences',
-        period: '2020 – 2024',
+        period: '2020 to 2024',
         description:
           'Dual study program focused on Software Engineering, working as a developer at data experts gmbh alongside my studies.',
       },
     ] satisfies Experience[],
   },
   faq: {
-    eyebrow: 'FAQ',
-    title: 'Good questions',
+    title: 'Frequently asked questions',
     items: [
       {
         q: 'Do you work with small businesses?',
@@ -158,9 +145,8 @@ export const en = {
     ],
   },
   contact: {
-    title: "Have a project in mind? Let's talk it through.",
-    text: 'Answer a few quick questions in the chat and your email is ready to send. No forms, no pressure.',
-    location: 'Based in Hamburg, Germany · usually replies within a day',
+    title: 'Tell me about your project',
+    text: 'Answer a few questions in the chat and your email is ready to send. Or write to me directly:',
   },
   footer: {
     location: 'Hamburg, Germany',

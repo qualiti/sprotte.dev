@@ -197,7 +197,7 @@ export function ChatThread({
             <p
               className={
                 m.from === 'you'
-                  ? 'max-w-[80%] rounded-2xl rounded-br-md bg-(--au-blue) px-3.5 py-2 text-[0.94rem] leading-snug text-white'
+                  ? 'max-w-[80%] rounded-2xl rounded-br-md bg-(--au-blue-deep) px-3.5 py-2 text-[0.94rem] leading-snug text-white'
                   : m.summary
                     ? 'max-w-[85%] rounded-2xl rounded-bl-md border border-(--au-line) bg-(--au-soft) px-3.5 py-3 text-[0.9rem] leading-relaxed whitespace-pre-line text-(--au-ink)'
                     : 'max-w-[80%] rounded-2xl rounded-bl-md bg-[#eef2f7] px-3.5 py-2 text-[0.94rem] leading-snug text-(--au-ink)'
@@ -282,7 +282,7 @@ export function ChatThread({
               <button
                 type="submit"
                 aria-label={t.submit}
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-(--au-blue) text-white transition hover:bg-(--au-blue-deep)"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-(--au-blue-deep) text-white transition hover:bg-(--au-blue-darkest)"
               >
                 <ArrowUp className="size-4.5" />
               </button>
@@ -309,7 +309,7 @@ export function ChatThread({
             <a
               href={buildMailto(answers, dict.mail)}
               onClick={markSent}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-(--au-blue) px-5 text-sm font-semibold text-white transition hover:bg-(--au-blue-deep)"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-(--au-blue-deep) px-5 text-sm font-semibold text-white transition hover:bg-(--au-blue-darkest)"
             >
               {t.send} <Send className="size-4" />
             </a>

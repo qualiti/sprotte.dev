@@ -1,16 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
-import { APP_SLUG, SUPPORT_EMAIL, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
+import { SUPPORT_EMAIL, getBlockerIndicatorCopy } from '@/i18n/apps/blocker-indicator';
 import { mailto } from '@/app/content';
 import { AppShell, buildBlockerIndicatorMetadata } from '../AppShell';
-import {
-  DocumentFooterNav,
-  DocumentHero,
-  DocumentLayout,
-  LegalSections,
-  splitNumberedTitle,
-} from '../DocumentPrimitives';
+import { Intro } from '../../DocumentBlocks';
+import { DocumentHero, DocumentLayout, LegalSections } from '../DocumentPrimitives';
 
 export async function generateMetadata({
   params,
@@ -34,30 +29,19 @@ export default async function BlockerIndicatorTermsPage({
 
   const toc = terms.sections.map((section) => ({
     id: section.id,
-    ...splitNumberedTitle(section.title),
+    label: section.title,
   }));
 
   return (
     <AppShell lang={lang} activePage="terms">
-      <DocumentHero
-        eyebrow={terms.eyebrow}
-        title={terms.title}
-        subtitle={terms.subtitle}
-        common={common}
-        contactHref={contactHref}
-      />
+      <DocumentHero title={terms.title} common={common} contactHref={contactHref} />
 
       <DocumentLayout tocTitle={common.onThisPage} toc={toc}>
-        <p className="au-display mb-12 border-l-2 border-(--au-blue) pl-5 text-lg leading-relaxed text-(--au-ink)/90 md:text-xl">
-          {terms.intro}
-        </p>
+        <div className="mb-10">
+          <Intro>{terms.intro}</Intro>
+        </div>
 
         <LegalSections sections={terms.sections} />
-
-        <DocumentFooterNav
-          links={[{ href: `/${lang}${APP_SLUG}/privacy`, label: terms.relatedLinkLabel }]}
-          contactHref={contactHref}
-        />
       </DocumentLayout>
     </AppShell>
   );

@@ -12,8 +12,8 @@ export const socials = [
 export function SiteFooter({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   return (
-    <footer className="border-t border-(--au-line)">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-(--au-muted) sm:flex-row">
+    <footer className="border-t border-(--au-line) px-5">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 py-8 text-sm text-(--au-muted) sm:flex-row">
         <p>
           © {new Date().getFullYear()} {profile.company} · {dict.footer.location}
         </p>

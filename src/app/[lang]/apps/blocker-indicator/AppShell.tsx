@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { ArrowLeft, Flag, Mail, Shield } from 'lucide-react';
+import { ArrowLeft, Flag } from 'lucide-react';
 import { locales, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import {
@@ -86,7 +86,7 @@ export function AppShell({
         className={`grid h-8 place-items-center rounded-full px-3 whitespace-nowrap transition ${
           isActive
             ? 'bg-white text-(--au-ink) shadow-[0_1px_2px_rgb(11_18_32/0.08),0_0_0_1px_rgb(11_18_32/0.06)]'
-            : 'text-(--au-muted) hover:text-(--au-ink)'
+            : 'text-(--au-ink)/75 hover:text-(--au-ink)'
         }`}
       >
         {item.label}
@@ -97,39 +97,41 @@ export function AppShell({
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-(--au-line) bg-white/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <a
-              href={`/${lang}`}
-              title={copy.nav.backHome}
-              className="au-display flex shrink-0 items-center gap-2 text-lg font-semibold"
-            >
-              <span className="grid size-7 place-items-center rounded-lg bg-(--au-ink) text-xs text-white">
-                TS
+        <div className="px-5">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <a
+                href={`/${lang}`}
+                title={copy.nav.backHome}
+                className="au-display flex shrink-0 items-center gap-2 text-lg font-semibold"
+              >
+                <span className="grid size-7 place-items-center rounded-lg bg-(--au-ink) text-xs text-white">
+                  TS
+                </span>
+                <span className="hidden lg:inline">sprotte.dev</span>
+              </a>
+              <span className="text-lg font-light text-(--au-ink)/20" aria-hidden>
+                /
               </span>
-              <span className="hidden lg:inline">sprotte.dev</span>
-            </a>
-            <span className="text-lg font-light text-(--au-ink)/20" aria-hidden>
-              /
-            </span>
-            <a
-              href={`/${lang}${APP_SLUG}`}
-              className="au-display flex min-w-0 items-center gap-2 text-[0.95rem] font-semibold"
-            >
-              <AppMark />
-              <span className="truncate">{APP_SHORT_NAME}</span>
-            </a>
+              <a
+                href={`/${lang}${APP_SLUG}`}
+                className="au-display flex min-w-0 items-center gap-2 text-[0.95rem] font-semibold"
+              >
+                <AppMark />
+                <span className="truncate">{APP_SHORT_NAME}</span>
+              </a>
+            </div>
+
+            <nav aria-label={copy.nav.label} className="hidden md:block">
+              <ul className="flex items-center gap-0.5 rounded-full border border-(--au-line) bg-(--au-soft) p-0.5 text-[0.8rem] font-semibold">
+                {navItems.map((item) => (
+                  <li key={item.key}>{navLink(item)}</li>
+                ))}
+              </ul>
+            </nav>
+
+            <LanguageSwitch current={lang} label={dict.languageSwitch} path={subpath} />
           </div>
-
-          <nav aria-label={copy.nav.label} className="hidden md:block">
-            <ul className="flex items-center gap-0.5 rounded-full border border-(--au-line) bg-(--au-soft) p-0.5 text-[0.8rem] font-semibold">
-              {navItems.map((item) => (
-                <li key={item.key}>{navLink(item)}</li>
-              ))}
-            </ul>
-          </nav>
-
-          <LanguageSwitch current={lang} label={dict.languageSwitch} path={subpath} />
         </div>
 
         {/* Mobile sub-navigation */}
@@ -149,8 +151,8 @@ export function AppShell({
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-(--au-line) bg-(--au-soft)">
-        <div className="mx-auto max-w-6xl px-5 pt-12 pb-8">
+      <footer className="border-t border-(--au-line) bg-(--au-soft) px-5">
+        <div className="mx-auto max-w-6xl pt-12 pb-8">
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
               <a
@@ -160,20 +162,20 @@ export function AppShell({
                 <AppMark size="lg" />
                 {APP_NAME}
               </a>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-(--au-muted)">
-                {copy.overview.subtitle}
-              </p>
-              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-(--au-line) bg-white px-3 py-1 text-xs font-semibold text-(--au-ink)/80">
-                <span className="size-1.5 rounded-full bg-[#22b07d]" aria-hidden />
-                {copy.appBadge}
+              <p className="mt-4 text-sm">
+                <a
+                  href={`/${lang}`}
+                  className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
+                >
+                  <ArrowLeft className="size-3.5" />
+                  {copy.nav.backHome}
+                </a>
               </p>
             </div>
 
             <div>
-              <p className="text-xs font-semibold tracking-[0.1em] text-(--au-muted) uppercase">
-                {copy.common.documentLabel}
-              </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <p className="text-sm font-semibold">{copy.common.pagesLabel}</p>
+              <ul className="mt-3 space-y-2 text-sm">
                 {navItems.map((item) => (
                   <li key={item.key}>
                     <a
@@ -189,35 +191,22 @@ export function AppShell({
             </div>
 
             <div>
-              <p className="text-xs font-semibold tracking-[0.1em] text-(--au-muted) uppercase">
-                {copy.nav.support}
-              </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <p className="text-sm font-semibold">{copy.nav.support}</p>
+              <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <a
                     href={mailto(copy.common.emailSupportSubject, '', SUPPORT_EMAIL)}
-                    className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
+                    className="text-(--au-ink)/75 transition hover:text-(--au-ink)"
                   >
-                    <Mail className="size-3.5" />
                     {SUPPORT_EMAIL}
                   </a>
                 </li>
                 <li>
                   <a
                     href={mailto(copy.common.emailSecuritySubject, '', SECURITY_EMAIL)}
-                    className="inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
+                    className="text-(--au-ink)/75 transition hover:text-(--au-ink)"
                   >
-                    <Shield className="size-3.5" />
                     {SECURITY_EMAIL}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`/${lang}`}
-                    className="group inline-flex items-center gap-1.5 text-(--au-ink)/75 transition hover:text-(--au-ink)"
-                  >
-                    <ArrowLeft className="size-3.5 transition group-hover:-translate-x-0.5" />
-                    {copy.nav.backHome}
                   </a>
                 </li>
               </ul>
