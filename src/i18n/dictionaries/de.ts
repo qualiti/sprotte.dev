@@ -64,6 +64,11 @@ export const de: Dictionary = {
         description:
           'Macht aus Boards, Filtern und Releases kompakte Briefs für das nächste Meeting und hält fest, was entschieden wurde. Im Atlassian Marketplace.',
       },
+      fettle: {
+        tagline: 'Schnelle Mac-App für Jira Cloud, gesteuert per Tastatur',
+        description:
+          'Speichert Vorgänge auf dem Mac. So lassen sie sich ohne Wartezeit und auch offline lesen, durchsuchen und bearbeiten. Kostenlos und Open Source. Noch in Entwicklung und bisher ohne fertigen Download.',
+      },
       docgardener: {
         tagline: 'Hält Produktdokumentation und Code auf einem Stand',
         description:

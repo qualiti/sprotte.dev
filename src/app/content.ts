@@ -32,6 +32,7 @@ export type CaseId = 'billbee-sendcloud-adapter' | 'seo-content-generator';
 export type ProjectId =
   | 'blocker-indicator'
   | 'meeting-po-brief'
+  | 'fettle'
   | 'docgardener'
   | 'ohalso'
   | 'event-scheduler'
@@ -73,6 +74,12 @@ export const projects: Project[] = [
     name: 'Meeting PO Brief',
     image: '/projects/meeting-po-brief.jpg',
     link: MEETING_PO_BRIEF_MARKETPLACE_URL,
+  },
+  {
+    id: 'fettle',
+    name: 'Fettle',
+    image: '/projects/fettle.jpg',
+    link: 'https://fettle.sprotte.dev',
   },
   {
     id: 'docgardener',
