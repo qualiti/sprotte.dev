@@ -5,7 +5,6 @@ export const profile = {
   name: 'Tony David Sprotte',
   displayName: 'Tony Sprotte',
   firstName: 'Tony',
-  since: 2020,
   email: 'tony@sprotte.dev',
   linkedin: 'https://www.linkedin.com/in/tony-david-sprotte-6555a11a5/',
   github: 'https://github.com/qualiti',
@@ -26,80 +25,28 @@ export const BLOCKER_INDICATOR_MARKETPLACE_URL =
 export const MEETING_PO_BRIEF_MARKETPLACE_URL =
   'https://marketplace.atlassian.com/apps/111949317/meeting-po-brief';
 
+/** Client work, shown first and large, with problem, solution and result. */
+export type CaseId = 'billbee-sendcloud-adapter' | 'seo-content-generator';
+
+/** Own products and community work, shown as smaller references. */
 export type ProjectId =
-  | 'seo-content-generator'
-  | 'spotfinder'
   | 'blocker-indicator'
-  | 'event-scheduler'
   | 'meeting-po-brief'
   | 'docgardener'
   | 'ohalso'
-  | 'billbee-sendcloud-adapter'
+  | 'event-scheduler'
+  | 'spotfinder'
   | 'lumiverse';
 
-export type Project = {
-  /** Key of the project's tagline and description in the dictionaries. */
-  id: ProjectId;
+export type Project<Id extends string = ProjectId> = {
+  /** Key of the project's copy in the dictionaries. */
+  id: Id;
   name: string;
   image: string;
-  /** Real product screenshot, for places that show the project inside a browser frame. */
-  screenshot?: string;
-  stack: string[];
   link?: string;
-  /** My own product rather than client work; picks the label shown when there is no public link. */
-  own?: boolean;
 };
 
-export const projects: Project[] = [
-  {
-    id: 'seo-content-generator',
-    name: 'SEO Content Generator',
-    image: '/projects/seo-content-generator.jpg',
-    stack: ['React 19', 'Elysia', 'AI SDK', 'BullMQ', 'PostgreSQL', 'Drizzle'],
-  },
-  {
-    id: 'spotfinder',
-    name: 'spotfinder.work',
-    image: '/projects/spotfinder.jpg',
-    screenshot: '/projects/spotfinder-screenshot.jpg',
-    stack: ['React', 'TypeScript', 'Remix', 'Tailwind', 'Redis', 'PostgreSQL'],
-    link: 'https://spotfinder.work',
-  },
-  {
-    id: 'blocker-indicator',
-    name: 'Blocker Indicator for Jira',
-    image: '/projects/blocker-indicator.jpg',
-    stack: ['Atlassian Forge', 'UI Kit', 'Node.js', 'Jira API'],
-    link: BLOCKER_INDICATOR_MARKETPLACE_URL,
-  },
-  {
-    id: 'event-scheduler',
-    name: 'Event Scheduler',
-    image: '/projects/event-scheduler.jpg',
-    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind', 'Drizzle', 'PostgreSQL'],
-    own: true,
-  },
-  {
-    id: 'meeting-po-brief',
-    name: 'Meeting PO Brief',
-    image: '/projects/meeting-po-brief.jpg',
-    stack: ['Atlassian Forge', 'Forge SQL', 'React', 'Jira API'],
-    link: MEETING_PO_BRIEF_MARKETPLACE_URL,
-  },
-  {
-    id: 'docgardener',
-    name: 'DocGardener',
-    image: '/projects/docgardener.jpg',
-    stack: ['React', 'TypeScript', 'Hono', 'AI SDK', 'Playwright', 'PostgreSQL'],
-    own: true,
-  },
-  {
-    id: 'ohalso',
-    name: 'OhAlso',
-    image: '/projects/ohalso.jpg',
-    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind', 'Drizzle', 'PostgreSQL'],
-    link: 'https://www.ohalso.app',
-  },
+export const cases: (Project<CaseId> & { stack: string[] })[] = [
   {
     id: 'billbee-sendcloud-adapter',
     name: 'Billbee-Sendcloud-Adapter',
@@ -107,10 +54,52 @@ export const projects: Project[] = [
     stack: ['Deno', 'TypeScript'],
   },
   {
+    id: 'seo-content-generator',
+    name: 'SEO Content Generator',
+    image: '/projects/seo-content-generator.jpg',
+    stack: ['React 19', 'Elysia', 'AI SDK', 'BullMQ', 'PostgreSQL', 'Drizzle'],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: 'blocker-indicator',
+    name: 'Blocker Indicator for Jira',
+    image: '/projects/blocker-indicator.jpg',
+    link: BLOCKER_INDICATOR_MARKETPLACE_URL,
+  },
+  {
+    id: 'meeting-po-brief',
+    name: 'Meeting PO Brief',
+    image: '/projects/meeting-po-brief.jpg',
+    link: MEETING_PO_BRIEF_MARKETPLACE_URL,
+  },
+  {
+    id: 'docgardener',
+    name: 'DocGardener',
+    image: '/projects/docgardener.jpg',
+  },
+  {
+    id: 'ohalso',
+    name: 'OhAlso',
+    image: '/projects/ohalso.jpg',
+    link: 'https://www.ohalso.app',
+  },
+  {
+    id: 'event-scheduler',
+    name: 'Event Scheduler',
+    image: '/projects/event-scheduler.jpg',
+  },
+  {
+    id: 'spotfinder',
+    name: 'spotfinder.work',
+    image: '/projects/spotfinder.jpg',
+    link: 'https://spotfinder.work',
+  },
+  {
     id: 'lumiverse',
     name: 'Lumiverse',
     image: '/projects/lumiverse.jpg',
-    stack: ['Lua', 'PHP', 'React', 'MySQL'],
     link: 'https://www.youtube.com/@lumiverse4597',
   },
 ];

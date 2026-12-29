@@ -3,77 +3,91 @@ import type { Dictionary } from './en';
 
 export const de: Dictionary = {
   meta: {
-    title: 'sprotte.dev | Softwareentwickler',
-    description: `${profile.name} - Full Stack Software Engineer aus Hamburg. Webanwendungen, Automatisierungen und Integrationen.`,
+    title: 'Tony Sprotte | Schnittstellen, Automatisierung und interne Software',
+    description: `${profile.displayName}, Softwareentwickler aus Hamburg, verbindet bestehende Systeme, automatisiert Abläufe und entwickelt interne Software für kleine Teams, Agenturen und Onlinehändler.`,
     ogLocale: 'de_DE',
   },
   languageSwitch: 'Sprache wählen',
   nav: {
     label: 'Hauptnavigation',
-    work: 'Projekte',
-    process: 'Ablauf',
+    work: 'Kundenprojekte',
+    process: 'Arbeitsweise',
     experience: 'Über mich',
     faq: 'FAQ',
   },
-  startProject: 'Projekt starten',
+  describeWorkflow: 'Ablauf schildern',
   hero: {
-    title: 'Web-Apps, die einfach funktionieren.',
-    intro: `Ich bin Full Stack Engineer in Hamburg und entwickle Web-Apps, Automatisierungen und Integrationen für kleine Teams und Gründer. Mit TypeScript und React arbeite ich seit ${profile.since}.`,
-    seeWork: 'Projekte ansehen',
-    availability: 'Offen für neue Projekte. Ich antworte meist innerhalb eines Tages.',
-    visitNewTab: (name) => `${name} besuchen (öffnet in neuem Tab)`,
+    role: 'Softwareentwickler aus Hamburg',
+    title: 'Ihr tippt Daten von einem Tool ins andere? Das kann Software übernehmen.',
+    intro:
+      'Ich verbinde Systeme, die ihr schon nutzt, automatisiere wiederkehrende Schritte und entwickle Software für interne Abläufe. Für kleine Teams, Agenturen und Onlinehändler.',
+    orEmail: 'Oder direkt per E-Mail:',
   },
   work: {
-    title: 'Was ich gebaut habe',
-    text: 'Plattformen für Kunden, eigene Produkte und das Community-Projekt, mit dem alles angefangen hat.',
-    privateProject: 'Nicht öffentliches Kundenprojekt',
-    privateOwnProject: 'Eigenes Projekt, nicht öffentlich',
+    title: 'Kundenprojekte',
+    problem: 'Problem',
+    solution: 'Lösung',
+    result: 'Ergebnis',
     imageAlt: (name) => `Illustration zu ${name}`,
-    projects: {
+    cases: {
+      'billbee-sendcloud-adapter': {
+        title: 'Versandetiketten, die automatisch entstehen',
+        client: 'Für Bettergy',
+        problem:
+          'Bettergy wollte den Versand für seine Geschäftskunden vereinfachen. Dafür mussten Billbee und Sendcloud zusammenarbeiten.',
+        solution: 'Ein Adapter bindet die Schnittstelle von Sendcloud an Billbee an.',
+        result: 'Versandetiketten für Bestellungen werden automatisch erstellt.',
+      },
       'seo-content-generator': {
-        tagline: 'KI-Schreib- und Prüfschleifen für einen Kunden',
-        description:
-          'Eine Plattform für einen Kunden, die ganze Topical Maps mit bis zu 100 Seiten pro Lauf erstellt. Ein KI-Agent schreibt jede Seite nach einem Briefing aus Keyword-Daten, Webquellen und den Stilregeln der Website. Danach prüft Code Struktur und Länge, und ein unabhängiges Modell gleicht jede Tatsachenbehauptung mit den Quellen ab. Freigegebene Seiten landen als Entwurf in WordPress, Shopify, Jimdo oder Google Docs.',
+        title: 'Vom Briefing zum geprüften Entwurf im CMS',
+        client: 'Für einen Kunden, nicht öffentlich',
+        problem:
+          'Wer viele Webseiten zu einem Thema plant, muss jeden Text schreiben, prüfen und ins CMS bringen.',
+        solution:
+          'Eine Plattform schreibt jede Seite per KI nach einem Briefing mit Quellen und Stilregeln. Danach prüft sie Struktur und Länge und vergleicht Tatsachenbehauptungen mit den Quellen.',
+        result:
+          'Bis zu 100 Seiten pro Lauf. Freigegebene Seiten landen als Entwurf in WordPress, Shopify, Jimdo oder Google Docs.',
       },
-      spotfinder: {
-        tagline: 'Cafés zum Arbeiten in deiner Stadt finden',
-        description:
-          'Cafés, Coworking-Spaces und weitere Orte zum Arbeiten suchen, bewerten und teilen, mit standortbasierter Suche, Bewertungen aus der Community und interaktiven Karten.',
-      },
+    },
+  },
+  projects: {
+    title: 'Eigene Projekte',
+    notPublic: 'Nicht öffentlich',
+    items: {
       'blocker-indicator': {
         tagline: 'Blockierte Aufgaben in Jira sofort erkennen',
         description:
-          'Eine Jira-Cloud-App im Atlassian Marketplace, die zeigt, welche Vorgänge feststecken und woran es liegt. Sie hält ein Blocked-Status-Feld für Boards, Filter und Dashboards aktuell, setzt auf Wunsch automatisch Jira-Flags, ohne manuell gesetzte anzutasten, und listet die größten Blocker eines Epics in einem Panel auf. Die App läuft vollständig auf Atlassian Forge, ohne externe Server.',
-      },
-      'event-scheduler': {
-        tagline: 'Einen Termin finden, der für alle passt',
-        description:
-          'Eine Terminumfrage per Link, mit der sich eine Gruppe über einen Zeitraum abstimmt. Wer organisiert, legt eine Umfrage für ganze Tage oder Zeitfenster in der eigenen Zeitzone an und teilt einen privaten Link. Teilnehmende markieren jeden Termin als passt, vielleicht oder passt nicht, ganz ohne Konto, und die App zeigt die Termine, an denen die meisten können.',
+          'Zeigt auf Boards, in Filtern und in Dashboards, welche Vorgänge feststecken und woran es liegt. Im Atlassian Marketplace.',
       },
       'meeting-po-brief': {
         tagline: 'Meeting-Briefs und Product-Owner-Entscheidungen in Jira',
         description:
-          'Eine Jira-Cloud-App im Atlassian Marketplace, die aus Boards, JQL-Filtern, Komponenten und Releases kompakte Meeting-Briefs macht. Jeder Brief wird als Snapshot eingefroren, mit Ampelstatus, Zusammenfassung und den Änderungen seit dem letzten Brief, und hält fest, was der Product Owner entschieden hat. Die App liest nur Jira-Daten, die der angemeldete Nutzer sehen darf, und läuft vollständig auf Atlassian Forge, ohne externe Server.',
+          'Macht aus Boards, Filtern und Releases kompakte Briefs für das nächste Meeting und hält fest, was entschieden wurde. Im Atlassian Marketplace.',
       },
       docgardener: {
         tagline: 'Hält Produktdokumentation und Code auf einem Stand',
         description:
-          'Eine GitHub-App, die erkennt, wenn eine Codeänderung Hilfeseiten oder Screenshots veralten lässt. Ein KI-Agent mit reinem Lesezugriff prüft den echten Quellcode und ändert nur die Sätze, die nicht mehr stimmen, ein Browser nimmt die betroffenen Screenshots neu auf. Das Team prüft jeden Vorschlag, und freigegebene Änderungen kommen als Pull Request.',
+          'Eine GitHub-App, die erkennt, wenn eine Codeänderung Hilfeseiten oder Screenshots veralten lässt. Ein KI-Agent schlägt Korrekturen vor, das Team prüft sie, und freigegebene Änderungen kommen als Pull Request.',
       },
       ohalso: {
         tagline: 'Macht aus Extrawünschen klare Nachträge',
         description:
-          'Eine Web-App für Freelancer und kleine Agenturen mit Festpreisprojekten. Sie vergleicht neue Kundenwünsche mit dem vereinbarten Umfang und macht aus Mehrarbeit einen Nachtrag mit Preis und Termin, den der Kunde per Link annimmt, ganz ohne Konto. Die KI schlägt vor, was nicht zum Umfang gehört, die Entscheidung bleibt beim Nutzer. Noch in Entwicklung, die Warteliste ist offen.',
+          'Vergleicht bei Festpreisprojekten neue Kundenwünsche mit dem vereinbarten Umfang und macht aus Mehrarbeit einen Nachtrag, den der Kunde per Link annimmt. Noch in Entwicklung, die Warteliste ist offen.',
       },
-      'billbee-sendcloud-adapter': {
-        tagline: 'Automatisierte Versandetiketten für Bettergy',
+      'event-scheduler': {
+        tagline: 'Einen Termin finden, der für alle passt',
         description:
-          'Anbindung der Sendcloud-API an Billbee, damit Versandetiketten für Bestellungen automatisch erstellt werden. Entwickelt im Auftrag von Bettergy, um den Versand für deren Geschäftskunden zu vereinfachen.',
+          'Eine Terminumfrage per Link, ganz ohne Konto für die Teilnehmenden. Die App zeigt die Termine, an denen die meisten können.',
+      },
+      spotfinder: {
+        tagline: 'Cafés zum Arbeiten in deiner Stadt finden',
+        description:
+          'Cafés und Coworking-Spaces suchen, bewerten und teilen, mit Karte und Bewertungen aus der Community.',
       },
       lumiverse: {
         tagline: 'Multiplayer-Gaming-Community mit Tausenden Spielern',
         description:
-          'Eine Community rund um Multi Theft Auto, die Multiplayer-Erweiterung von GTA: San Andreas. Mit einem Team von Entwicklern habe ich eigene Spielmodi in einer Sandbox gebaut und später die Leitung der Entwicklung übernommen. Zu Spitzenzeiten waren mehrere hundert Spieler gleichzeitig online.',
+          'Eigene Spielmodi für Multi Theft Auto. Ich habe im Team mitentwickelt und später die Leitung der Entwicklung übernommen. Zu Spitzenzeiten waren mehrere hundert Spieler gleichzeitig online.',
       },
     },
   },
@@ -81,16 +95,16 @@ export const de: Dictionary = {
     title: 'So arbeite ich',
     steps: [
       {
-        title: 'Kennenlernen',
-        text: 'Wir starten mit einem kurzen Call oder ein paar Nachrichten. Du schilderst das Problem, ich stelle Fragen und schlage einen realistischen Umfang vor.',
+        title: 'Ablauf verstehen',
+        text: 'Ihr zeigt mir in einem kurzen Call oder ein paar Nachrichten, wie es heute läuft. Ich stelle Fragen und schlage einen realistischen Umfang vor.',
       },
       {
-        title: 'Entwickeln',
-        text: 'Ich entwickle in kleinen Schritten und zeige regelmäßig den Fortschritt. So siehst du früh funktionierende Software und kannst unterwegs die Richtung mitbestimmen.',
+        title: 'Schrittweise entwickeln',
+        text: 'Ich zeige regelmäßig den Fortschritt. So probiert ihr früh funktionierende Software aus und könnt unterwegs die Richtung mitbestimmen.',
       },
       {
-        title: 'Launch & Support',
-        text: 'Ich kümmere mich um das Deployment und bleibe auch nach dem Launch für Fixes, Verbesserungen und Fragen ansprechbar.',
+        title: 'Starten und betreuen',
+        text: 'Ich kümmere mich um das Deployment und bleibe auch danach für Fixes, Verbesserungen und Fragen ansprechbar.',
       },
     ],
   },
@@ -98,7 +112,7 @@ export const de: Dictionary = {
     title: 'Über mich',
     bio: 'Ich bin Tony. Software entwickle ich seit meiner Jugend, am liebsten Webanwendungen über den ganzen Stack.',
     intro:
-      'Hauptberuflich arbeite ich in Vollzeit bei der Geno Digital Solutions GmbH. In meiner Freizeit setze ich Projekte mit meiner Firma Sprotte Development um.',
+      'Hauptberuflich arbeite ich in Vollzeit bei der Geno Digital Solutions GmbH. Nebenberuflich setze ich Projekte mit meiner Firma Sprotte Development um. Ihr habt dabei immer direkt mit mir zu tun.',
     stack: 'Stack im Alltag',
     experiences: [
       {
@@ -106,21 +120,20 @@ export const de: Dictionary = {
         company: 'Geno Digital Solutions GmbH',
         period: 'seit 2026',
         description:
-          'Entwicklung von Automatisierungslösungen für Genossenschaftsbanken, die KI und Robotic Process Automation kombinieren, um zentrale Bankprozesse wie Baufinanzierung, Kreditauszahlung und Pfändungsbearbeitung zu optimieren. Bereitgestellt als Service für mehr als 100 Banken.',
+          'Automatisierung für Genossenschaftsbanken mit KI und Robotic Process Automation, zum Beispiel für Baufinanzierung und Kreditauszahlung. Als Service für mehr als 100 Banken.',
       },
       {
         title: 'Inhaber & Entwickler',
         company: 'Sprotte Development',
         period: 'seit 2024',
-        description:
-          'Gründung und Führung von Sprotte Development. Ich entwickle eigene Produkte wie spotfinder und Kundenprojekte von A bis Z, von der Idee über Design und Umsetzung bis zum Deployment.',
+        description: 'Eigene Produkte und Kundenprojekte, von der Idee bis zum Deployment.',
       },
       {
         title: 'Full Stack Software Engineer',
         company: 'data experts gmbh',
         period: '2020 bis 2026',
         description:
-          'Entwicklung von Webanwendungen für das Fördermittelmanagement in der Landwirtschaft, mit skalierbaren Backend-Services und intuitiven Frontends für Behörden und landwirtschaftliche Akteure.',
+          'Webanwendungen für das Fördermittelmanagement in der Landwirtschaft, für Behörden und landwirtschaftliche Akteure.',
       },
       {
         title: 'B.Sc. Angewandte Informatik',
@@ -135,26 +148,30 @@ export const de: Dictionary = {
     title: 'Häufige Fragen',
     items: [
       {
-        q: 'Arbeitest du auch mit kleinen Unternehmen?',
-        a: 'Ja. Die meisten meiner eigenen Projekte sind für kleine Teams und Gründer entstanden. Wir können klein anfangen, mit einem einzelnen Feature oder einem Prototyp, und von dort aus wachsen.',
+        q: 'Arbeitest du auch mit Agenturen zusammen?',
+        a: 'Ja. Ich kann einen abgegrenzten technischen Teil eures Projekts übernehmen, zum Beispiel eine Schnittstelle oder ein internes Tool. Wer was mit eurem Kunden abstimmt, klären wir vorher.',
+      },
+      {
+        q: 'Müssen wir dafür unsere Tools wechseln?',
+        a: 'Meist nicht. Ich prüfe zuerst, welche Schnittstellen eure Systeme anbieten und was sich damit verbinden lässt. Geht etwas nicht sinnvoll, sage ich euch das.',
       },
       {
         q: 'Wie schnell antwortest du?',
-        a: 'An Werktagen meist innerhalb eines Tages. Da ich auch in Vollzeit angestellt bin, plane ich Projektarbeit fest ein und sage dir vorab, welcher Zeitrahmen realistisch ist.',
+        a: 'An Werktagen meist innerhalb eines Tages. Da ich auch in Vollzeit angestellt bin, plane ich Projektarbeit fest ein und sage euch vorab, welcher Zeitrahmen realistisch ist.',
       },
       {
         q: 'Kannst du ein bestehendes Projekt übernehmen?',
-        a: 'Oft ja. Ich schaue mir zuerst die Codebasis an und gebe dir eine ehrliche Einschätzung, wie es um sie steht und was nötig ist, um weiterzukommen.',
+        a: 'Oft ja. Ich schaue mir zuerst die Codebasis an und gebe euch eine ehrliche Einschätzung, wie es um sie steht und was nötig ist, um weiterzukommen.',
       },
       {
         q: 'Was kostet ein Projekt?',
-        a: 'Das hängt vom Umfang ab. Nach einem ersten Gespräch bekommst du eine klare Schätzung, bevor die Arbeit beginnt, ganz unverbindlich.',
+        a: 'Das hängt vom Umfang ab. Wir können klein anfangen, zum Beispiel mit einer einzelnen Schnittstelle oder einem Prototyp. Nach einem ersten Gespräch bekommt ihr eine klare Schätzung, bevor die Arbeit beginnt, ganz unverbindlich.',
       },
     ],
   },
   contact: {
-    title: 'Erzähl mir von deinem Projekt',
-    text: 'Beantworte im Chat ein paar Fragen, und deine E-Mail ist fertig zum Absenden. Oder schreib mir direkt:',
+    title: 'Welcher Ablauf kostet euch Zeit?',
+    text: 'Beschreib mir kurz, was ihr heute von Hand macht und welche Tools beteiligt sind. Der Chat bereitet daraus eine E-Mail vor. Oder schreib mir direkt:',
   },
   footer: {
     location: 'Hamburg',
