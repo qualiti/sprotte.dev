@@ -32,6 +32,8 @@ export type ProjectId =
   | 'blocker-indicator'
   | 'event-scheduler'
   | 'meeting-po-brief'
+  | 'docgardener'
+  | 'ohalso'
   | 'billbee-sendcloud-adapter'
   | 'lumiverse';
 
@@ -83,6 +85,20 @@ export const projects: Project[] = [
     image: '/projects/meeting-po-brief.jpg',
     stack: ['Atlassian Forge', 'Forge SQL', 'React', 'Jira API'],
     link: MEETING_PO_BRIEF_MARKETPLACE_URL,
+  },
+  {
+    id: 'docgardener',
+    name: 'DocGardener',
+    image: '/projects/docgardener.jpg',
+    stack: ['React', 'TypeScript', 'Hono', 'AI SDK', 'Playwright', 'PostgreSQL'],
+    own: true,
+  },
+  {
+    id: 'ohalso',
+    name: 'OhAlso',
+    image: '/projects/ohalso.jpg',
+    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind', 'Drizzle', 'PostgreSQL'],
+    link: 'https://www.ohalso.app',
   },
   {
     id: 'billbee-sendcloud-adapter',
