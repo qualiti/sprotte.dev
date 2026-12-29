@@ -57,6 +57,16 @@ export const en = {
         description:
           'A Jira Cloud app on the Atlassian Marketplace that turns boards, JQL filters, components and releases into concise meeting briefs. Each brief is frozen as a snapshot with a red, amber or green status, a summary and the changes since the last one, and records what the Product Owner decided. It only reads Jira data the signed-in user is allowed to see and runs entirely on Atlassian Forge, without external servers.',
       },
+      docgardener: {
+        tagline: 'Keeps product docs in sync with the code',
+        description:
+          'A GitHub App that notices when a code change makes a help page or screenshot outdated. An AI agent with read-only access checks the actual source code and rewrites only the sentences that are wrong, while a browser retakes the affected screenshots. The team reviews every proposal, and approved changes arrive as a pull request.',
+      },
+      ohalso: {
+        tagline: 'Turns extra client requests into change orders',
+        description:
+          'A web app for freelancers and small agencies on fixed-price projects. It compares new client requests with the agreed scope and turns extra work into a change order with a price and a deadline, which the client accepts through a link, without an account. AI suggests what is out of scope, the user decides. Still in development, with an open waitlist.',
+      },
       'billbee-sendcloud-adapter': {
         tagline: 'Automated shipping labels for Bettergy',
         description:

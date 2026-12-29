@@ -55,6 +55,16 @@ export const de: Dictionary = {
         description:
           'Eine Jira-Cloud-App im Atlassian Marketplace, die aus Boards, JQL-Filtern, Komponenten und Releases kompakte Meeting-Briefs macht. Jeder Brief wird als Snapshot eingefroren, mit Ampelstatus, Zusammenfassung und den Änderungen seit dem letzten Brief, und hält fest, was der Product Owner entschieden hat. Die App liest nur Jira-Daten, die der angemeldete Nutzer sehen darf, und läuft vollständig auf Atlassian Forge, ohne externe Server.',
       },
+      docgardener: {
+        tagline: 'Hält Produktdokumentation und Code auf einem Stand',
+        description:
+          'Eine GitHub-App, die erkennt, wenn eine Codeänderung Hilfeseiten oder Screenshots veralten lässt. Ein KI-Agent mit reinem Lesezugriff prüft den echten Quellcode und ändert nur die Sätze, die nicht mehr stimmen, ein Browser nimmt die betroffenen Screenshots neu auf. Das Team prüft jeden Vorschlag, und freigegebene Änderungen kommen als Pull Request.',
+      },
+      ohalso: {
+        tagline: 'Macht aus Extrawünschen klare Nachträge',
+        description:
+          'Eine Web-App für Freelancer und kleine Agenturen mit Festpreisprojekten. Sie vergleicht neue Kundenwünsche mit dem vereinbarten Umfang und macht aus Mehrarbeit einen Nachtrag mit Preis und Termin, den der Kunde per Link annimmt, ganz ohne Konto. Die KI schlägt vor, was nicht zum Umfang gehört, die Entscheidung bleibt beim Nutzer. Noch in Entwicklung, die Warteliste ist offen.',
+      },
       'billbee-sendcloud-adapter': {
         tagline: 'Automatisierte Versandetiketten für Bettergy',
         description:
