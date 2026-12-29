@@ -5,20 +5,19 @@ import { useChatDictionary, type ChatDictionary } from '@/i18n/chat';
 import { mailto, profile } from './content';
 import { Avatar } from './Avatar';
 
-type Stage = 'service' | 'timeline' | 'name' | 'email' | 'message' | 'review' | 'sent';
+type Stage = 'topic' | 'message' | 'name' | 'email' | 'review' | 'sent';
 
 type Line = { text: string; summary?: boolean };
 type Message = Line & { id: number; from: 'tony' | 'you' };
 
 type Answers = {
-  service: string;
-  timeline: string;
+  topic: string;
+  message: string;
   name: string;
   email: string;
-  message: string;
 };
 
-const emptyAnswers: Answers = { service: '', timeline: '', name: '', email: '', message: '' };
+const emptyAnswers: Answers = { topic: '', message: '', name: '', email: '' };
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const asLines = (texts: string[]): Line[] => texts.map((text) => ({ text }));
@@ -31,8 +30,7 @@ function buildMailto(a: Answers, t: ChatDictionary['mail']) {
   const body = [
     t.greeting,
     '',
-    t.service(a.service),
-    t.timeline(a.timeline),
+    t.topic(a.topic),
     '',
     a.message || t.noDetails,
     '',
@@ -40,15 +38,14 @@ function buildMailto(a: Answers, t: ChatDictionary['mail']) {
     a.name,
     a.email,
   ].join('\n');
-  return mailto(t.subject(a.service), body);
+  return mailto(t.subject(a.topic), body);
 }
 
 function summaryOf(a: Answers, t: ChatDictionary['thread']['summary']) {
   return [
-    `${t.what}: ${a.service}`,
-    `${t.when}: ${a.timeline}`,
-    `${t.from}: ${a.name} · ${a.email}`,
+    `${t.what}: ${a.topic}`,
     a.message ? `${t.note}: ${a.message}` : '',
+    `${t.from}: ${a.name}, ${a.email}`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -60,25 +57,38 @@ function summaryOf(a: Answers, t: ChatDictionary['thread']['summary']) {
  */
 export function ChatThread({
   start = true,
+  topic,
+  onEnd,
   className = '',
 }: {
   /** The conversation begins once this turns true (e.g. when the inline chat scrolls into view). */
   start?: boolean;
+  /** Already picked on the page: the conversation skips the first question. Read on mount only. */
+  topic?: string;
+  /** The conversation was sent or restarted, so it is no longer about `topic`. */
+  onEnd?: () => void;
   className?: string;
 }) {
   const uid = useId();
   const dict = useChatDictionary();
   const t = dict.thread;
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(() =>
+    topic
+      ? [
+          { id: 1, from: 'tony', text: t.greeting[0] },
+          { id: 2, from: 'you', text: topic },
+        ]
+      : [],
+  );
   // Tony's lines waiting to be "typed"; delivery only runs once `start` is true.
-  const [queue, setQueue] = useState<Line[]>(() => asLines(t.greeting));
-  const [stage, setStage] = useState<Stage>('service');
-  const [answers, setAnswers] = useState<Answers>(emptyAnswers);
+  const [queue, setQueue] = useState<Line[]>(() => asLines(topic ? [t.askMessage] : t.greeting));
+  const [stage, setStage] = useState<Stage>(topic ? 'message' : 'topic');
+  const [answers, setAnswers] = useState<Answers>({ ...emptyAnswers, topic: topic ?? '' });
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
 
-  const idRef = useRef(0);
-  const interactedRef = useRef(false);
+  const idRef = useRef(messages.length);
+  const interactedRef = useRef(Boolean(topic));
   const listRef = useRef<HTMLDivElement>(null);
   const inputAreaRef = useRef<HTMLDivElement>(null);
 
@@ -125,56 +135,48 @@ export function ChatThread({
     setQueue((q) => [...q, ...lines]);
   }
 
-  function pickService(service: string) {
-    setAnswers((a) => ({ ...a, service }));
-    reply(service, 'timeline', [
-      {
-        text: service === t.somethingElse ? t.somethingElseReply : t.serviceReply(service),
-      },
-      { text: t.askTimeline },
-    ]);
+  function pickTopic(picked: string) {
+    setAnswers((a) => ({ ...a, topic: picked }));
+    reply(picked, 'message', [{ text: t.askMessage }]);
   }
 
-  function pickTimeline(timeline: string) {
-    setAnswers((a) => ({ ...a, timeline }));
-    reply(timeline, 'name', [{ text: t.askName }]);
+  function submitMessage(message: string) {
+    setAnswers((a) => ({ ...a, message }));
+    reply(message || t.noMessage, 'name', [{ text: t.askName }]);
   }
 
   function submitText(event: FormEvent) {
     event.preventDefault();
     const value = draft.trim();
 
-    if (stage === 'name') {
+    if (stage === 'message') {
+      submitMessage(value);
+    } else if (stage === 'name') {
       if (!value) return setError(t.nameError);
       setAnswers((a) => ({ ...a, name: value }));
       reply(value, 'email', [{ text: t.greetName(value) }, { text: t.askEmail }]);
     } else if (stage === 'email') {
       if (!emailPattern.test(value)) return setError(t.emailError);
-      setAnswers((a) => ({ ...a, email: value }));
-      reply(value, 'message', [{ text: t.askMessage }]);
-    } else if (stage === 'message') {
-      finish(value);
+      const final = { ...answers, email: value };
+      setAnswers(final);
+      reply(value, 'review', [
+        { text: t.review },
+        { text: summaryOf(final, t.summary), summary: true },
+      ]);
     }
   }
 
-  function finish(message: string) {
-    const final = { ...answers, message };
-    setAnswers(final);
-    reply(message || t.noMessage, 'review', [
-      { text: t.review },
-      { text: summaryOf(final, t.summary), summary: true },
-    ]);
-  }
-
   function markSent() {
+    onEnd?.();
     reply(t.send, 'sent', asLines(t.sent));
   }
 
   function restart() {
+    onEnd?.();
     interactedRef.current = true;
     setMessages([]);
     setAnswers(emptyAnswers);
-    setStage('service');
+    setStage('topic');
     setDraft('');
     setError('');
     setQueue([{ text: t.restart }]);
@@ -231,15 +233,12 @@ export function ChatThread({
         }`}
         aria-busy={typing}
       >
-        {stage === 'service' && (
+        {stage === 'topic' && (
           <Chips
-            label={t.serviceLabel}
-            options={[...t.services, t.somethingElse]}
-            onPick={pickService}
+            label={t.topicLabel}
+            options={[...t.topics.map((topic) => topic.label), t.somethingElse]}
+            onPick={pickTopic}
           />
-        )}
-        {stage === 'timeline' && (
-          <Chips label={t.timelineLabel} options={t.timelines} onPick={pickTimeline} />
         )}
 
         {(stage === 'name' || stage === 'email' || stage === 'message') && (
@@ -251,13 +250,13 @@ export function ChatThread({
               {stage === 'message' ? (
                 <textarea
                   id={`${uid}-${stage}`}
-                  rows={2}
+                  rows={3}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                       e.preventDefault();
-                      finish(draft.trim());
+                      submitMessage(draft.trim());
                     }
                   }}
                   placeholder={t.messagePlaceholder}
@@ -294,7 +293,7 @@ export function ChatThread({
               {stage === 'message' && (
                 <button
                   type="button"
-                  onClick={() => finish('')}
+                  onClick={() => submitMessage('')}
                   className="font-medium text-(--au-muted) hover:text-(--au-ink)"
                 >
                   {t.skip}

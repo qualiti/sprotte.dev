@@ -1,81 +1,102 @@
-import { profile, type ProjectId } from '@/app/content';
+import { profile, type CaseId, type ProjectId } from '@/app/content';
 
 type ProjectCopy = { tagline: string; description: string };
+type CaseCopy = {
+  title: string;
+  client: string;
+  problem: string;
+  solution: string;
+  result: string;
+};
 type Experience = { title: string; company: string; period: string; description: string };
 
 export const en = {
   meta: {
-    title: 'sprotte.dev | Software Engineer',
-    description: `${profile.name} - Full Stack Software Engineer from Hamburg, Germany. Web applications, automations and integrations.`,
+    title: 'Tony Sprotte | Integrations, automation and internal software',
+    description: `${profile.displayName}, software developer from Hamburg, connects existing systems, automates workflows and builds internal software for small teams, agencies and online shops.`,
     ogLocale: 'en_US',
   },
   languageSwitch: 'Choose language',
   nav: {
     label: 'Main',
-    work: 'Work',
-    process: 'Process',
+    work: 'Client work',
+    process: 'How I work',
     experience: 'About',
     faq: 'FAQ',
   },
-  startProject: 'Start a project',
+  describeWorkflow: 'Describe your workflow',
   hero: {
-    title: 'Web software that just works.',
-    intro: `I'm a full stack engineer in Hamburg. I build web apps, automations and integrations for small teams and founders, and have worked with TypeScript and React since ${profile.since}.`,
-    seeWork: 'See my work',
-    availability: 'Open to new projects. I usually reply within a day.',
-    visitNewTab: (name: string) => `Visit ${name} (opens in a new tab)`,
+    role: 'Software developer from Hamburg',
+    title: 'Still typing data from one tool into another? Software can do that.',
+    intro:
+      'I connect the systems you already use, automate repetitive steps and build software for internal workflows. For small teams, agencies and online shops.',
+    orEmail: 'Or email me directly:',
   },
   work: {
-    title: "Things I've built",
-    text: 'Client platforms, my own products and the community project where it all started.',
-    privateProject: 'Private client project',
-    privateOwnProject: 'Personal project, not public',
+    title: 'Client work',
+    problem: 'Problem',
+    solution: 'Solution',
+    result: 'Result',
     imageAlt: (name: string) => `${name} illustration`,
-    projects: {
+    cases: {
+      'billbee-sendcloud-adapter': {
+        title: 'Shipping labels that create themselves',
+        client: 'For Bettergy',
+        problem:
+          'Bettergy wanted to simplify shipping for its business customers. That meant getting Billbee and Sendcloud to work together.',
+        solution: 'An adapter connects the Sendcloud API to Billbee.',
+        result: 'Shipping labels for orders are created automatically.',
+      },
       'seo-content-generator': {
-        tagline: 'AI writing and review loops for a client',
-        description:
-          "A platform for a client that produces topical maps of up to 100 pages per run. An AI agent drafts each page from a brief with keyword data, web sources and the website's style rules. Code then checks structure and length, and an independent model verifies every claim against the sources. Approved pages land as drafts in WordPress, Shopify, Jimdo or Google Docs.",
+        title: 'From briefing to checked draft in the CMS',
+        client: 'For a client, not public',
+        problem:
+          'Planning many web pages on one topic means writing every text, checking it and getting it into the CMS.',
+        solution:
+          'A platform uses AI to write each page from a brief with sources and style rules. It then checks structure and length and compares factual claims with the sources.',
+        result:
+          'Up to 100 pages per run. Approved pages land as drafts in WordPress, Shopify, Jimdo or Google Docs.',
       },
-      spotfinder: {
-        tagline: 'Find work-friendly cafés in your city',
-        description:
-          'Search, review and share cafés, coworking spaces and other places to work, with location-based search, user reviews and interactive maps.',
-      },
+    } satisfies Record<CaseId, CaseCopy>,
+  },
+  projects: {
+    title: 'My own projects',
+    notPublic: 'Not public',
+    items: {
       'blocker-indicator': {
         tagline: 'Spot blocked work in Jira at a glance',
         description:
-          'A Jira Cloud app on the Atlassian Marketplace that shows which issues are stuck and what is holding them up. It keeps a Blocked Status field up to date for boards, filters and dashboards, can set Jira flags automatically without touching manual ones, and lists the biggest blockers of an Epic in one panel. It runs entirely on Atlassian Forge, without external servers.',
-      },
-      'event-scheduler': {
-        tagline: 'Find a date that works for the whole group',
-        description:
-          'A link-based availability poll for coordinating a group across a date range. Organizers create a poll for whole days or time slots in their timezone and share a private link. Participants mark each slot as available, maybe or busy without creating an account, and the app ranks the times that work for the most people.',
+          'Shows on boards, in filters and on dashboards which issues are stuck and what is holding them up. On the Atlassian Marketplace.',
       },
       'meeting-po-brief': {
         tagline: 'Meeting briefs and Product Owner decisions in Jira',
         description:
-          'A Jira Cloud app on the Atlassian Marketplace that turns boards, JQL filters, components and releases into concise meeting briefs. Each brief is frozen as a snapshot with a red, amber or green status, a summary and the changes since the last one, and records what the Product Owner decided. It only reads Jira data the signed-in user is allowed to see and runs entirely on Atlassian Forge, without external servers.',
+          'Turns boards, filters and releases into concise briefs for the next meeting and records what was decided. On the Atlassian Marketplace.',
       },
       docgardener: {
         tagline: 'Keeps product docs in sync with the code',
         description:
-          'A GitHub App that notices when a code change makes a help page or screenshot outdated. An AI agent with read-only access checks the actual source code and rewrites only the sentences that are wrong, while a browser retakes the affected screenshots. The team reviews every proposal, and approved changes arrive as a pull request.',
+          'A GitHub App that notices when a code change makes a help page or screenshot outdated. An AI agent suggests corrections, the team reviews them, and approved changes arrive as a pull request.',
       },
       ohalso: {
         tagline: 'Turns extra client requests into change orders',
         description:
-          'A web app for freelancers and small agencies on fixed-price projects. It compares new client requests with the agreed scope and turns extra work into a change order with a price and a deadline, which the client accepts through a link, without an account. AI suggests what is out of scope, the user decides. Still in development, with an open waitlist.',
+          'Compares new client requests on fixed-price projects with the agreed scope and turns extra work into a change order the client accepts through a link. Still in development, with an open waitlist.',
       },
-      'billbee-sendcloud-adapter': {
-        tagline: 'Automated shipping labels for Bettergy',
+      'event-scheduler': {
+        tagline: 'Find a date that works for the whole group',
         description:
-          'Connects the Sendcloud API to Billbee, so shipping labels for orders are created automatically. Built for Bettergy to simplify shipping for their business customers.',
+          'An availability poll shared by link, with no account needed to take part. The app shows the times that work for the most people.',
+      },
+      spotfinder: {
+        tagline: 'Find work-friendly cafés in your city',
+        description:
+          'Search, review and share cafés and coworking spaces, with a map and reviews from the community.',
       },
       lumiverse: {
         tagline: 'Multiplayer gaming community, thousands of players',
         description:
-          'A community built around Multi Theft Auto, the multiplayer extension of GTA: San Andreas. Together with a team of developers I created custom game modes in one sandbox, and later took over as Head of Development. At its peak, several hundred players were online at the same time.',
+          'Custom game modes for Multi Theft Auto. I developed as part of a team and later took over as Head of Development. At its peak, several hundred players were online at the same time.',
       },
     } satisfies Record<ProjectId, ProjectCopy>,
   },
@@ -83,16 +104,16 @@ export const en = {
     title: 'How I work',
     steps: [
       {
-        title: 'Talk',
-        text: 'We start with a short call or a few messages. You explain the problem, I ask questions and suggest a realistic scope.',
+        title: 'Understand the workflow',
+        text: 'In a short call or a few messages, you show me how things work today. I ask questions and suggest a realistic scope.',
       },
       {
-        title: 'Build',
-        text: 'I build in small steps and share progress regularly, so you see working software early and can steer along the way.',
+        title: 'Build in small steps',
+        text: 'I share progress regularly, so you can try working software early and steer along the way.',
       },
       {
-        title: 'Launch & support',
-        text: 'I take care of deployment and stay around after launch for fixes, improvements and questions.',
+        title: 'Launch and look after it',
+        text: 'I take care of deployment and stay around afterwards for fixes, improvements and questions.',
       },
     ],
   },
@@ -100,7 +121,7 @@ export const en = {
     title: 'About me',
     bio: "I'm Tony. I started creating software when I was young and never stopped. What I like building most is web applications, across the full stack.",
     intro:
-      'I work full-time at Geno Digital Solutions GmbH. In my free time I take on projects under my own company, Sprotte Development.',
+      'I work full-time at Geno Digital Solutions GmbH. On the side, I take on projects under my own company, Sprotte Development. You always deal with me directly.',
     stack: 'Everyday stack',
     experiences: [
       {
@@ -108,21 +129,20 @@ export const en = {
         company: 'Geno Digital Solutions GmbH',
         period: 'Since 2026',
         description:
-          'Building automation solutions for cooperative banks that combine AI and robotic process automation to streamline core banking processes such as mortgage production, loan disbursement and garnishment processing, delivered as a service to more than 100 banks.',
+          'Automation for cooperative banks with AI and robotic process automation, for example for mortgages and loan disbursement. Delivered as a service to more than 100 banks.',
       },
       {
         title: 'Owner & Developer',
         company: 'Sprotte Development',
         period: 'Since 2024',
-        description:
-          'Founded and run Sprotte Development, building products like spotfinder and client projects end-to-end, from ideation and design to implementation and deployment.',
+        description: 'My own products and client projects, from idea to deployment.',
       },
       {
         title: 'Full Stack Software Engineer',
         company: 'data experts gmbh',
         period: '2020 to 2026',
         description:
-          'Developed web applications for funding management in agriculture, designing scalable back-end services and intuitive front-ends for government agencies and agricultural stakeholders.',
+          'Web applications for funding management in agriculture, for government agencies and agricultural stakeholders.',
       },
       {
         title: 'B.Sc. Applied Computer Science',
@@ -137,8 +157,12 @@ export const en = {
     title: 'Frequently asked questions',
     items: [
       {
-        q: 'Do you work with small businesses?',
-        a: 'Yes. Most of my own projects are for small teams and founders. We can start small, with a single feature or a prototype, and grow from there.',
+        q: 'Do you work with agencies?',
+        a: 'Yes. I can take on a clearly defined technical part of your project, such as an integration or an internal tool. We agree upfront who coordinates what with your client.',
+      },
+      {
+        q: 'Do we have to switch tools?',
+        a: "Usually not. I first check which interfaces your systems offer and what can be connected with them. If something doesn't make sense, I'll tell you.",
       },
       {
         q: 'How quickly do you reply?',
@@ -150,13 +174,13 @@ export const en = {
       },
       {
         q: 'What does a project cost?',
-        a: 'That depends on the scope. After a first conversation you get a clear estimate before any work starts, with no obligation.',
+        a: 'That depends on the scope. We can start small, for example with a single integration or a prototype. After a first conversation you get a clear estimate before any work starts, with no obligation.',
       },
     ],
   },
   contact: {
-    title: 'Tell me about your project',
-    text: 'Answer a few questions in the chat and your email is ready to send. Or write to me directly:',
+    title: 'Which workflow is costing you time?',
+    text: 'Tell me briefly what you do by hand today and which tools are involved. The chat turns it into an email for you to send. Or write to me directly:',
   },
   footer: {
     location: 'Hamburg, Germany',
