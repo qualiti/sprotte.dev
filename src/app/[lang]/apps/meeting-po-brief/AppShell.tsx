@@ -20,7 +20,7 @@ const socials = [
   { label: 'GitHub', href: profile.github, icon: Github },
 ];
 
-const pagePaths: Record<AppPageKey, string> = {
+export const pagePaths: Record<AppPageKey, string> = {
   overview: APP_SLUG,
   privacy: `${APP_SLUG}/privacy`,
   security: `${APP_SLUG}/security`,
