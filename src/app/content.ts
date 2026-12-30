@@ -1,6 +1,8 @@
 // Language-neutral site data: profile, links and project facts.
 // Everything visitors read as prose lives in the dictionaries under src/i18n.
 
+export const SITE_URL = 'https://sprotte.dev';
+
 export const profile = {
   name: 'Tony David Sprotte',
   displayName: 'Tony Sprotte',

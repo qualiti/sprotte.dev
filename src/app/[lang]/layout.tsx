@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Funnel_Display, Funnel_Sans } from 'next/font/google';
 import { isLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
+import { SITE_URL } from '../content';
 import '../globals.css';
 
 const display = Funnel_Display({
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   return {
-    metadataBase: new URL('https://sprotte.dev'),
+    metadataBase: new URL(SITE_URL),
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: {
