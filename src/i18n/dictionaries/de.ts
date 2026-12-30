@@ -67,7 +67,7 @@ export const de: Dictionary = {
       fettle: {
         tagline: 'Schnelle Mac-App für Jira Cloud, gesteuert per Tastatur',
         description:
-          'Speichert Vorgänge auf dem Mac. So lassen sie sich ohne Wartezeit und auch offline lesen, durchsuchen und bearbeiten. Kostenlos und Open Source. Noch in Entwicklung und bisher ohne fertigen Download.',
+          'Speichert Vorgänge auf dem Mac. So lassen sie sich ohne Wartezeit und auch offline lesen, durchsuchen und bearbeiten. Kostenlos und Open Source. Noch in einer frühen Phase, aber schon als Download verfügbar. Benötigt macOS 26 oder neuer.',
       },
       docgardener: {
         tagline: 'Hält Produktdokumentation und Code auf einem Stand',

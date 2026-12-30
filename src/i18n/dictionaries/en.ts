@@ -76,7 +76,7 @@ export const en = {
       fettle: {
         tagline: 'A fast, keyboard-driven Mac app for Jira Cloud',
         description:
-          'Keeps issues on your Mac, so you can read, search and edit them without waiting, even offline. Free and open source. Still in development, with no finished download yet.',
+          'Keeps issues on your Mac, so you can read, search and edit them without waiting, even offline. Free and open source. Still at an early stage, but ready to download. Needs macOS 26 or later.',
       },
       docgardener: {
         tagline: 'Keeps product docs in sync with the code',
