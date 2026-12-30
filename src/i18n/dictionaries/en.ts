@@ -12,8 +12,8 @@ type Experience = { title: string; company: string; period: string; description:
 
 export const en = {
   meta: {
-    title: 'Tony Sprotte | Integrations, automation and internal software',
-    description: `${profile.displayName}, software developer from Hamburg, connects existing systems, automates workflows and builds internal software for small teams, agencies and online shops.`,
+    title: 'Integrations & automation | Software developer, Hamburg',
+    description: `Freelance software developer in Hamburg. ${profile.displayName} connects your systems, automates workflows and builds internal tools for small teams and online shops.`,
     ogLocale: 'en_US',
   },
   languageSwitch: 'Choose language',
