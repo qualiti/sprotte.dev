@@ -17,7 +17,11 @@ export const profile = {
 };
 
 /** Postal address on the imprint and the privacy policy, the same in both languages. */
-export const address = { street: 'Hammer Steindamm 147', city: '20535 Hamburg' };
+export const address = {
+  street: 'Hammer Steindamm 147',
+  postalCode: '20535',
+  city: 'Hamburg',
+};
 
 /** Marketplace listing of the Jira app, linked from its landing page and its project card. */
 export const BLOCKER_INDICATOR_MARKETPLACE_URL =

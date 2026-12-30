@@ -100,7 +100,7 @@ export default async function PrivacyPage({ params }: PageProps<'/[lang]/privacy
                 <br />
                 {address.street}
                 <br />
-                {address.city}
+                {address.postalCode} {address.city}
                 <br />
                 {imprint.country}
                 <br />
