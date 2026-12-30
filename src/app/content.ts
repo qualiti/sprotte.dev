@@ -1,6 +1,8 @@
 // Language-neutral site data: profile, links and project facts.
 // Everything visitors read as prose lives in the dictionaries under src/i18n.
 
+export const SITE_URL = 'https://sprotte.dev';
+
 export const profile = {
   name: 'Tony David Sprotte',
   displayName: 'Tony Sprotte',
@@ -15,7 +17,11 @@ export const profile = {
 };
 
 /** Postal address on the imprint and the privacy policy, the same in both languages. */
-export const address = { street: 'Hammer Steindamm 147', city: '20535 Hamburg' };
+export const address = {
+  street: 'Hammer Steindamm 147',
+  postalCode: '20535',
+  city: 'Hamburg',
+};
 
 /** Marketplace listing of the Jira app, linked from its landing page and its project card. */
 export const BLOCKER_INDICATOR_MARKETPLACE_URL =

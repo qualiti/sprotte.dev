@@ -54,7 +54,7 @@ export default async function ImprintPage({ params }: PageProps<'/[lang]/imprint
               <br />
               {address.street}
               <br />
-              {address.city}
+              {address.postalCode} {address.city}
               <br />
               {imprint.country}
             </address>

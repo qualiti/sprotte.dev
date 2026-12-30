@@ -7,6 +7,7 @@ import { cases, mailto, profile, projects, type Project } from '../content';
 import { Avatar } from '../Avatar';
 import { ChatProvider, InlineChat, OpenChatButton, TopicPicker } from '../ChatWidget';
 import { CopyEmail } from '../CopyEmail';
+import { JsonLd } from '../JsonLd';
 import { LanguageSwitch } from '../LanguageSwitch';
 import { SiteFooter, socials } from '../SiteFooter';
 
@@ -80,6 +81,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
   return (
     <ChatProvider>
+      <JsonLd lang={lang} />
       <header className="sticky top-0 z-40 border-b border-(--au-line) bg-white/70 px-5 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between">
           <a href="#top" className="au-display flex items-center gap-2 text-lg font-semibold">
