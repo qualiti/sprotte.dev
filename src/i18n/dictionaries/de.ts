@@ -3,8 +3,8 @@ import type { Dictionary } from './en';
 
 export const de: Dictionary = {
   meta: {
-    title: 'Tony Sprotte | Schnittstellen, Automatisierung und interne Software',
-    description: `${profile.displayName}, Softwareentwickler aus Hamburg, verbindet bestehende Systeme, automatisiert Abläufe und entwickelt interne Software für kleine Teams, Agenturen und Onlinehändler.`,
+    title: 'Schnittstellen & Automatisierung | Entwickler Hamburg',
+    description: `Freelancer aus Hamburg: ${profile.displayName} verbindet eure Systeme, automatisiert Abläufe und baut interne Software für kleine Teams, Agenturen und Onlinehändler.`,
     ogLocale: 'de_DE',
   },
   languageSwitch: 'Sprache wählen',
