@@ -31,10 +31,10 @@ export const BLOCKER_INDICATOR_MARKETPLACE_URL =
 export const MEETING_PO_BRIEF_MARKETPLACE_URL =
   'https://marketplace.atlassian.com/apps/111949317/meeting-po-brief';
 
-/** Client work, shown first and large, with problem, solution and result. */
+/** Client work, shown large, with problem, solution and result. */
 export type CaseId = 'billbee-sendcloud-adapter' | 'seo-content-generator';
 
-/** Own products and community work, shown as smaller references. */
+/** Own products, smaller projects and community work. */
 export type ProjectId =
   | 'blocker-indicator'
   | 'meeting-po-brief'
@@ -68,6 +68,34 @@ export const cases: (Project<CaseId> & { stack: string[] })[] = [
   },
 ];
 
+/** Own products, shown first and large. */
+export const products: Project[] = [
+  {
+    id: 'docgardener',
+    name: 'DocGardener',
+    image: '/projects/docgardener.jpg',
+  },
+  {
+    id: 'ohalso',
+    name: 'OhAlso',
+    image: '/projects/ohalso.jpg',
+    link: 'https://www.ohalso.app',
+  },
+  {
+    id: 'fettle',
+    name: 'Fettle',
+    image: '/projects/fettle.jpg',
+    link: 'https://fettle.sprotte.dev',
+  },
+  {
+    id: 'spotfinder',
+    name: 'spotfinder.work',
+    image: '/projects/spotfinder.jpg',
+    link: 'https://spotfinder.work',
+  },
+];
+
+/** The rest of the own work, listed in compact rows. */
 export const projects: Project[] = [
   {
     id: 'blocker-indicator',
@@ -82,32 +110,9 @@ export const projects: Project[] = [
     link: MEETING_PO_BRIEF_MARKETPLACE_URL,
   },
   {
-    id: 'fettle',
-    name: 'Fettle',
-    image: '/projects/fettle.jpg',
-    link: 'https://fettle.sprotte.dev',
-  },
-  {
-    id: 'docgardener',
-    name: 'DocGardener',
-    image: '/projects/docgardener.jpg',
-  },
-  {
-    id: 'ohalso',
-    name: 'OhAlso',
-    image: '/projects/ohalso.jpg',
-    link: 'https://www.ohalso.app',
-  },
-  {
     id: 'event-scheduler',
     name: 'Event Scheduler',
     image: '/projects/event-scheduler.jpg',
-  },
-  {
-    id: 'spotfinder',
-    name: 'spotfinder.work',
-    image: '/projects/spotfinder.jpg',
-    link: 'https://spotfinder.work',
   },
   {
     id: 'lumiverse',

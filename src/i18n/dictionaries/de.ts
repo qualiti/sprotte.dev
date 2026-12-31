@@ -10,6 +10,7 @@ export const de: Dictionary = {
   languageSwitch: 'Sprache wählen',
   nav: {
     label: 'Hauptnavigation',
+    products: 'Produkte',
     work: 'Kundenprojekte',
     process: 'Arbeitsweise',
     experience: 'Über mich',
@@ -51,7 +52,8 @@ export const de: Dictionary = {
     },
   },
   projects: {
-    title: 'Eigene Projekte',
+    productsTitle: 'Eigene Produkte',
+    moreTitle: 'Weitere Projekte',
     notPublic: 'Nicht öffentlich',
     items: {
       'blocker-indicator': {

@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, Plus } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
 import { getDictionary, type Dictionary } from '@/i18n/dictionaries';
-import { cases, mailto, profile, projects, type Project } from '../content';
+import { cases, mailto, products, profile, projects, type Project } from '../content';
 import { Avatar } from '../Avatar';
 import { ChatProvider, InlineChat, OpenChatButton, TopicPicker } from '../ChatWidget';
 import { CopyEmail } from '../CopyEmail';
@@ -16,7 +16,54 @@ const primaryButton =
 
 const sectionTitle = 'au-display text-4xl font-semibold md:text-5xl';
 
-/** One row per project, so the list stays quieter than the client work above it. */
+/** The project's name. A link's ::after covers the whole card or row, so it is one click target. */
+function ProjectName({ project }: { project: Project }) {
+  if (!project.link) return project.name;
+  return (
+    <a
+      href={project.link}
+      target="_blank"
+      rel="noreferrer"
+      className="after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+    >
+      {project.name}
+    </a>
+  );
+}
+
+/** Large card for the products that lead the page. */
+function ProductCard({ project, dict }: { project: Project; dict: Dictionary }) {
+  const copy = dict.projects.items[project.id];
+  return (
+    <li className={`relative ${project.link ? 'group' : ''}`}>
+      <div className="relative aspect-3/2 overflow-hidden rounded-3xl bg-(--au-soft)">
+        <Image
+          src={project.image}
+          alt=""
+          fill
+          sizes="(min-width: 1200px) 548px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+      <h3 className="au-display mt-6 flex items-center gap-2 text-3xl leading-tight font-semibold">
+        <ProjectName project={project} />
+        {project.link && (
+          <ArrowUpRight
+            aria-hidden
+            className="size-6 text-(--au-muted) transition group-hover:text-(--au-blue-deep)"
+          />
+        )}
+      </h3>
+      <p className="mt-2 text-lg leading-snug text-pretty">{copy.tagline}</p>
+      <p className="mt-3 leading-relaxed text-pretty text-(--au-muted)">
+        {copy.description}
+        {!project.link && ` ${dict.projects.notPublic}.`}
+      </p>
+    </li>
+  );
+}
+
+/** One row per project, so the list stays quieter than the products and the client work above it. */
 function ProjectRow({ project, dict }: { project: Project; dict: Dictionary }) {
   const copy = dict.projects.items[project.id];
   return (
@@ -37,19 +84,7 @@ function ProjectRow({ project, dict }: { project: Project; dict: Dictionary }) {
         </div>
         <div>
           <h3 className="au-display text-xl leading-tight font-semibold">
-            {project.link ? (
-              // The link's ::after covers the whole row, so the row is one click target.
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="after:absolute after:inset-0 after:rounded-2xl after:content-['']"
-              >
-                {project.name}
-              </a>
-            ) : (
-              project.name
-            )}
+            <ProjectName project={project} />
           </h3>
           <p className="mt-1 leading-snug text-pretty">{copy.tagline}</p>
         </div>
@@ -73,6 +108,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const nav = [
+    { href: '#products', label: dict.nav.products },
     { href: '#work', label: dict.nav.work },
     { href: '#process', label: dict.nav.process },
     { href: '#experience', label: dict.nav.experience },
@@ -91,7 +127,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             sprotte.dev
           </a>
           <nav aria-label={dict.nav.label} className="hidden md:block">
-            <ul className="flex gap-8 text-sm font-medium text-(--au-ink)/80">
+            <ul className="flex gap-6 text-sm font-medium whitespace-nowrap text-(--au-ink)/80 lg:gap-8">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="transition hover:text-(--au-ink)">
@@ -103,8 +139,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </nav>
           <div className="flex items-center gap-3">
             <LanguageSwitch current={lang} label={dict.languageSwitch} />
-            {/* Hidden on phones, where the floating chat button is always in reach. */}
-            <OpenChatButton className="hidden h-10 items-center rounded-full bg-(--au-ink) px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-black sm:inline-flex">
+            {/* Hidden on phones and next to the menu on tablets, where space is short. The floating
+                chat button is always in reach. */}
+            <OpenChatButton className="hidden h-10 items-center rounded-full bg-(--au-ink) px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-black sm:inline-flex md:hidden lg:inline-flex">
               {dict.describeWorkflow}
             </OpenChatButton>
           </div>
@@ -155,6 +192,21 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             </div>
 
             <TopicPicker />
+          </div>
+        </section>
+
+        {/* Own products */}
+        <section
+          id="products"
+          className="scroll-mt-16 border-t border-(--au-line) px-5 py-16 md:py-24"
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2 className={sectionTitle}>{dict.projects.productsTitle}</h2>
+            <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 md:gap-y-16 lg:gap-x-14">
+              {products.map((project) => (
+                <ProductCard key={project.id} project={project} dict={dict} />
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -224,10 +276,10 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </div>
         </section>
 
-        {/* Own projects */}
+        {/* More projects */}
         <section id="projects" className="scroll-mt-16 px-5 py-16 md:py-24">
           <div className="mx-auto max-w-6xl">
-            <h2 className={sectionTitle}>{dict.projects.title}</h2>
+            <h2 className={sectionTitle}>{dict.projects.moreTitle}</h2>
             <ul className="mt-6 divide-y divide-(--au-line)">
               {projects.map((project) => (
                 <ProjectRow key={project.id} project={project} dict={dict} />

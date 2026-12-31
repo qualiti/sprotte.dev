@@ -19,6 +19,7 @@ export const en = {
   languageSwitch: 'Choose language',
   nav: {
     label: 'Main',
+    products: 'Products',
     work: 'Client work',
     process: 'How I work',
     experience: 'About',
@@ -60,7 +61,8 @@ export const en = {
     } satisfies Record<CaseId, CaseCopy>,
   },
   projects: {
-    title: 'My own projects',
+    productsTitle: 'My own products',
+    moreTitle: 'More projects',
     notPublic: 'Not public',
     items: {
       'blocker-indicator': {
