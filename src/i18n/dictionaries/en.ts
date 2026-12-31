@@ -12,8 +12,8 @@ type Experience = { title: string; company: string; period: string; description:
 
 export const en = {
   meta: {
-    title: 'Integrations & automation | Software developer, Hamburg',
-    description: `Freelance software developer in Hamburg. ${profile.displayName} connects your systems, automates workflows and builds internal tools for small teams and online shops.`,
+    title: 'Web apps, automation & AI | Software developer, Hamburg',
+    description: `Freelance software developer in Hamburg. ${profile.displayName} builds web apps and internal tools and automates workflows with AI. For small teams and online shops.`,
     ogLocale: 'en_US',
   },
   languageSwitch: 'Choose language',
@@ -28,9 +28,9 @@ export const en = {
   describeWorkflow: 'Describe your workflow',
   hero: {
     role: 'Software developer from Hamburg',
-    title: 'Still typing data from one tool into another? Software can do that.',
+    title: 'Web apps and automation that take work off your hands.',
     intro:
-      'I connect the systems you already use, automate repetitive steps and build software for internal workflows. For small teams, agencies and online shops.',
+      'I build web apps and internal tools, connect your systems and automate repetitive steps, with AI where it helps. For small teams, agencies and online shops.',
     orEmail: 'Or email me directly:',
   },
   work: {
@@ -40,14 +40,6 @@ export const en = {
     result: 'Result',
     imageAlt: (name: string) => `${name} illustration`,
     cases: {
-      'billbee-sendcloud-adapter': {
-        title: 'Shipping labels that create themselves',
-        client: 'For Bettergy',
-        problem:
-          'Bettergy wanted to simplify shipping for its business customers. That meant getting Billbee and Sendcloud to work together.',
-        solution: 'An adapter connects the Sendcloud API to Billbee.',
-        result: 'Shipping labels for orders are created automatically.',
-      },
       'seo-content-generator': {
         title: 'From briefing to checked draft in the CMS',
         client: 'For a client, not public',
@@ -57,6 +49,14 @@ export const en = {
           'A platform uses AI to write each page from a brief with sources and style rules. It then checks structure and length and compares factual claims with the sources.',
         result:
           'Up to 100 pages per run. Approved pages land as drafts in WordPress, Shopify, Jimdo or Google Docs.',
+      },
+      'billbee-sendcloud-adapter': {
+        title: 'Shipping labels that create themselves',
+        client: 'For Bettergy',
+        problem:
+          'Bettergy wanted to simplify shipping for its business customers. That meant getting Billbee and Sendcloud to work together.',
+        solution: 'An adapter connects the Sendcloud API to Billbee.',
+        result: 'Shipping labels for orders are created automatically.',
       },
     } satisfies Record<CaseId, CaseCopy>,
   },

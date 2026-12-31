@@ -32,7 +32,7 @@ export const MEETING_PO_BRIEF_MARKETPLACE_URL =
   'https://marketplace.atlassian.com/apps/111949317/meeting-po-brief';
 
 /** Client work, shown large, with problem, solution and result. */
-export type CaseId = 'billbee-sendcloud-adapter' | 'seo-content-generator';
+export type CaseId = 'seo-content-generator' | 'billbee-sendcloud-adapter';
 
 /** Own products, smaller projects and community work. */
 export type ProjectId =
@@ -55,16 +55,16 @@ export type Project<Id extends string = ProjectId> = {
 
 export const cases: (Project<CaseId> & { stack: string[] })[] = [
   {
-    id: 'billbee-sendcloud-adapter',
-    name: 'Billbee-Sendcloud-Adapter',
-    image: '/projects/billbee-sendcloud-adapter.jpg',
-    stack: ['Deno', 'TypeScript'],
-  },
-  {
     id: 'seo-content-generator',
     name: 'SEO Content Generator',
     image: '/projects/seo-content-generator.jpg',
     stack: ['React 19', 'Elysia', 'AI SDK', 'BullMQ', 'PostgreSQL', 'Drizzle'],
+  },
+  {
+    id: 'billbee-sendcloud-adapter',
+    name: 'Billbee-Sendcloud-Adapter',
+    image: '/projects/billbee-sendcloud-adapter.jpg',
+    stack: ['Deno', 'TypeScript'],
   },
 ];
 

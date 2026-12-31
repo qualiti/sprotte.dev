@@ -3,8 +3,8 @@ import type { Dictionary } from './en';
 
 export const de: Dictionary = {
   meta: {
-    title: 'Schnittstellen & Automatisierung | Entwickler Hamburg',
-    description: `Freelancer aus Hamburg: ${profile.displayName} verbindet eure Systeme, automatisiert Abläufe und baut interne Software für kleine Teams, Agenturen und Onlinehändler.`,
+    title: 'Webanwendungen, Automatisierung & KI | Entwickler Hamburg',
+    description: `Freelancer aus Hamburg: ${profile.displayName} entwickelt Webanwendungen und interne Tools und automatisiert Abläufe, auch mit KI. Für Teams, Agenturen und Onlinehändler.`,
     ogLocale: 'de_DE',
   },
   languageSwitch: 'Sprache wählen',
@@ -19,9 +19,9 @@ export const de: Dictionary = {
   describeWorkflow: 'Ablauf schildern',
   hero: {
     role: 'Softwareentwickler aus Hamburg',
-    title: 'Ihr tippt Daten von einem Tool ins andere? Das kann Software übernehmen.',
+    title: 'Web-Apps und Automatisierung, die euch Arbeit abnehmen.',
     intro:
-      'Ich verbinde Systeme, die ihr schon nutzt, automatisiere wiederkehrende Schritte und entwickle Software für interne Abläufe. Für kleine Teams, Agenturen und Onlinehändler.',
+      'Ich entwickle Webanwendungen und interne Tools, verbinde eure Systeme und automatisiere wiederkehrende Schritte, auch mit KI. Für kleine Teams, Agenturen und Onlinehändler.',
     orEmail: 'Oder direkt per E-Mail:',
   },
   work: {
@@ -31,14 +31,6 @@ export const de: Dictionary = {
     result: 'Ergebnis',
     imageAlt: (name) => `Illustration zu ${name}`,
     cases: {
-      'billbee-sendcloud-adapter': {
-        title: 'Versandetiketten, die automatisch entstehen',
-        client: 'Für Bettergy',
-        problem:
-          'Bettergy wollte den Versand für seine Geschäftskunden vereinfachen. Dafür mussten Billbee und Sendcloud zusammenarbeiten.',
-        solution: 'Ein Adapter bindet die Schnittstelle von Sendcloud an Billbee an.',
-        result: 'Versandetiketten für Bestellungen werden automatisch erstellt.',
-      },
       'seo-content-generator': {
         title: 'Vom Briefing zum geprüften Entwurf im CMS',
         client: 'Für einen Kunden, nicht öffentlich',
@@ -48,6 +40,14 @@ export const de: Dictionary = {
           'Eine Plattform schreibt jede Seite per KI nach einem Briefing mit Quellen und Stilregeln. Danach prüft sie Struktur und Länge und vergleicht Tatsachenbehauptungen mit den Quellen.',
         result:
           'Bis zu 100 Seiten pro Lauf. Freigegebene Seiten landen als Entwurf in WordPress, Shopify, Jimdo oder Google Docs.',
+      },
+      'billbee-sendcloud-adapter': {
+        title: 'Versandetiketten, die automatisch entstehen',
+        client: 'Für Bettergy',
+        problem:
+          'Bettergy wollte den Versand für seine Geschäftskunden vereinfachen. Dafür mussten Billbee und Sendcloud zusammenarbeiten.',
+        solution: 'Ein Adapter bindet die Schnittstelle von Sendcloud an Billbee an.',
+        result: 'Versandetiketten für Bestellungen werden automatisch erstellt.',
       },
     },
   },
