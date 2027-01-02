@@ -136,7 +136,7 @@ export const en = {
         company: 'Geno Digital Solutions GmbH',
         period: 'Since 2026',
         description:
-          'Automation for cooperative banks with AI and robotic process automation, for example for mortgages and loan disbursement. Delivered as a service to more than 100 banks.',
+          'Automation for cooperative banks, including with AI, for example for mortgages and loan disbursement. Delivered as a service to more than 100 banks.',
       },
       {
         title: 'Owner & Developer',

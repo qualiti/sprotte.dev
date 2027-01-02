@@ -127,7 +127,7 @@ export const de: Dictionary = {
         company: 'Geno Digital Solutions GmbH',
         period: 'seit 2026',
         description:
-          'Automatisierung für Genossenschaftsbanken mit KI und Robotic Process Automation, zum Beispiel für Baufinanzierung und Kreditauszahlung. Als Service für mehr als 100 Banken.',
+          'Automatisierung für Genossenschaftsbanken, auch mit KI, zum Beispiel für Baufinanzierung und Kreditauszahlung. Als Service für mehr als 100 Banken.',
       },
       {
         title: 'Inhaber & Entwickler',
